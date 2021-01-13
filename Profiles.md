@@ -13,7 +13,10 @@ each time snakemake is called.
 
 ## Slurm
 
-The [`slurm`](https://github.com/lczech/grenepipe/tree/master/profiles/slurm) profile is based on the [snakemake profile cookiecutter template](https://github.com/Snakemake-Profiles/slurm).
+The [`slurm`](https://github.com/lczech/grenepipe/tree/master/profiles/slurm) profile is based 
+on the [snakemake profile cookiecutter template](https://github.com/Snakemake-Profiles/slurm), 
+and is a general starting point for running grenepipe on slurm-based clusters that should work 
+out of the box on most systems.
 
 However, we extended it as follows:
  - Slurm log files are collected in a subdirectory, instead of cluttering the main directory.
