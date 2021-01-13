@@ -79,7 +79,7 @@ Our typical setup looks as follows:
  - Copy the `config.yaml` into it, and edit as needed. In particular, edit the path to the `samples.tsv` table, and to the reference genome (which can be located wherever).
  - Run the pipeline, specifying the `--directory` accordingly.
 
-This puts all your results and outputs in that new directory, without cluttering the grenepipe main directory.
+This puts all your results and outputs in that new directory, including the configuration (good for reproducibility), without cluttering the grenepipe main directory.
 
 ## Conda Environments
 
