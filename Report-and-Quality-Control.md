@@ -1,5 +1,11 @@
+## MultiQC
+
 Many tools report their output statistics via [MultiQC](https://multiqc.info/).
 We store the resulting `html` file in `qc/multiqc.html` for each run.
+
+See the [Rule Call Graph](../wiki/Rule-Call-Graph) for an overview of the data flow into MultiQC, and see the [`multiqc` rule](https://github.com/lczech/grenepipe/blob/master/rules/qc.smk) details.
+
+## Snakemake Report
 
 We also offer to automatically generate a Snakemake report for a run of the pipeline
 
