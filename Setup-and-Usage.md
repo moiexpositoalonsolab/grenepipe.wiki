@@ -73,14 +73,14 @@ The pipeline also keeps most intermediate files, in case they are needed for fur
 
 ## Working Directory
 
-The above call will look for the `config.yaml` in the main directory, and produce output files there. This might get crowded.
+The above snakemake call will look for the `config.yaml` in the main directory, and produce output files there. This might get crowded.
 Also, one might want to use different configurations, i.e., different sets of input data,
 different choices of tools and their parameters, etc.
 
 Hence, the snakemake `--directory` can be set, from which the `config.yaml` file is read and to which
 output files are written:
 
-    --directory my-analysis
+    snakemake [other options] --directory my-analysis
 
 Our typical setup looks as follows:
 
@@ -98,7 +98,7 @@ With the above setup, snakemake unfortunately stores all conda environments insi
 that we use. This is of course not desirable (and it is mysterious why snakemake behaves that way),
 so let's avoid that by setting
 
-    --conda-prefix /path/to/some/stable/conda/directory
+    snakemake [other options] --conda-prefix /path/to/some/stable/conda/directory
 
 This setup also allows to run snakemake with different datasets at the same time, e.g,
 in a cluster environment.
