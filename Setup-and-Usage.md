@@ -9,7 +9,7 @@ and their respective dependencies.
 
 ## Overview and Configuration
 
-The file `config.yaml` contains all configurations for the data and the tools to use:
+The file [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config.yaml) contains all configurations for the data and the tools to use:
 
  *  Path to a table of all sample `fastq` files to process, see below for the expected format.
  *  Path to the reference genome `fasta` file.
