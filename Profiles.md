@@ -8,12 +8,12 @@ and then do not need to specify `--profile` each time when calling snakemake.
 
 ## Local
 
-The `local` profile is meant as a helper to not having to set all necessary settings by hand
+The [`local`](https://github.com/lczech/grenepipe/tree/master/profiles/local) profile is meant as a helper to not having to set all necessary settings by hand
 each time snakemake is called.
 
 ## Slurm
 
-The `slurm` profile is based on the snakemake profile cookiecutter template for slurm from
+The [`slurm`](https://github.com/lczech/grenepipe/tree/master/profiles/slurm) profile is based on the snakemake profile cookiecutter template for slurm from
 https://github.com/Snakemake-Profiles/slurm
 
 However, we extended it as follows:
@@ -29,11 +29,14 @@ There are two files of interest for customization:
    memory limits, partitions and user names to use for the submission, etc.
 
 The latter file is also important to set further slurm attributes that would normally go directly
-into the submission script (via `#SBATCH` lines for example). Simply add those lines as key-value pairs.
+into the submission script (via `#SBATCH` lines for example). Simply add those lines as key-value pairs
+similar to the ones already present in our `cluster_config.yaml` - that is, either to the `__default__`
+category for all jobs, or in sub-categories for individual rules only.
 
 ## Memex
 
-This is a specialization of the above slurm profile for the Carnegie Science cluster 
+The [`memex`](https://github.com/lczech/grenepipe/tree/master/profiles/memex) profile is a specialization 
+of the above slurm profile for the Carnegie Science cluster 
 ["memex"](https://carnegiescience.edu/memex). It here serves as an example of how to customize
 the profiles even more.
 
