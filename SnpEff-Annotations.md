@@ -1,14 +1,14 @@
-The annotation tool [snpEff](https://pcingola.github.io/SnpEff/) annotates variants 
+The annotation tool [SnpEff](https://pcingola.github.io/SnpEff/) annotates variants 
 and predicts their effects on genes by using an interval forest approach.
 
-In grenepipe, snpEff is used when the [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config.yaml)
+In grenepipe, SnpEff is used when the [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config.yaml)
 key `settings: snpeff` is set to `true` (default). 
 
 ## Reference genome
 
-For snpEff to work, we need to select a reference genome (by name) that snpEff understands.
+For SnpEff to work, we need to select a reference genome (by name) that SnpEff understands.
 
-1.  First, we install snpEff in a conda environment, so that we can work cleanly.
+1.  First, we install SnpEff in a conda environment, so that we can work cleanly.
 
     Create the file `env-snpeff.yaml`:
     ```
@@ -25,7 +25,7 @@ For snpEff to work, we need to select a reference genome (by name) that snpEff u
     conda activate snpeff
     ```
 
-2.  Next, find the name of your reference genome in the snpEff database.
+2.  Next, find the name of your reference genome in the SnpEff database.
     Here, we filter the database for some term that we expect to find.
     Of course, change "thaliana" to what you are looking for,
     or just omit the grep to get the whole list.
@@ -35,10 +35,10 @@ For snpEff to work, we need to select a reference genome (by name) that snpEff u
     ```
 
 3.  The first column of the output is what we are looking for:
-    `Arabidopsis_thaliana` is the name of the reference genome for A. thaliana in the snpEff database.
+    `Arabidopsis_thaliana` is the name of the reference genome for A. thaliana in the SnpEff database.
     Put this name into your `config.yaml` file at the `data: reference: name` key.
 
-With a correct name in place, grenepipe will take care of downloading the respective snpEff databases.
+With a correct name in place, grenepipe will take care of downloading the respective SnpEff databases.
 
 ## Output format
 
