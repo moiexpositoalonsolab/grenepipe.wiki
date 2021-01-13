@@ -1,4 +1,13 @@
-## Basic Usage
+## Prerequisites
+
+For the pipeline to run, we need
+
+  - [snakemake](https://snakemake.readthedocs.io/en/stable/)
+  - [conda](https://docs.conda.io/en/latest/)
+
+and their respective dependencies.
+
+## Overview and Configuration
 
 The file `config.yaml` contains the basic configuration for the data and the tools to use:
 
@@ -6,7 +15,8 @@ The file `config.yaml` contains the basic configuration for the data and the too
  *  Path to the reference genome `fasta` file.
  *  Settings for which tools to use and their parameters.
 
-Change this file to your needs.
+Change this file to your needs. It lists all tools and options that are available in grenepipe.
+
 **Note that absolute file paths (starting with `/`) are needed in the config file!**
 
 ## Samples Table
@@ -26,7 +36,9 @@ and the second unit being single-end (hence, the last column is simply left empt
 Samples can either be in `fastq` format, or in compressed `fastq.gz` format (the file extension
 itself does not matter though).
 
-Columns have to be labelled as above. Currently, the "platform" column is ignored.
+Columns have to be labelled as above (that is, simply copy the first row over to your table,
+making sure that the tabs stay tabs and don't turn into spaces accidentally). 
+Currently, the "platform" column is ignored.
 
 ## Preparation Step
 
@@ -47,7 +59,7 @@ Once this is done, simply run
 
     snakemake --cores <n> --use-conda
 
-for the whole pipeline.
+for the whole pipeline, with any additional snakemake options as needed - see below.
 
 ## Working Directory
 
@@ -55,13 +67,24 @@ The above call will produce output files in the main directory. This might get c
 Also, one might want to use different configurations, i.e., different sets of input data,
 different choices of tools and their parameters, etc.
 
-Hence, the snakemake `--directory` can be set, from which the config file is read and to which
+Hence, the snakemake `--directory` can be set, from which the `config.yaml` file is read and to which
 output files are written:
 
-    --directory my-test
+    --directory my-analysis
 
-Caveat: With that setup, snakemake unfortunately stores all conda environments inside the specified
-directory. That means, all conda environments are downloaded again and again for each `--directory`
+Our typical setup looks as follows:
+
+ - For a new project/analysis, create a new directory. In that directory:
+ - Create a `samples.tsv` table, listing all fastq files (which can be located wherever, depending on your preferences).
+ - Copy the `config.yaml` into it, and edit as needed. In particular, edit the path to the `samples.tsv` table, and to the reference genome (which can be located wherever).
+ - Run the pipeline, specifying the `--directory` accordingly.
+
+This puts all your results and outputs in that new directory, without cluttering the grenepipe main directory.
+
+## Conda Environments
+
+With the above setup, snakemake unfortunately stores all conda environments inside the specified
+`--directory`. That means, all conda environments are downloaded again and again for each `--directory`
 that we use. This is of course not desirable (and it is mysterious why snakemake behaves that way),
 so let's avoid that by setting
 
