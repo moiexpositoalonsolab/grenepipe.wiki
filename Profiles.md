@@ -18,7 +18,7 @@ on the [snakemake profile cookiecutter template](https://github.com/Snakemake-Pr
 and is a general starting point for running grenepipe on slurm-based clusters that should work 
 out of the box on most systems.
 
-However, we extended it as follows:
+We also extended the original template as follows:
  - Slurm log files are collected in a subdirectory, instead of cluttering the main directory.
  - We write some more debugging log files that list how jobs are submitted to the cluster.
  - Some more quality of life additions and fixes, nicer output, etc.
