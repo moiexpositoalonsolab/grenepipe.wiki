@@ -1,5 +1,7 @@
 In grenepipe, we provide a starting point for snakemake [profiles](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles), that might come in handy when running the pipeline locally or in a cluster environment. Our profiles are located in [`profiles`](https://github.com/lczech/grenepipe/tree/master/profiles).
 
+## Usage
+
 Direct usage example: `snakemake --profile profiles/slurm` for the default `slurm` profile.
 
 Alternatively, snakemake looks for profiles in `~/.config/snakemake`. Hence, you can also copy
