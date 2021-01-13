@@ -12,7 +12,7 @@ and their respective dependencies.
 The file [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config.yaml) contains all configurations for the data and the tools to use:
 
  *  Path to a table of all sample `fastq` files to process, see below for the expected format.
- *  Path to the reference genome `fasta` file.
+ *  Path to the reference genome `fasta` file, see below for the preparation step.
  *  Settings for which tools to use, and their parameters. There are a lot of tools and options. See the comments in that file for details on each of them.
 
 Change this file to your needs.
@@ -42,9 +42,10 @@ Columns have to be labelled as above (that is, simply copy the first row over to
 making sure that the tabs stay tabs and don't turn into spaces accidentally). 
 Currently, the "platform" column is ignored (put in any value you like), but is needed, to be future-proof.
 
-## Preparation Step
+## Reference Genome Preparation
 
-Some steps are needed to prepare the reference genome before running the main data analysis.
+As input, we only expect the reference genome in `fasta` format. However, we need to process this file to get indices and other information, prior to running the main pipeline.
+
 **This has to be done prior to running the pipeline,** but only once for a given reference genome (and for a given known variants file, if used):
 
     snakemake --cores <n> --use-conda --snakefile rules/prep.smk
