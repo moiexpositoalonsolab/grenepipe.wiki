@@ -49,7 +49,9 @@ Some steps are needed to prepare the reference genome before running the main da
 
     snakemake --cores <n> --use-conda --snakefile rules/prep.smk
 
-will run the `prep` rules of the pipeline. If you are using a different working directory (see below), you have to specify `--directory` here as well, so that your `config.yaml` is found. The preparation step only needs this to locate the reference genome (and the known variants file, if set) - all other configurations are ignored in this step.
+from the main grenepipe directory. This will run the `prep` rules of the pipeline. 
+
+If you are using a different working directory (see below), you have to specify `--directory` here as well, so that your `config.yaml` is found. The preparation step only needs this to locate the reference genome (and the known variants file, if set) - all other configurations are ignored in this step.
 
 That means, if you already ran this step for the same reference genome with a different config before, you do not need to run it again.
 
@@ -59,7 +61,7 @@ Once this is done, simply run
 
     snakemake --cores <n> --use-conda
 
-from the main grenepipe directy, to execute the whole pipeline.
+from the main grenepipe directory, to execute the whole pipeline.
 
 Of course, any additional snakemake options can be set as needed. See below for two important options, and see the snakemake [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for all options.
 
