@@ -1,5 +1,5 @@
 The default setup, using `trimmomatic` for read trimming, `bwa mem` for mapping, and `GATK HaplotypeCaller` for calling,
-has the following rule dependencies:
+has the following rule dependencies and data flow:
 
 ![Rule call dependency graph](https://github.com/lczech/grenepipe/blob/master/doc/graphs/rules.png?raw=true)
 
