@@ -9,13 +9,13 @@ and their respective dependencies.
 
 ## Overview and Configuration
 
-The file `config.yaml` contains the basic configuration for the data and the tools to use:
+The file `config.yaml` contains all configurations for the data and the tools to use:
 
  *  Path to a table of all sample `fastq` files to process, see below for the expected format.
  *  Path to the reference genome `fasta` file.
- *  Settings for which tools to use and their parameters.
+ *  Settings for which tools to use and their parameters. There is a lot. See the comments in that file for details on each option and setting.
 
-Change this file to your needs. It lists all tools and options that are available in grenepipe.
+Change this file to your needs.
 
 **Note that absolute file paths (starting with `/`) are needed in the config file!**
 
