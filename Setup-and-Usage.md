@@ -13,7 +13,7 @@ The file `config.yaml` contains all configurations for the data and the tools to
 
  *  Path to a table of all sample `fastq` files to process, see below for the expected format.
  *  Path to the reference genome `fasta` file.
- *  Settings for which tools to use and their parameters. There is a lot. See the comments in that file for details on each option and setting.
+ *  Settings for which tools to use, and their parameters. There are a lot of tools and options. See the comments in that file for details on each of them.
 
 Change this file to your needs.
 
