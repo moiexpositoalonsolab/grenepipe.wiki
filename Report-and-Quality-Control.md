@@ -9,9 +9,9 @@ See the [Rule Call Graph](../wiki/Rule-Call-Graph) for an overview of the data f
 
 We also offer to automatically generate a Snakemake report for a run of the pipeline
 
-    snakemake --directory my-analysis --report my-analysis/report.html
+    snakemake --report my-analysis/report.html
 
-This can of course also be used without the `--directory` option.
+This needs to be amended by the `--directory` option as needed.
 
 For this to work, the Python packages networkx and pygraphviz must be installed:
 
