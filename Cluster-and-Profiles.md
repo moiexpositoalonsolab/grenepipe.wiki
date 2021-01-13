@@ -16,12 +16,14 @@ Alternatively, snakemake looks for profiles in `~/.config/snakemake`. Hence, you
 the contents of the `local` or the `slurm` subdirectory to that location on your system, 
 and then do not need to specify `--profile` each time when calling snakemake.
 
-## Local
+## Profiles
+
+### Local
 
 The [`local`](https://github.com/lczech/grenepipe/tree/master/profiles/local) profile is meant 
 as a helper to not having to set all necessary settings by hand each time snakemake is called.
 
-## Slurm
+### Slurm
 
 The [`slurm`](https://github.com/lczech/grenepipe/tree/master/profiles/slurm) profile is based 
 on the [Snakemake Profiles cookiecutter template](https://github.com/Snakemake-Profiles/slurm), 
@@ -45,7 +47,7 @@ into the submission script (via `#SBATCH` lines for example). Simply add those l
 similar to the ones already present in our `cluster_config.yaml` - that is, either to the `__default__`
 category for all jobs, or in sub-categories for individual rules only.
 
-## Memex
+### Memex
 
 The [`memex`](https://github.com/lczech/grenepipe/tree/master/profiles/memex) profile is a specialization 
 of the above slurm profile for the Carnegie Science cluster 
