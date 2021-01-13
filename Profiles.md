@@ -16,7 +16,7 @@ as a helper to not having to set all necessary settings by hand each time snakem
 ## Slurm
 
 The [`slurm`](https://github.com/lczech/grenepipe/tree/master/profiles/slurm) profile is based 
-on the [snakemake profile cookiecutter template](https://github.com/Snakemake-Profiles/slurm), 
+on the [Snakemake Profiles cookiecutter template](https://github.com/Snakemake-Profiles/slurm), 
 and is a general starting point for running grenepipe on slurm-based clusters that should work 
 out of the box on most systems.
 
