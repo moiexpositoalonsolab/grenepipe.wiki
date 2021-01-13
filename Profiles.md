@@ -1,0 +1,40 @@
+We provide a starting point for snakemake [profiles](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles), that might come in handy when running the pipeline locally or in a cluster environment.
+
+Our profiles are located in [`profiles`](https://github.com/lczech/grenepipe/tree/master/profiles).
+
+Direct usage example: `snakemake --profile profiles/slurm` for the default `slurm` profile.
+
+Alternatively, snakemake looks for profiles in `~/.config/snakemake`. Hence, you can also copy
+the contents of the `local` or the `slurm` subdirectory to that location on your system, 
+and then do not need to specify `--profile` each time when calling snakemake.
+
+## Local
+
+The `local` profile is meant as a helper to not having to set all necessary settings by hand
+each time snakemake is called.
+
+## Slurm
+
+The `slurm` profile is based on the snakemake profile cookiecutter template for slurm from
+https://github.com/Snakemake-Profiles/slurm
+
+However, we extended it as follows:
+ - Slurm log files are collected in a subdirectory, instead of cluttering the main directory.
+ - We write some more debugging log files that list how jobs are submitted to the cluster.
+ - Some more quality of life additions and fixes, nicer output, etc.
+
+There are two files of interest for customization:
+
+ - `config.yaml`: General snakemake configuration, similar to what the above "local" profile offers.
+   It also sets the submission scripts for slurm as needed.
+ - `cluster_config.yaml`: This file contains per-rule customization, for example, execution times,
+   memory limes, partitions to use, etc.
+
+The latter file is also important to set further slurm attributes that would normally go directly
+into the submission script (via `#SBATCH` lines for example). Simply add those lines as key-value pairs.
+
+## Memex
+
+This is a specialization of the above slurm profile for the Carnegie Science cluster 
+["memex"](https://carnegiescience.edu/memex). It here serves as an example of how to customize
+the profiles even more.
