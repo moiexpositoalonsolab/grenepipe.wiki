@@ -26,7 +26,7 @@ There are two files of interest for customization:
  - `config.yaml`: General snakemake configuration, similar to what the above "local" profile offers.
    It also sets the submission scripts for slurm as needed.
  - `cluster_config.yaml`: This file contains per-rule customization, for example, execution times,
-   memory limes, partitions to use, etc.
+   memory limits, partitions and user names to use for the submission, etc.
 
 The latter file is also important to set further slurm attributes that would normally go directly
 into the submission script (via `#SBATCH` lines for example). Simply add those lines as key-value pairs.
@@ -36,3 +36,6 @@ into the submission script (via `#SBATCH` lines for example). Simply add those l
 This is a specialization of the above slurm profile for the Carnegie Science cluster 
 ["memex"](https://carnegiescience.edu/memex). It here serves as an example of how to customize
 the profiles even more.
+
+Note that we re-use the actual submission scripts via symlinks, 
+and only copied the two config files to the memex profile directory.
