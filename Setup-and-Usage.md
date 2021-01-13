@@ -44,16 +44,12 @@ Currently, the "platform" column is ignored (put in any value you like), but is 
 
 ## Preparation Step
 
-There are some steps that need to be done before running the main data analysis.
-These are mainly for preparing indices into the reference genome, 
-which decides how our jobs are split up. 
-
-In order for Snakemake to use this information, these steps (currently) have to be run
-before starting the actual analysis:
+Some steps are needed to prepare the reference genome before running the main data analysis.
+**This has to be done prior to running the pipeline,** but only once for a given reference genome:
 
     snakemake --cores <n> --use-conda --snakefile rules/prep.smk
 
-will run the `prep` rules of the pipeline. If you are using a different working directory (see below), you have to specify `--directory` here as well.
+will run the `prep` rules of the pipeline. If you are using a different working directory (see below), you have to specify `--directory` here as well, so that your `config.yaml` is found (which is how we locate the reference genome).
 
 ## Running the Pipeline
 
@@ -65,7 +61,7 @@ for the whole pipeline, with any additional snakemake options as needed - see be
 
 ## Working Directory
 
-The above call will produce output files in the main directory. This might get crowded.
+The above call will look for the `config.yaml` in the main directory, and produce output files there. This might get crowded.
 Also, one might want to use different configurations, i.e., different sets of input data,
 different choices of tools and their parameters, etc.
 
@@ -77,11 +73,11 @@ output files are written:
 Our typical setup looks as follows:
 
  - For a new project/analysis, create a new directory. In that directory:
- - Create a `samples.tsv` table, listing all fastq files (which can be located wherever, depending on your preferences).
- - Copy the `config.yaml` into it, and edit as needed. In particular, edit the path to the `samples.tsv` table, and to the reference genome (which can be located wherever).
+ - Create a `samples.tsv` table, listing all fastq file paths (which can be located wherever, depending on your preferences).
+ - Copy the `config.yaml` into it, and edit as needed. In particular, edit the path to the `samples.tsv` table, and to the reference genome (which also can be located wherever).
  - Run the pipeline, specifying the `--directory` accordingly.
 
-This puts all your results and outputs in that new directory, including the configuration (good for reproducibility), without cluttering the grenepipe main directory.
+This puts all your results and outputs in that new directory, which also includes the configuration (good for reproducibility), without cluttering the grenepipe main directory.
 
 ## Conda Environments
 
