@@ -10,7 +10,7 @@ Example:
 
     snakemake --profile profiles/slurm
 
-for our default `slurm` profile. Add or edit profiles as needed for your cluster environment.
+(with any additional snakemake options as needed) for our default `slurm` profile. Add or edit profiles as needed for your cluster environment.
 
 Alternatively, snakemake looks for profiles in `~/.config/snakemake`. Hence, you can also copy
 the contents of the `local` or the `slurm` subdirectory to that location on your system, 
