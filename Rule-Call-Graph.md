@@ -1,0 +1,14 @@
+The default setup, using `trimmomatic` for read trimming, `bwa mem` for mapping, and `GATK HaplotypeCaller` for calling,
+has the following rule dependencies:
+
+![Rule call dependency graph](https://github.com/lczech/grenepipe/blob/master/doc/graphs/rules.png?raw=true)
+
+If configured to use different tools, such as `bowtie2` and `bcftools call`,
+the graph might look different, depending on which extra steps are needed for these tools.
+
+To get the rule dependency graph and the complete job call graph, use
+
+    snakemake --rulegraph | dot -Tsvg > rules.svg
+    snakemake --dag | dot -Tsvg > dag.svg
+
+Note that you might need to specify the `--directory` in which your `config.yaml` resided for the above snakemake calls.
