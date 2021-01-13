@@ -57,7 +57,7 @@ Once this is done, simply run
 
     snakemake --cores <n> --use-conda
 
-for the whole pipeline, with any additional snakemake options as needed - see below.
+from the main grenepipe directy, to execute the whole pipeline, with any additional snakemake options as needed - see below.
 
 ## Working Directory
 
