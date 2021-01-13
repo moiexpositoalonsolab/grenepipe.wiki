@@ -38,7 +38,7 @@ itself does not matter though).
 
 Columns have to be labelled as above (that is, simply copy the first row over to your table,
 making sure that the tabs stay tabs and don't turn into spaces accidentally). 
-Currently, the "platform" column is ignored.
+Currently, the "platform" column is ignored (put in any value you like), but is needed, to be future-proof.
 
 ## Preparation Step
 
