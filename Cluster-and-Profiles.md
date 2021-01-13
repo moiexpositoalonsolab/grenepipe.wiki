@@ -54,5 +54,5 @@ of the above slurm profile for the Carnegie Science cluster
 ["memex"](https://carnegiescience.edu/memex). It here serves as an example of how to customize
 the profiles even more.
 
-Note that we re-use the actual submission scripts via symlinks, 
+Note that we re-used the actual submission scripts via symlinks, 
 and only copied the two config files to the memex profile directory.
