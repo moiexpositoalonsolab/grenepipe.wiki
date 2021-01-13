@@ -1,3 +1,14 @@
+## Basic Usage
+
+The file `config.yaml` contains the basic configuration for the data and the tools to use:
+
+ *  Path to a table of all sample `fastq` files to process, see below for the expected format.
+ *  Path to the reference genome `fasta` file.
+ *  Settings for which tools to use and their parameters.
+
+Change this file to your needs.
+**Note that absolute file paths (starting with `/`) are needed in the config file!**
+
 ## Samples Table
 
 The configuration (`config.yaml`) expects the key `data: samples` to point to a tab-separated
@@ -21,11 +32,40 @@ Columns have to be labelled as above. Currently, the "platform" column is ignore
 
 There are some steps that need to be done before running the main data analysis.
 These are mainly for preparing indices into the reference genome, 
-which decide how our jobs are split up. 
+which decides how our jobs are split up. 
 
 In order for Snakemake to use this information, these steps (currently) have to be run
 before starting the actual analysis:
 
     snakemake --cores <n> --use-conda --snakefile rules/prep.smk
 
-will run the `prep` rules of the pipeline.
+will run the `prep` rules of the pipeline. If you are using a different working directory (see below), you have to specify `--directory` here as well.
+
+## Running the Pipeline
+
+Once this is done, simply run
+
+    snakemake --cores <n> --use-conda
+
+for the whole pipeline.
+
+## Working Directory
+
+The above call will produce output files in the main directory. This might get crowded.
+Also, one might want to use different configurations, i.e., different sets of input data,
+different choices of tools and their parameters, etc.
+
+Hence, the snakemake `--directory` can be set, from which the config file is read and to which
+output files are written:
+
+    --directory my-test
+
+Caveat: With that setup, snakemake unfortunately stores all conda environments inside the specified
+directory. That means, all conda environments are downloaded again and again for each `--directory`
+that we use. This is of course not desirable (and it is mysterious why snakemake behaves that way),
+so let's avoid that by setting
+
+    --conda-prefix /path/to/some/stable/conda/directory
+
+This setup also allows to run snakemake with different datasets at the same time, e.g,
+in a cluster environment.
