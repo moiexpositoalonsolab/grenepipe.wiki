@@ -1,8 +1,16 @@
-In grenepipe, we provide a starting point for snakemake [profiles](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles), that might come in handy when running the pipeline locally or in a cluster environment. Our profiles are located in [`profiles`](https://github.com/lczech/grenepipe/tree/master/profiles).
+To fully leverage cluster environments, rules can be executed as individual jobs, running in parallel.
+Snakemake provides so-called [profiles](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles)
+to wrap the configurations necessary for each cluster environment.
+
+In grenepipe, we provide a starting point for snakemake profiles, which might come in handy when running the pipeline locally or in a cluster environment. Our profiles are located in [`profiles`](https://github.com/lczech/grenepipe/tree/master/profiles).
 
 ## Usage
 
-Direct usage example: `snakemake --profile profiles/slurm` for the default `slurm` profile.
+Direct usage example: 
+
+    `snakemake --profile profiles/slurm` 
+
+for our default `slurm` profile. Add or edit profiles as needed for your cluster environment.
 
 Alternatively, snakemake looks for profiles in `~/.config/snakemake`. Hence, you can also copy
 the contents of the `local` or the `slurm` subdirectory to that location on your system, 
