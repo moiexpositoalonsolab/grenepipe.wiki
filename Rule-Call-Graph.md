@@ -11,4 +11,4 @@ To get the rule dependency graph and the complete job call graph, use
     snakemake --rulegraph | dot -Tsvg > rules.svg
     snakemake --dag | dot -Tsvg > dag.svg
 
-Note that you might need to specify the `--directory` in which your `config.yaml` resided for the above snakemake calls.
+Note that you might need to specify the `--directory` in which your `config.yaml` is located for the above snakemake calls.
