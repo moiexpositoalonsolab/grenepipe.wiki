@@ -8,9 +8,9 @@ In grenepipe, we provide a starting point for snakemake profiles, which might co
 
 Example: 
 
-    snakemake --profile profiles/slurm
+    snakemake --profile profiles/slurm ...
 
-(with any additional snakemake options as needed) for our default `slurm` profile. Add or edit profiles as needed for your cluster environment.
+for our default `slurm` profile. Add or edit profiles as needed for your cluster environment.
 
 Alternatively, snakemake looks for profiles in `~/.config/snakemake`. Hence, you can also copy
 the contents of the `local` or the `slurm` subdirectory to that location on your system, 
