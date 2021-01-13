@@ -3,7 +3,7 @@
 For the pipeline to run, we need
 
   - [snakemake](https://snakemake.readthedocs.io/en/stable/)
-  - [conda](https://docs.conda.io/en/latest/)
+  - [conda](https://docs.conda.io/en/latest/) / [miniconda](https://docs.conda.io/en/latest/miniconda.html) / [anaconda](https://www.anaconda.com/)
 
 and their respective dependencies.
 
