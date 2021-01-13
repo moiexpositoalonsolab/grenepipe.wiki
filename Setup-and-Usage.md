@@ -36,7 +36,7 @@ The above table contains two samples, `A` and `B`.
    with the first unit being paired-end, and the second unit being single-end (hence, the last column is simply left empty).
 
 Samples can either be in `fastq` format, or in compressed `fastq.gz` format (the file extension
-itself does not matter though).
+itself does not matter though). See also [our exemplary sample](https://github.com/lczech/grenepipe/blob/master/data/samples.tsv).
 
 Columns have to be labelled as above (that is, simply copy the first row over to your table,
 making sure that the tabs stay tabs and don't turn into spaces accidentally). 
