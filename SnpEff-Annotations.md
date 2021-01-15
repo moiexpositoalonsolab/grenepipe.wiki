@@ -42,7 +42,7 @@ With a correct name in place, grenepipe will take care of downloading the respec
 
 ## Output format
 
-Also note that SnpEff changed its output format at some point, which can be changed for backwards
+Note that SnpEff changed its output format at some point, which can be changed for backwards
 compatibility via the `-formatEff` option, see https://pcingola.github.io/SnpEff/se_commandline/
 for details. That option can set via your `config.yaml` file (along with other needed options of
 course) as needed under the key `params: snpeff: extra`.
