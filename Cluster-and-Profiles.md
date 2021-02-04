@@ -6,6 +6,10 @@ In grenepipe, we provide a starting point for snakemake profiles, which might co
 
 ## Usage
 
+Typically, cluster environments provide a "login node" from which you submit jobs to the "compute nodes" of the cluster. In such a setup, you want to make sure that snakemake keeps running and submitting jobs for you, even when you close your terminal session on the login node. To this end, we recommend using Unix/Linux tools such as [tmux](https://en.wikipedia.org/wiki/Tmux) or [screen](https://en.wikipedia.org/wiki/GNU_Screen), which enable you to detach your session, and return to it later.
+
+Then, you need to tell snakemake to actually use the cluster profile, so that jobs are not accidentally run on the login node.
+
 Example: 
 
     snakemake --profile profiles/slurm ...
