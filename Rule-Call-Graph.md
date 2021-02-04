@@ -6,7 +6,7 @@ has the following rule dependencies and data flow:
 If configured to use different tools, such as `bowtie2` and `bcftools call`,
 the graph might look different, depending on which extra steps are needed for these tools.
 
-To get the rule dependency graph and the complete job call graph, use
+To get the rule dependency graph (which rules depend on which other rules, as in the graph above) and the complete job call graph (called DAG, directed acyclic graph, which contains nodes for all jobs of all files that will be executed), use
 
     snakemake --rulegraph | dot -Tsvg > rules.svg
     snakemake --dag | dot -Tsvg > dag.svg
