@@ -22,6 +22,7 @@ and then do not need to specify `--profile` each time when calling snakemake.
 
 The [`local`](https://github.com/lczech/grenepipe/tree/master/profiles/local) profile is meant 
 as a helper to not having to set all necessary settings by hand each time snakemake is called.
+Not really needed, but if you find yourself using a lot of individual snakemake settings, it might come in handy.
 
 ### Slurm
 
