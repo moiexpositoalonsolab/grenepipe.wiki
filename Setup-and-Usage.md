@@ -53,7 +53,7 @@ Usage: It only needs the directory to scan as input, and optionally takes the ou
 
     ./generate-table.py <directory-with-fastq-files> [<output-file-name=samples.tsv>]
 
-If your file naming fits the above scheme, you can use the script to generate the table for you.
+If your file naming fits the above scheme, you can use the script to generate the table for you. If not, please [let us know](https://github.com/lczech/grenepipe/issues), so that we can adapt the script to other file naming schemes as well!
 
 ## Reference Genome Preparation
 
