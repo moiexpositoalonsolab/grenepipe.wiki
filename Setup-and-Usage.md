@@ -42,6 +42,8 @@ Columns have to be labelled as above (that is, simply copy the first row over to
 making sure that the tabs stay tabs and don't turn into spaces accidentally). 
 Currently, the "platform" column is ignored (put in any value you like), but is needed, to be future-proof.
 
+**Automation:** We also provide a script located at [`tools/generate-table.py`](https://github.com/lczech/grenepipe/blob/master/tools/generate-table.py) that automatically generates the samples table for paired end reads by scanning a directory of fastq files. It scans for all files ending in `.fastq`, `.fa`, `.fq`, `.fastq.gz`, `.fa.gz`, and `.fq.gz`, and matches pairs by looking for file names that only differ in a `1` and `2` for forward and backward files. If your file naming scheme is like that, you can use the script to generate the table for you.
+
 ## Reference Genome Preparation
 
 As input, we only expect the reference genome in `fasta` format. However, we need to process this file to get indices and other information, prior to running the main pipeline.
