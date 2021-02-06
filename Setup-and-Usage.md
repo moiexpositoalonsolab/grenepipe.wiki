@@ -75,7 +75,10 @@ Once this is done, simply run
 
 from the main grenepipe directory, to execute the whole pipeline.
 
-Of course, any additional snakemake options can be set as needed. See below for two important options, and see the snakemake [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for all options.
+Of course, any additional snakemake options can be set as needed:
+  - See below for two important options.
+  - See our [Cluster-and-Profiles](../wiki/Cluster-and-Profiles) documentation for cluster environments.
+  - See the snakemake [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for all options.
 
 ## Output
 
