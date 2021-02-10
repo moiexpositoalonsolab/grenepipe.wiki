@@ -9,6 +9,11 @@ Also, there might be cases where you only want the quality control without the a
 for example, to get an overview of the quality of some sequencing run.
 In that case, you can also just run all the pipeline steps needed to obtain the MultiQC report by calling
 
+    snakemake [other options] all_qc
+
+which is a special rule that only runs the jobs necessary to get the MultiQC report.
+
+<!--
     snakemake [other options] --until multiqc
 
 or
@@ -16,6 +21,7 @@ or
     snakemake [other options] multiqc
 
 In this case, those two are equivalent, see [the Snakemake CLI](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for details.
+-->
 
 **Important remark:** Note however that by default, SnpEff is an input to MultiQC, which itself depends on the variant calls,
 meaning that by default, the variant calling is still being run. So, if SnpEff is not needed in your MultiQC report,
