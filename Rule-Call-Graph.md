@@ -11,4 +11,4 @@ To get the rule dependency graph (which rules depend on which other rules, as in
     snakemake --rulegraph | dot -Tsvg > rules.svg
     snakemake --dag | dot -Tsvg > dag.svg
 
-Note that you might need to specify the `--directory` in which your `config.yaml` is located for the above snakemake calls.
+Note that you might need to specify the `--directory` in which your `config.yaml` is located for the above snakemake calls. Also, these commands need [graphviz](https://graphviz.org/download/) to be installed, which provides the `dot` command to draw the graph layout.
