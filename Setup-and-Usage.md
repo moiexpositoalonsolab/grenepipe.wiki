@@ -5,7 +5,9 @@ For the pipeline to run, we need
   - [snakemake](https://snakemake.readthedocs.io/en/stable/)
   - [conda](https://docs.conda.io/en/latest/) / [miniconda](https://docs.conda.io/en/latest/miniconda.html) / [anaconda](https://www.anaconda.com/)
 
-and their respective dependencies.
+to be available.
+
+Then, download grenepipe into the directory from where you want it to run - this can (and should) be a different directory as the one where your data is stored; see below for details.
 
 ## Overview and Configuration
 
@@ -13,7 +15,7 @@ The file [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config.
 
  *  Path to a table of all sample `fastq` files to process, see below for the expected format.
  *  Path to the reference genome `fasta` file, see below for the preparation step.
- *  Settings for which tools to use, and their parameters. There are a lot of tools and options. See the comments in that file for details on each of them.
+ *  Settings for which tools to use, and their parameters. There are a lot of tools and options. See the comments in the config file itself for details on each of them.
 
 Change this file to your needs.
 
