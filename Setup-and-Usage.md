@@ -67,7 +67,9 @@ As input, we only expect the reference genome in `fasta` format. However, we nee
 
 from the main grenepipe directory. This will run the `prep` rules of the pipeline. 
 
-If you are using a different working directory (see below), you have to specify `--directory` here as well, so that your `config.yaml` is found. The preparation step only needs this to locate the reference genome (and the known variants file, if used) - all other configurations are ignored in this step. That means, if you already ran this step for the same reference genome with a different config before, you do not need to run it again.
+If you are using a different working directory (see below), you have to specify `--directory` here as well, so that your `config.yaml` is found. The preparation step only needs this to locate the reference genome (and the known variants file, if used) - all other configurations are ignored in this step. 
+
+That means, if you already ran this step for the same reference genome with a different config before, you do not need to run it again. You can recognize this easily: If files with the same name as your reference fasta, but the additional extentions `.dict`, `.amb`, `.ann`, `.bwt`, `.fai`, `.pac`, and `.sa` exist in the same directory as the reference, you already ran this step for this reference.
 
 ## Running the Pipeline
 
