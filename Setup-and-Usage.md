@@ -124,5 +124,4 @@ so let's avoid that by setting
 
     snakemake [other options] --conda-prefix /path/to/some/stable/conda/directory
 
-This setup also allows to run snakemake with different datasets at the same time, e.g,
-in a cluster environment.
+This stores all conda environments in the specified directory.
