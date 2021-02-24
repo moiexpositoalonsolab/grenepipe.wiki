@@ -106,7 +106,9 @@ output files are written:
 
     snakemake [other options] --directory my-analysis
 
-Our typical setup looks as follows:
+That is, we are still calling snakemake from the main grenepipe directory as before, but this time specify a different `--directory` for is config and output files.
+
+Our typical (recommended) setup looks as follows:
 
  - For a new project/analysis, create a new directory. In that directory:
  - Create a `samples.tsv` table, listing all fastq file paths (which can be located wherever, depending on your preferences).
