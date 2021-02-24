@@ -106,7 +106,7 @@ output files are written:
 
     snakemake [other options] --directory my-analysis
 
-That is, we are still calling snakemake from the main grenepipe directory as before, but this time specify a different `--directory` for is config and output files.
+That is, we are still calling snakemake from the main grenepipe directory as before, but this time we specify a different `--directory` for the config and output files.
 
 Our typical (recommended) setup looks as follows:
 
