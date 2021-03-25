@@ -8,7 +8,9 @@ This contains all files minimally needed to run the pipeline:
   - `TAIR10_chr_all.fa.gz`: reference genome (here, Arabidopsis thaliana)
   - `samples/*.fastq.gz`: actual sequence data
 
-This can be fully analyzed by running the following two steps from the main grenepipe directory:
+The only change needed to use this are the file paths in `config.yaml` and `samples.tsv`, which need to fit with where grenepipe is located. 
+
+After this change, the data can be fully analyzed by running the following two steps from the main grenepipe directory:
 
     snakemake --use-conda --cores 4 --directory example/ --snakefile rules/prep.smk
 
