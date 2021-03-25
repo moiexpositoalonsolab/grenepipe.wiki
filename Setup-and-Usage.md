@@ -1,3 +1,5 @@
+This is the thorough walk-through. See [Quick Start and Full Example](../wiki/Quick-Start-and-Full-Example) for the short version.
+
 ## Prerequisites
 
 For the pipeline to run, we need
