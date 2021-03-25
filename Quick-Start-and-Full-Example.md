@@ -1,2 +1,26 @@
 This is meant for the impatient. See [Setup and Usage](../wiki/Setup-and-Usage) for the thorough explanation of all the steps.
 
+We provide a small test/exemplary data set at `[grenepipe/example](https://github.com/lczech/grenepipe/tree/master/example)`.
+This contains all files minimally needed to run the pipeline:
+
+  - `config.yaml`: to set up which input files, tools, and settings we are using.
+  - `samples.tsv`: table listing all input fastq files.
+  - `TAIR10_chr_all.fa.gz`: reference genome (here, Arabidopsis thaliana)
+  - `samples/*.fastq.gz`: actual sequence data
+
+This can be fully analyzed by running the following two steps from the main grenepipe directory:
+
+    snakemake --use-conda --cores 4 --directory example/ --snakefile rules/prep.smk
+
+to prepare the reference genome, and 
+
+    snakemake --use-conda --cores 4 --directory example/
+   
+to run the actual pipeline.
+
+The most important outputs of this are:
+
+  - The `annotated/all.vcf.gz` variant call file including SnpEff annotations
+  - The `qc/multiqc.html` MultiQC quality control statistics report
+
+See [Setup and Usage](../wiki/Setup-and-Usage) for more details.
