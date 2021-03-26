@@ -1,4 +1,4 @@
-This is meant for the impatient. See [Setup and Usage](../wiki/Setup-and-Usage) for the thorough explanation of all the steps.
+This is meant for the impatient. See [Setup and Usage](../wiki/Setup-and-Usage) for a thorough explanation of all the steps.
 
 We provide a small test/exemplary data set at [`grenepipe/example`](https://github.com/lczech/grenepipe/tree/master/example).
 This contains all files minimally needed to run the pipeline:
