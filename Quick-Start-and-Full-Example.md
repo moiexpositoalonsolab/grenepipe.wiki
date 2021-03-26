@@ -5,10 +5,10 @@ This contains all files minimally needed to run the pipeline:
 
   - `config.yaml`: to set up which input files, tools, and settings we are using.
   - `samples.tsv`: table listing all input fastq files.
-  - `TAIR10_chr_all.fa.gz`: reference genome (here, Arabidopsis thaliana)
-  - `samples/*.fastq.gz`: actual sequence data
+  - `TAIR10_chr_all.fa.gz`: reference genome (here, Arabidopsis thaliana).
+  - `samples/*.fastq.gz`: actual sequence data.
 
-The only change needed to use this are the file paths in `config.yaml` and `samples.tsv`, which need to fit with where grenepipe is located. 
+The only change needed to use this are the file paths in `config.yaml` and `samples.tsv`, which need to fit with where grenepipe is located. Simply replate all `/path/to` with the actual path to where you downloaded grenepipe to. 
 
 After this change, the data can be fully analyzed by running the following two steps from the main grenepipe directory:
 
