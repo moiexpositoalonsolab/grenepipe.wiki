@@ -1,14 +1,15 @@
 This is meant for the impatient. See [Setup and Usage](../wiki/Setup-and-Usage) for a thorough explanation of all the steps.
 
 We provide a small test/exemplary data set at [`grenepipe/example`](https://github.com/lczech/grenepipe/tree/master/example).
-This contains all files minimally needed to run the pipeline:
+This contains the files minimally needed to run the pipeline:
 
-  - `config.yaml`: to set up which input files, tools, and settings we are using.
   - `samples.tsv`: table listing all input fastq files.
   - `TAIR10_chr_all.fa.gz`: reference genome (here, Arabidopsis thaliana).
   - `samples/*.fastq.gz`: actual sequence data.
 
-The only change needed to use this are the file paths in `config.yaml` and `samples.tsv`, which need to fit with where grenepipe is located. Simply replace all `/path/to` in these two files with the actual path where you downloaded grenepipe to. 
+Lastly, a `config.yaml` file is needed to set up which input files, tools, and settings we are using. Simply copy this from the main grenepipe directory to the example directory.
+
+The only change needed are the file paths in `config.yaml` and `samples.tsv`, which need to fit with where grenepipe is located. Simply replace all `/path/to` in these two files with the actual path where you downloaded grenepipe to. 
 
 After this change, the data can be fully analyzed by running the following two steps from the main grenepipe directory:
 
