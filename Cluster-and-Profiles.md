@@ -12,7 +12,7 @@ Then, you need to tell snakemake to actually use the cluster profile, so that jo
 
 Example: 
 
-    snakemake --profile profiles/slurm ...
+    snakemake [other options] --profile profiles/slurm
 
 for our default `slurm` profile. Add or edit profiles as needed for your cluster environment.
 
