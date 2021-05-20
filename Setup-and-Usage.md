@@ -1,4 +1,4 @@
-This is the thorough walk-through. See [Quick Start and Full Example](../wiki/Quick-Start-and-Full-Example) for the short version.
+This is the thorough walk-through. See [Quick Start and Full Example](../wiki/Quick-Start-and-Full-Example) for the short version. We here expect basic familiarity with Snakemake - please read the [Snakemake Tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html) to get you up to speed.
 
 ## Prerequisites
 
