@@ -22,7 +22,7 @@ to run the actual pipeline.
 
 The most important outputs of this are:
 
-  - The `annotated/all.vcf.gz` variant call file including SnpEff annotations
-  - The `qc/multiqc.html` MultiQC quality control statistics report
+  - The `annotated/all.vcf.gz` variant call file including SnpEff annotations.
+  - The `qc/multiqc.html` MultiQC quality control statistics report.
 
 See [Setup and Usage](../wiki/Setup-and-Usage) for more details.
