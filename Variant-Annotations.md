@@ -60,7 +60,7 @@ key `settings: vep` is set to `true` (default).
 
 ### Reference genome
 
-For VEP to work, we need to select a reference genome (by name) that VEP understands. This is a bit tricky and does not to be documented all to well on their web page. In particular, we need to find the species name and the database build name and release version to automatically be able to download the data, called the "cache" in VEP.
+For VEP to work, we need to select a reference genome (by name) that VEP understands. This is a bit tricky and does not seem to be documented all to well on their web page. In particular, we need to find the species name and the database build name and release version to automatically be able to download the data, called the "cache" in VEP.
 
 It is important to note that the download FTP URL might have to be set, and this can be hard to find on their website. Follow the links for FTP directories that you find on the [vep_download](http://uswest.ensembl.org/info/docs/tools/vep/script/vep_download.html#installer) and [vep_cache](http://uswest.ensembl.org/info/docs/tools/vep/script/vep_cache.html#cache) pages, for example, and look for links of the form
 
