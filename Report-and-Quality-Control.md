@@ -23,8 +23,8 @@ or
 In this case, those two are equivalent, see [the Snakemake CLI](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for details.
 -->
 
-**Important remark:** Note however that by default, SnpEff is an input to MultiQC, which itself depends on the variant calls,
-meaning that by default, the variant calling is still being run. So, if SnpEff is not needed in your MultiQC report,
+**Important remark:** Note however that by default, SnpEff and VEP are inputs to MultiQC, which both depend on the variant calls.
+Hence, by default, the variant calling is still being run. So, if SnpEff and VEP are not needed in your MultiQC report,
 make sure to deactivate it in your `config.yaml` first!
 
 ## Snakemake Report
