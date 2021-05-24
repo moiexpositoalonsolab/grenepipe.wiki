@@ -16,7 +16,7 @@ Then, download grenepipe into the directory from where you want it to run - this
 The file [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config.yaml) in the main grenepipe directory contains all configurations for the data and the tools to use:
 
  *  Path to a table of all sample `fastq` files to process, see below for the expected format.
- *  Path to the reference genome `fasta` file, see below for the preparation step.
+ *  Path to the reference genome `fasta` file.
  *  Settings for which tools to use, and their parameters. There are a lot of tools and options. See the comments in the config file itself for details on each of them.
 
 Change this file to your needs.
@@ -59,31 +59,17 @@ Usage: It only needs the directory to scan as input, and optionally takes the ou
 
 If your file naming fits the above scheme, you can use the script to generate the table for you. If not, please [let us know](https://github.com/lczech/grenepipe/issues), so that we can adapt the script to other file naming schemes as well!
 
-## Reference Genome Preparation
-
-As input, we only expect the reference genome in `fasta` format. However, we need to process this file to get indices and other information, prior to running the main pipeline.
-
-**This has to be done prior to running the pipeline,** but only once for a given reference genome (and for a given known variants file, if used):
-
-    snakemake --cores <n> --use-conda --snakefile rules/prep.smk
-
-from the main grenepipe directory. This will run the `prep` rules of the pipeline. 
-
-If you are using a different working directory (see below), you have to specify `--directory` here as well, so that your `config.yaml` is found. The preparation step only needs this to locate the reference genome (and the known variants file, if used) - all other configurations are ignored in this step. 
-
-That means, if you already ran this step for the same reference genome with a different config before, you do not need to run it again. You can recognize this easily: If files with the same name as your reference fasta, but the additional extentions `.dict`, `.amb`, `.ann`, `.bwt`, `.fai`, `.pac`, and `.sa` exist in the same directory as the reference, you already ran this step for this reference.
-
 ## Running the Pipeline
 
-Once this is done, simply run
+Simply run
 
-    snakemake --cores <n> --use-conda
+    snakemake --cores <n> --use-conda [other options, see below]
 
-from the main grenepipe directory, to execute the whole pipeline.
+from the main grenepipe directory, to execute the whole pipeline in the main directory with the config file given there.
 
 Of course, any additional snakemake options can be set as needed:
 
-  - See below for two important options (working directory and conda environments).
+  - See below for **two important options** (working directory and conda environments).
   - See our [Cluster and Profiles](../wiki/Cluster-and-Profiles) documentation for cluster environments.
   - See the snakemake [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for all options.
 
@@ -91,8 +77,8 @@ Of course, any additional snakemake options can be set as needed:
 
 Once the pipeline is finished, there are several files of interest:
 
-  - `filtered/all.vcf.gz`: The full variant call result.
-  - `annotated/all.vcf.gz`: If SnpEff is activated in the `config.yaml` (it is by default), this is the annotated version of the above variant call result. See [SnpEff Annotations](../wiki/SnpEff-Annotations) for details on SnpEff in grenepipe.
+  - `filtered/all.vcf.gz`: The full variant call result (excluding SnpEff and VEP annotations).
+  - `annotated/[snpeff|vep].vcf.gz`: If SnpEff and/or VEP are activated in the `config.yaml` (both are by default), these are the annotated versions of the above variant call result. See [Variant Annotations](../wiki/Variant-Annotations) for details on SnpEff and VEP in grenepipe.
   - `qc/multiqc.html`: The [MultiQC](https://multiqc.info/) report. See also [Report and Quality Control](../wiki/Report-and-Quality-Control).
 
 The pipeline also keeps most intermediate files, in case they are needed for further analyses.
