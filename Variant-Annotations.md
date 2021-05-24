@@ -92,6 +92,8 @@ params:
     cache-url: "ftp://ftp.ebi.ac.uk/ensemblgenomes/pub/plants/current/variation/vep"
 ```
 
+In the latter example, Arabidopsis thaliana is a plant species, and hence not found in the default metazoan list that VEP uses. Hence, we have to set the cache URL accordingly.
+
 If you find a simpler way of finding the necessary settings, please let us know!
 
 ### Output format
