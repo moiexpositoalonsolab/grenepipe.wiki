@@ -67,15 +67,15 @@ It is important to note that the download FTP URL might have to be set, and this
     http://ftp.ensembl.org/pub/current_variation/indexed_vep_cache/
     ftp://ftp.ebi.ac.uk/ensemblgenomes/pub/plants/current/variation/vep
 
-If it starts with `http`, simply replace that with `ftp` in the grenepipe config file `cache-url` setting, see below.
+If it starts with `http://` (as the first of the two links above does), simply replace that by `ftp://` in the grenepipe config file `cache-url` setting, see below.
 
 For example, the following can be set in our grenepipe config file:
 
 ```
 params:
   vep:
-    species: homo_sapiens
-    build: GRCh38
+    species: "homo_sapiens"
+    build: "GRCh38"
     release: 98
     cache-url: "" # The VEP default works for Homo sapiens
 ```
@@ -86,12 +86,13 @@ or
 ```
 params:
   vep:
-    species: arabidopsis_thaliana
-    build: TAIR10
+    species: "arabidopsis_thaliana"
+    build: "TAIR10"
     release: 104
     cache-url: "ftp://ftp.ebi.ac.uk/ensemblgenomes/pub/plants/current/variation/vep"
 ```
 
+If you find a simpler way of finding the necessary settings, please let us know!
 
 ### Output format
 
