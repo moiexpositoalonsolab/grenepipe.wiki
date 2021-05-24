@@ -153,8 +153,14 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 **snpEff**
 > Cingolani P, Platts A, Wang LL, Coon M, Nguyen T, Wang L, et al. <br/>
 > A program for annotating and predicting the effects of single nucleotide polymorphisms, SnpEff: SNPs in the genome of Drosophila melanogaster strain w1118; iso-2; iso-3. <br/>
-> Fly . 2012. <br/>
+> Fly. 2012. <br/>
 > [doi:10.4161/fly.19695](https://doi.org/10.4161/fly.19695)
+
+**VEP**
+> McLaren W, Gil L, Hunt SE, Riat HS, Ritchie GRS, Thormann A, Flicek P, Cunningham F. <br/>
+> The Ensembl Variant Effect Predictor. <br/>
+> Genome Biology. 2016. <br/>
+> [doi:10.1186/s13059-016-0974-4](https://doi.org/10.1186/s13059-016-0974-4)
 
 **MultiQC**
 > Ewels P, Magnusson M, Lundin S, Käller M. <br/>
