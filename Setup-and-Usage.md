@@ -115,3 +115,22 @@ so let's avoid that by setting
     snakemake [other options] --conda-prefix /path/to/some/stable/conda/directory
 
 This stores all conda environments in the specified directory.
+
+## Running only parts of the pipeline
+
+Sometimes, you do not want to run all steps of the pipeline. To this end, we offer two shortcuts for this:
+
+ * Only run quality control, see also [this page](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Report-and-Quality-Control#multiqc).
+   
+       snakemake [other options] all_qc
+
+   This will produce all quality control statistics, including the MultiQC report.
+   Note that this might still need to run the whole variant calling if you activated SnpEff or VEP, as those will be included in the MultiQC report, and they depend on the variants. Deactivate them in the config to avoid this.
+
+ * Only run the mapping, to get a set of bam files.
+   
+       snakemake [other options] all_bams
+
+   This will yield all bam files that are requested in the config, i.e., just the sorted bams, the samtools filtered bams (e.g., for ancient DNA), the duplicate-marked bams, or the base quality recalibrated bams, in their respective output directories.
+
+Furthermore, snakemake offers to just run certain rules, see their [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for details.
