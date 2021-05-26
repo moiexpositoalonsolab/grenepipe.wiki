@@ -78,6 +78,12 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 > Genome Res. 2010. <br/>
 > [doi:10.1101/GR.107524.110](https://doi.org/10.1101/GR.107524.110)
 
+**samtool merge** and **samtool mpileup**
+> Li H, Handsaker B, Wysoker A, Fennell T, Ruan J, Homer N, et al. <br/>
+> The Sequence Alignment/Map format and SAMtools. <br/>
+> Bioinformatics. 2009. <br/>
+> [doi:10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)
+
 ## Damage profiling
 
 **mapDamage**
