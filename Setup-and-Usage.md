@@ -118,7 +118,7 @@ This stores all conda environments in the specified directory.
 
 ## Running only parts of the pipeline
 
-Sometimes, you do not want to run all steps of the pipeline. To this end, we offer two shortcuts for this:
+Sometimes, you do not want to run all steps of the pipeline. To this end, we offer some shortcuts:
 
  * Only run quality control, see also [this page](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Report-and-Quality-Control#multiqc).
    
@@ -133,4 +133,10 @@ Sometimes, you do not want to run all steps of the pipeline. To this end, we off
 
    This will yield all bam files that are requested in the config, i.e., just the sorted bams, the samtools filtered bams (e.g., for ancient DNA), the duplicate-marked bams, or the base quality recalibrated bams, in their respective output directories.
 
-Furthermore, snakemake offers to just run certain rules, see their [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for details.
+ * Only run the mapping, and the mpileup creation.
+   
+       snakemake [other options] all_pileups
+
+   This is the same as the above `all_bams` step, but additionally creates the `mpileup` files as specified in the config "settings:pileup" and "settings:pileup-merge".
+
+Furthermore, snakemake offers to just run certain rules, and has some other tricks up its sleeve, see their [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for details.
