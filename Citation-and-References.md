@@ -54,7 +54,7 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 > Nat Methods. 2012. <br/>
 > [doi:10.1038/nmeth.1923](https://doi.org/10.1038/nmeth.1923)
 
-**bwa mem**
+**bwa mem** and **bwa aln**
 > Li H, Durbin R. <br/>
 > Fast and accurate short read alignment with Burrows-Wheeler transform. <br/>
 > Bioinformatics. 2009. <br/>
