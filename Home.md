@@ -1,6 +1,6 @@
 ![grenepipe logo](https://github.com/lczech/grenepipe/blob/master/doc/logo/grenepipe.png?raw=true)
 
-Before running grenepipe, we expect basic familiarity with Snakemake, and recommend to read the [Snakemake Tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html) first.
+Before running grenepipe, we expect basic familiarity with Snakemake, and recommend to read the [Snakemake Tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html), or the [Short tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/short.html) first.
 
 Then, get started with grenepipe with either
 
