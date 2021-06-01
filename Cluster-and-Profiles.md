@@ -23,7 +23,8 @@ and then do not need to specify `--profile` each time when calling Snakemake.
 
 ## Troubleshooting
 
-Depending on the dataset, the default cluster settings might not work well. The most common issues are
+Finding errors and debugging in a cluster environment can be a bit tricky, as we have to follow traces of log files.
+For example, depending on the dataset, the default cluster settings might not work well. The most common issues are
 
  * an issue with the input data,
  * running out of (wall) time, and
