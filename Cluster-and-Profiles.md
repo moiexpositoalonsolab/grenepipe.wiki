@@ -27,6 +27,7 @@ Finding errors and debugging in a cluster environment can be a bit tricky, as we
 For example, depending on the dataset, the default cluster settings might not work well. The most common issues are
 
  * an issue with the input data,
+ * a cluster issue (e.g., a node failing) or a network issue (e.g., could not load a conda environment),
  * running out of (wall) time, and
  * running out of memory.
 
@@ -46,7 +47,7 @@ In these cases, slurm (and other workload managers) will abort the job, and Snak
 
 This error message can be used to investigate the error and look at further log files with more detail:
 
- 1. First, the log file of the tool being run should be checked, which in the above case is `logs/fastp/S1-1.log`. If there was an issue with the input data, this usually shows up here. In that case, you will have to fix the issue with the data, and run the pipeline again.
+ 1. First, the log file of the tool being run should be checked, which in the above case is `logs/fastp/S1-1.log`. If there was an issue with the input data, the cluster itself, or conda and the tool being run, this usually shows up here. In that case, you will have to fix the issue with the data, and run the pipeline again.
  2. If the problem is however too little memory or time, this log file might be empty. In that case, check the slurm log files for this job, which are located in your analysis directory under `slurm-logs`. The above Snakemake error message contains the external slurm job ID (`cluster_jobid: 8814415`, or `external: 8814415`); use for example `find slurm-logs/ -name "*8814415*"` to find the corresponding slurm log files.
  3. For example, you will find
 
