@@ -21,6 +21,57 @@ Alternatively, Snakemake looks for profiles in `~/.config/snakemake`. Hence, you
 the contents of the `local` or the `slurm` subdirectory to that location on your system, 
 and then do not need to specify `--profile` each time when calling Snakemake.
 
+## Troubleshooting
+
+Depending on the dataset, the default cluster settings might not work well. The most common issues are
+
+ * an issue with the input data,
+ * running out of (wall) time, and
+ * running out of memory.
+
+In these cases, slurm (and other workload managers) will abort the job, and Snakemake will print an error message such as
+
+    [Sat May 29 12:44:21 2021]
+    Error in rule trim_reads_pe:
+        jobid: 1244
+        output: trimmed/S1-1.1.fastq.gz, trimmed/S1-1.2.fastq.gz, trimmed/S1-1-pe-fastp.html, trimmed/S1-1-pe-fastp.json
+        log: logs/fastp/S1-1.log (check log file(s) for error message)
+        conda-env: /...
+        cluster_jobid: 8814415
+
+    Error executing rule trim_reads_pe on cluster (jobid: 1244, external: 8814415, jobscript: /.../snakejob.trim_reads_pe.1244.sh). 
+    For error details see the cluster log and the log files of the involved rule(s).
+    Trying to restart job 1244.
+
+This error message can be used to investigate the error and look at further log files with more detail:
+
+ 1. First, the log file of the tool being run should be checked, which in the above case is `logs/fastp/S1-1.log`. If there was an issue with the input data, this usually shows up here. In that case, you will have to fix the issue with the data, and run the pipeline again.
+ 2. If the problem is however too little memory or time, this log file might be empty. In that case, check the slurm log files for this job, which are located in your analysis directory under `slurm-logs`. The above Snakemake error message contains the external slurm job ID (`cluster_jobid: 8814415`, or `external: 8814415`); use for example `find slurm-logs/ -name "*8814415*"` to find the corresponding slurm log files.
+ 3. For example, you will find
+
+        slurm-logs/trim_reads_pe/snakejob.trim_reads_pe.sample=S1.unit=1.8814415.out
+        slurm-logs/trim_reads_pe/snakejob.trim_reads_pe.sample=S1.unit=1.8814415.err
+
+    Typically, the `.err` file will contain a description of why slurm stopped the job.
+ 4. That file, usually at its end, might contain the hint that we are looking for:
+
+        slurmstepd: error: Detected 1 oom-kill event(s) in step 8814415.batch cgroup. 
+        Some of your processes may have been killed by the cgroup out-of-memory handler.
+
+    So here, we ran out of allocated memory.
+
+Using this information, you can then edit your slum config file (e.g., `profiles/slurm/cluster_config.yaml`, or the `cluster_config.yaml` file in the `--profile` directory that you used). In the above example, `trim_reads_pe` ran out of memory, so we want to edit
+
+    trim_reads_pe:
+      mem: 1G
+
+to
+
+    trim_reads_pe:
+      mem: 5G
+
+to give it more memory. If time was the issue, change the line `time: x` (or add that line if not present) to the respective entry. If there is no entry for the particular job step, you can add one in the same manner as the other job step entries in that file, and simply add a line for `mem` or `time` as needed. All other properties are inherited from the `__default__` entry at the top of the file. See the [Snakemake Profiles](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) documentation, and if you are using slurm, see the [Snakemake slurm profile template](https://github.com/Snakemake-Profiles/slurm) documentation for details.
+
 ## Profiles
 
 ### Local
