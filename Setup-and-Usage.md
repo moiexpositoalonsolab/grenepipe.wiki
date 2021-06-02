@@ -78,7 +78,7 @@ Of course, any additional snakemake options can be set as needed:
 Once the pipeline is finished, there are several files of interest:
 
   - `filtered/all.vcf.gz`: The full variant call result (excluding SnpEff and VEP annotations).
-  - `annotated/[snpeff|vep].vcf.gz`: If SnpEff and/or VEP are activated in the `config.yaml` (both are by default), these are the annotated versions of the above variant call result. See [Variant Annotations](../wiki/Variant-Annotations) for details on SnpEff and VEP in grenepipe.
+  - `annotated/[snpeff|vep].vcf.gz`: If SnpEff and/or VEP are activated in the `config.yaml` (neither are by default), these are the annotated versions of the above variant call result. See [Variant Annotations](../wiki/Variant-Annotations) for details on SnpEff and VEP in grenepipe.
   - `qc/multiqc.html`: The [MultiQC](https://multiqc.info/) report. See also [Report and Quality Control](../wiki/Report-and-Quality-Control).
 
 The pipeline also keeps most intermediate files, in case they are needed for further analyses.
