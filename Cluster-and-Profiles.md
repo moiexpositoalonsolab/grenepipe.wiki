@@ -48,7 +48,7 @@ In these cases, slurm (and other workload managers) will abort the job, and Snak
 This error message can be used to investigate the error and look at further log files with more detail:
 
  1. First, the log file of the tool being run should be checked, which in the above case is `logs/fastp/S1-1.log`. If there was an issue with the input data, the cluster itself, or conda and the tool being run, this usually shows up here. In that case, you will have to fix the issue with the data or the tool, and run the pipeline again.
- 2. If the problem is however too little memory or time, this log file might be empty. In that case, check the slurm log files for this job, which are located in your analysis directory under `slurm-logs`. The above Snakemake error message contains the external slurm job ID (`cluster_jobid: 8814415`, or `external: 8814415`); use for example `find slurm-logs/ -name "*8814415*"` to find the corresponding slurm log files. Of course, for other workload managers, and depending on the `--profile` that you used, this might differ.
+ 2. If the problem is however too little memory or time, this log file might be empty. In that case, check the slurm log files for this job, which are located in your analysis directory under `slurm-logs`. The above Snakemake error message contains the external slurm job ID (`cluster_jobid: 8814415`, or `external: 8814415`); use for example `find slurm-logs/ -name "*8814415*"` to find the corresponding slurm log files. Of course, for other workload managers, and depending on where you obtained the `--profile` from, this might differ.
  3. For example, you will find
 
         slurm-logs/trim_reads_pe/snakejob.trim_reads_pe.sample=S1.unit=1.8814415.out
