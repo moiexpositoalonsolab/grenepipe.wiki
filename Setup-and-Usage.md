@@ -137,6 +137,6 @@ Sometimes, you do not want to run all steps of the pipeline. To this end, we off
    
        snakemake [other options] all_pileups
 
-   This is the same as the above `all_bams` step, but additionally creates the `mpileup` files as specified in the config "settings:pileup" and "settings:pileup-merge".
+   This is the same as the above `all_bams` step, but additionally creates the `mpileup` files as specified in the config "settings:pileups" list.
 
 Furthermore, snakemake offers to just run certain rules, and has some other tricks up its sleeve, see their [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for details.
