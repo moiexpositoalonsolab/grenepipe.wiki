@@ -101,7 +101,7 @@ Our typical (recommended) setup looks as follows:
  - For a new project/analysis, create a new directory. In that directory:
  - Create a `samples.tsv` table, listing all fastq file paths (which can be located wherever, depending on your preferences).
  - Copy the `config.yaml` into it, and edit as needed. In particular, edit the path to the `samples.tsv` table, and to the reference genome (which also can be located wherever).
- - Run the pipeline, specifying the `--directory` accordingly.
+ - Run the pipeline by calling snakemake from the main grenepipe directory, and specify the `--directory` to point to our newly created directory with the `samples.tsv` and `config.yaml` in it.
 
 This puts all your results and outputs in that new directory, which also includes the configuration (good for reproducibility), without cluttering the grenepipe main directory.
 
