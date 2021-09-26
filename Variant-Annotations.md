@@ -94,7 +94,7 @@ params:
 
 In the latter example, Arabidopsis thaliana is a plant species, and hence not found in the default metazoan list that VEP uses. Hence, we have to set the cache URL accordingly.
 
-If you find a simpler way of finding the necessary settings, please let us know!
+If you find a simpler way of finding the necessary settings, please [let us know](https://github.com/moiexpositoalonsolab/grenepipe/issues)!
 
 ### Output format
 
