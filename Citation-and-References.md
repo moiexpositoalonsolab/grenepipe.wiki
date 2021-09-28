@@ -61,7 +61,7 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 > [doi:10.1093/bioinformatics/btp324](https://doi.org/10.1093/bioinformatics/btp324)
 
 **bwa mem2** 
-> Vasimuddin M; Misra S; Li H; Aluru S. <br/>
+> Vasimuddin M, Misra S, Li H, Aluru S. <br/>
 > Efficient Architecture-Aware Acceleration of BWA-MEM for Multicore Systems. <br/>
 > 2019 IEEE International Parallel and Distributed Processing Symposium (IPDPS). 2019. <br/>
 > [doi:10.1109/IPDPS.2019.00041](https://doi.org/10.1109/IPDPS.2019.00041)
