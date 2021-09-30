@@ -9,7 +9,7 @@ For the pipeline to run, we need
 
 to be available.
 
-We currently require at least snakemake >= 5.7.0, but highly recommend using snakemake >= 5.18.0 and mamba, to be able to use `mamba` for dependency management via the [`snakemake --conda-frontend mamba`](https://snakemake.readthedocs.io/en/v5.18.0/executing/cli.html#CONDA) option when running the pipeline, as this is way faster for installing the tools that grenepipe uses.
+We currently require at least snakemake >= 5.7.0, but highly recommend using snakemake >= 5.18.0 and [mamba](https://mamba.readthedocs.io/en/latest/), to be able to use mamba for dependency management via the [`snakemake --conda-frontend mamba`](https://snakemake.readthedocs.io/en/v5.18.0/executing/cli.html#CONDA) option when running the pipeline, as this is way faster for installing the tools that grenepipe uses.
 
 Then, download grenepipe into the directory from where you want it to run - this can (and should) be a different directory as the one where your data is stored; see below for details.
 
