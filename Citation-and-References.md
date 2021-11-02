@@ -188,9 +188,9 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 > Bioinformatics. 2012. <br/>
 > [doi:10.1093/bioinformatics/bts480](https://doi.org/10.1093/bioinformatics/bts480)
 
-> Mölder F, Jablonski KP, Letcher B, Hall MB, Tomkins-Tinch CH, Sochat V, Forster J, Lee S, Twardziok SO, Kanitz A, Wilm A, Holtgrewe M, Rahmann S, Nahnsen S, Köster J.</br>
-> Sustainable data analysis with Snakemake.</br>
-> F1000Res 10, 33. 2021.</br>
+> Mölder F, Jablonski KP, Letcher B, Hall MB, Tomkins-Tinch CH, Sochat V, Forster J, Lee S, Twardziok SO, Kanitz A, Wilm A, Holtgrewe M, Rahmann S, Nahnsen S, Köster J. <br/>
+> Sustainable data analysis with Snakemake. <br/>
+> F1000Res 10, 33. 2021. <br/>
 > [doi:10.12688/f1000research.29032.2](https://doi.org/10.12688/f1000research.29032.2)
 
 **Bioconda**
