@@ -23,7 +23,8 @@ and then do not need to specify `--profile` each time when calling Snakemake.
 
 ## Troubleshooting
 
-Finding errors and debugging in a cluster environment can be a bit tricky, as we have to follow traces of log files.
+Finding errors and debugging in a cluster environment can be a bit tricky. Potential sources of error are snakemake, python, conda, slurm (or your cluster submission / workload manager system), all the tools being run, the grenepipe code itself, and the computer cluster (broken nodes, internet down, etc), and each of them manifests in a different way. That is an unfortunate part of any sufficiently complicated bioinformatics setup though. Often, some digging is needed, and we have to follow traces of log files.
+
 For example, depending on the dataset, the default cluster settings might not work well. The most common issues are
 
  * an issue with the input data,
