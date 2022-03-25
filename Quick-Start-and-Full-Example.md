@@ -10,9 +10,11 @@ This contains the files minimally needed to run the pipeline:
 the pipeline without known variants. It hence is of no actual use, and just for testing.
   - Lastly, a `config.yaml` file is needed to set up which input files, tools, and settings we are using. Simply copy this from the main grenepipe directory to the example directory.
 
-The only change needed are the file paths in `config.yaml` and `samples.tsv`, which need to fit with where grenepipe is located. Simply replace all `/path/to` in these two files with the actual path where you downloaded grenepipe to. 
+The only change needed are the file paths in `config.yaml` and `samples.tsv`, which need to fit with where grenepipe is located. Simply replace all `/path/to` in these two files with the actual path where you downloaded grenepipe to.
 
-After this change, the data can be fully analyzed by running the following command from the main grenepipe directory:
+Alternatively to copying `config.yaml` and changing file paths in there and in `samples.tsv`, you can also simply call `prepare.sh` in the `example` directory, which does these steps automatically.
+
+After this, the data can be fully analyzed by running the following command from the main grenepipe directory:
 
     snakemake --use-conda --cores 4 --directory example/
    
