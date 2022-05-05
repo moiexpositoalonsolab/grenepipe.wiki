@@ -11,6 +11,8 @@ to be available.
 
 We currently require at least snakemake >= 5.7.0, but highly recommend using snakemake >= 5.18.0 and [mamba](https://mamba.readthedocs.io/en/latest/), to be able to use mamba for dependency management via the [`snakemake --conda-frontend mamba`](https://snakemake.readthedocs.io/en/v5.18.0/executing/cli.html#CONDA) option when running the pipeline, as this is way faster for installing the tools that grenepipe uses.
 
+In cluster environments, we often find that versions are outdated, or tools not even available. We hence recommend to simply install your own [miniconda](https://docs.conda.io/en/latest/miniconda.html) locally for your user. Use `wget` to obtain the binary, and execute it to install locally, log out, log in again to activate it, and run `conda install mamba -n base -c conda-forge` to get mamba as well.
+
 Then, download grenepipe into the directory from where you want it to run - this can (and should) be a different directory as the one where your data is stored; see below for details.
 
 ## Preparing the environment
