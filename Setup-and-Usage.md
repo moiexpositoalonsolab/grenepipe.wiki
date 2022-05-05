@@ -13,6 +13,27 @@ We currently require at least snakemake >= 5.7.0, but highly recommend using sna
 
 Then, download grenepipe into the directory from where you want it to run - this can (and should) be a different directory as the one where your data is stored; see below for details.
 
+## Preparing the environment
+
+Snakemake, conda, python, pandas, and numpy are notorious for causing trouble when mixing their versions (see for example our issues [#5](https://github.com/moiexpositoalonsolab/grenepipe/issues/5) and [#21](https://github.com/moiexpositoalonsolab/grenepipe/issues/21)). We hence want to make sure to always use the same versions of these tools. We achieve that by running the main pipeline in an environment of its own that uses the same versions of the tools as the roles, instead of relying on the local versions of the tools. 
+
+Currently, we expect:
+
+  - snakemake == 5.32.1
+  - python == 3.7.10
+  - pandas == 1.3.1
+  - numpy == 1.21.0
+
+as listed in the [`grenepipe.yaml`](https://github.com/moiexpositoalonsolab/grenepipe/blob/master/envs/grenepipe.yaml) conda environment file.
+
+First, we install and activate that environment, from within the main grenepipe directory:
+
+    cd /path/to/grenepipe
+    mamba env create -f envs/grenepipe.yaml
+    conda activate grenepipe
+
+We recommend to use `mamba`, which is way faster than `conda` for this step. From here on, we assume that this is the environment from which we run the pipeline. Individual rules create their own environments, but they match the versions of python, pandas, and numpy specified above, and hence hopefully avoid any trouble due to mismatches.
+
 ## Overview and Configuration
 
 The file [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config.yaml) in the main grenepipe directory contains all configurations for the data and the tools to use:
