@@ -3,11 +3,19 @@ to wrap the configurations necessary for each cluster environment.
 
 In grenepipe, we provide a starting point for Snakemake profiles, which might come in handy when running the pipeline locally or in a cluster environment. Our profiles are located in [`grenepipe/profiles`](https://github.com/lczech/grenepipe/tree/master/profiles). Currently, we provide profiles for the [slurm workload manager](https://slurm.schedmd.com/documentation.html). See [the Snakemake-Profiles repository](https://github.com/Snakemake-Profiles) for templates for other cluster environments.
 
+## Cluster environments
+
+Many computer clusters come with a module system, where you can `module load` certain tools. In our experience, that rarely works with snakemake, as versions of tools will often mismatch. We hence want to use conda throughout the pipeline, both for installing snakemake and for all its dependencies (including python, pandas, numpy, etc). Hence, you only need to make sure that conda (or better: mamba) works on your cluster. This can either be via a module (if your cluster provides conda/mamba as a module), or simply a user-local installation of [Miniconda](https://docs.conda.io/en/latest/miniconda.html).
+
+Note that we again assume a consistent conda environment for running snakemake, as described in [Setup and Usage](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Setup-and-Usage#preparing-the-environment); see there how to install the necessary grenepipe conda environment. This also applies here, i.e., activate that environment before the below steps!
+
+When you run multiple analyses, make also sure to not re-create conda environments every time, as described in [Setup and Usage](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Setup-and-Usage#conda-environments).
+
 ## Usage
 
 Typically, cluster environments provide a "login node" from which you submit jobs to the "compute nodes" of the cluster. In such a setup, you want to make sure that Snakemake keeps running and submitting jobs for you, even when you close your terminal session on the login node. To this end, we recommend using Unix/Linux tools such as [tmux](https://en.wikipedia.org/wiki/Tmux) or [screen](https://en.wikipedia.org/wiki/GNU_Screen), which enable you to detach your session, and return to it later.
 
-That is, on the login node, start a screen or tmux session. In that session, start Snakemake with grenepipe as described below. Do not submit this main Snakemake command as a job itself - we do not want it to stop once that job runs out of time or the like. This main Snakemake call needs only few resources, as it merely submits and checks the actual compute jobs, so it is okay to run this on the login node. With the cluster profiles setup as described below, the actual compute jobs are then automatically submitted to the cluster compute nodes by Snakemake.
+That is, on the login node, start a screen or tmux session. In that session, start Snakemake with grenepipe as described below. Do not submit this main Snakemake command as a job itself - we do not want it to stop once that job runs out of time or the like. This main Snakemake call needs only few resources, as it merely submits and checks the actual compute jobs, so it should be okay to run this on the login node; you can also check with your cluster admins to make sure. With the cluster profiles setup as described below, the actual compute jobs are then automatically submitted to the cluster compute nodes by Snakemake.
 
 For this, you need to tell Snakemake to actually use the cluster profile, so that jobs are not accidentally run on the login node.
 
@@ -20,6 +28,21 @@ for our default `slurm` profile. Add or edit profiles as needed for your cluster
 Alternatively, Snakemake looks for profiles in `~/.config/snakemake`. Hence, you can also copy
 the contents of the `local` or the `slurm` subdirectory to that location on your system, 
 and then do not need to specify `--profile` each time when calling Snakemake.
+
+## TL;DR (aka Summary)
+
+Install the proper conda enviroment that we want for grenepipe:
+
+    cd /path/to/grenepipe
+    mamba env create -f envs/grenepipe.yaml
+
+Then start the pipeline within a tmux session, so that it keeps submitting jobs to the cluster, and make sure that conda environments are re-used across runs:
+
+    tmux new-session -s my-grenepipe-run
+    conda activate grenepipe
+    snakemake --conda-frontend mamba --conda-prefix ~/conda-envs --profile profiles/slurm/ --directory /path/to/config.yaml
+
+This should work for most slurm-base cluster systems out of the box, at last for smaller datasets. For larger datasets, more memory or wall time might be needed, as described below.
 
 ## Troubleshooting
 
