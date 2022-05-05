@@ -1,5 +1,7 @@
 This is meant for the impatient. See the [Snakemake Tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html) for how to work with Snakemake in general, and see [Setup and Usage](../wiki/Setup-and-Usage) for a thorough explanation of all the steps of grenepipe.
 
+## Example dataset
+
 We provide a small test/exemplary data set at [`grenepipe/example`](https://github.com/lczech/grenepipe/tree/master/example).
 This contains the files minimally needed to run the pipeline:
 
@@ -10,15 +12,25 @@ This contains the files minimally needed to run the pipeline:
 the pipeline without known variants. It hence is of no actual use, and just for testing.
   - Lastly, a `config.yaml` file is needed to set up which input files, tools, and settings we are using. Simply copy this from the main grenepipe directory to the example directory.
 
-The only change needed are the file paths in `config.yaml` and `samples.tsv`, which need to fit with where grenepipe is located. Simply replace all `/path/to` in these two files with the actual path where you downloaded grenepipe to.
+The only change needed are the file paths in `config.yaml` and `samples.tsv`, which need to fit with where grenepipe is located. Simply call `prepare.sh` in the `example` directory, which adjusts the paths in these files as needed.
 
-Alternatively to copying `config.yaml` and changing file paths in there and in `samples.tsv`, you can also simply call `prepare.sh` in the `example` directory, which does these steps automatically.
+## Preparing the environment
+
+Snakemake, conda, python, pandas, and numpy are notorious for causing trouble when mixing their versions. We make sure to always use the same versions of these tools by running the main pipeline in an environment of its own, instead of using your local versions of the tools. First install and activate the environment, from within the main grenepipe directory:
+
+    cd /path/to/grenepipe
+    mamba env create -f envs/grenepipe.yaml
+    conda activate grenepipe
+
+Instead of `mamba`, you can also use `conda`, but it's not as fast.
+
+## Running the pipeline
 
 After this, the data can be fully analyzed by running the following command from the main grenepipe directory:
 
     snakemake --use-conda --cores 4 --directory example/
    
-to run the actual pipeline.
+to run the actual pipeline. We recommend specifying `--conda-frontend mamba` (since snakemake 5.18.0), for speed.
 
 The most important outputs of this are:
 
