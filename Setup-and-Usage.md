@@ -26,7 +26,7 @@ Currently, we expect:
 
 as listed in the [`grenepipe.yaml`](https://github.com/moiexpositoalonsolab/grenepipe/blob/master/envs/grenepipe.yaml) conda environment file.
 
-First, we install and activate that environment, from within the main grenepipe directory:
+We install and activate that environment, from within the main grenepipe directory:
 
     cd /path/to/grenepipe
     mamba env create -f envs/grenepipe.yaml
