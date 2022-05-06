@@ -11,6 +11,8 @@ Note that we again assume a consistent conda environment for running snakemake, 
 
 When you run multiple analyses, make also sure to specify a `--conda-prefix` in order to not re-create conda environments every time, as described in [Setup and Usage](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Setup-and-Usage#conda-environments).
 
+**Rule of thumb:** Clusters often have hiccups - some temporary network issues, some node having a problem, or jobs failing for no apparent reason, etc. No worries, just wait until snakemake/grenepipe stops running and until all currently running jobs in the queue are done (or kill them manually), and start the pipeline again, with the same command as before. It will continue where it left off.
+
 ## Usage
 
 Typically, cluster environments provide a "login node" from which you submit jobs to the "compute nodes" of the cluster. In such a setup, you want to make sure that Snakemake keeps running and submitting jobs for you, even when you close your terminal session on the login node. To this end, we recommend using Unix/Linux tools such as [tmux](https://en.wikipedia.org/wiki/Tmux) or [screen](https://en.wikipedia.org/wiki/GNU_Screen), which enable you to detach your session, and return to it later.
