@@ -34,6 +34,11 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 > Bioinformatics. 2018. <br/>
 > [doi:10.1093/bioinformatics/bty560](https://doi.org/10.1093/bioinformatics/bty560)
 
+**SeqPrep**
+> John, JS. <br/>
+> SeqPrep: Tool for stripping adaptors and/or merging paired reads with overlap into single reads. <br/>
+> https://github.com/jstjohn/SeqPrep
+
 **skewer**
 > Jiang H, Lei R, Ding S-W, Zhu S. <br/>
 > Skewer: a fast and accurate adapter trimmer for next-generation sequencing paired-end reads. <br/>
