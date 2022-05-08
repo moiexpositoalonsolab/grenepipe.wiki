@@ -70,7 +70,7 @@ itself does not matter though). See also [our exemplary table](https://github.co
 Columns have to be labelled as above (that is, simply copy the first row over to your table,
 making sure that the tabs stay tabs and don't turn into spaces accidentally). 
 
-The "platforms" column is optional. When the "settings: recalibrate-base-qualities" value is set in the `config.yaml`, we run GATK BaseRecalibrator, which needs to know the sequencing instrument/platform for each sample. This can be provided via the "platform" column in the table, as shown above. Alternatively, the "params: gatk: platform" setting in the `config.yaml` can be used to set the platform for all samples.
+The "platforms" column is optional. When the `settings: recalibrate-base-qualities` value is set in the `config.yaml`, we run GATK BaseRecalibrator, which needs to know the sequencing instrument/platform for each sample. This can be provided via the "platform" column in the table, as shown above. Alternatively, the `params: gatk: platform` setting in the `config.yaml` can be used to set the platform for all samples.
 
 ### Generate the table automatically
 
