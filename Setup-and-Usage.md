@@ -21,12 +21,12 @@ Snakemake, conda, python, pandas, and numpy are notorious for causing trouble wh
 
 Currently, we have tested grenepipe with:
 
-  - snakemake == 5.32.1
+  - snakemake == 7.6.1 (and down to 5.32.1, if needed)
   - python == 3.7.10
   - pandas == 1.3.1
-  - numpy == 1.21.0
+  - numpy == 1.21.2
 
-as listed in the [`grenepipe.yaml`](https://github.com/moiexpositoalonsolab/grenepipe/blob/master/envs/grenepipe.yaml) conda environment file.
+as listed in the [`grenepipe.yaml`](https://github.com/moiexpositoalonsolab/grenepipe/blob/master/envs/grenepipe.yaml) conda environment file. Note that somewhere between python 3.7.10 and 3.10.4, current versions of bcftools <= 1.13 are not compatible any more, and hence we currently do not use the latest python version.
 
 We install and activate that environment, from within the main grenepipe directory:
 
