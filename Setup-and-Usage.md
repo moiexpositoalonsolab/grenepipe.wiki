@@ -21,7 +21,7 @@ Snakemake, conda, python, pandas, and numpy are notorious for causing trouble wh
 
 Currently, we have tested grenepipe with:
 
-  - snakemake == 7.6.1 (and down to 5.32.1, if needed)
+  - snakemake == 7.6.1 (and down to 5.32.1 or even earlier, if needed)
   - python == 3.7.10
   - pandas == 1.3.1
   - numpy == 1.21.2
