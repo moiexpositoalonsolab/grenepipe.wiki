@@ -19,7 +19,7 @@ Then, download grenepipe into the directory from where you want it to run - this
 
 Snakemake, conda, python, pandas, and numpy are notorious for causing trouble when mixing their versions (see for example our issues [#5](https://github.com/moiexpositoalonsolab/grenepipe/issues/5) and [#21](https://github.com/moiexpositoalonsolab/grenepipe/issues/21)). We hence want to make sure to always use the same versions of these tools. We achieve that by running the main pipeline in an environment of its own that uses the same versions of the tools as the roles, instead of relying on the local versions of the tools. 
 
-Currently, we expect:
+Currently, we have tested grenepipe with:
 
   - snakemake == 5.32.1
   - python == 3.7.10
