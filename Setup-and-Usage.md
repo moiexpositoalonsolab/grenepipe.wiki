@@ -19,14 +19,14 @@ Then, download grenepipe into the directory from where you want it to run - this
 
 Snakemake, conda, python, pandas, and numpy are notorious for causing trouble when mixing their versions (see for example our issues [#5](https://github.com/moiexpositoalonsolab/grenepipe/issues/5) and [#21](https://github.com/moiexpositoalonsolab/grenepipe/issues/21)). We hence want to make sure to always use the same versions of these tools. We achieve that by running the main pipeline in an environment of its own that uses the same versions of the tools as the roles, instead of relying on the local versions of the tools. 
 
-Currently, we have tested grenepipe with:
+Currently, we recommend using grenepipe with:
 
-  - snakemake == 7.6.1 (and down to 5.32.1 or even earlier, if needed)
+  - snakemake == 6.0.5
   - python == 3.7.10
   - pandas == 1.3.1
   - numpy == 1.21.2
 
-as listed in the [`grenepipe.yaml`](https://github.com/moiexpositoalonsolab/grenepipe/blob/master/envs/grenepipe.yaml) conda environment file. Note that somewhere between python 3.7.10 and 3.10.4, current versions of bcftools <= 1.13 are not compatible any more, and hence we currently do not use the latest python version.
+as listed in the [`grenepipe.yaml`](https://github.com/moiexpositoalonsolab/grenepipe/blob/master/envs/grenepipe.yaml) conda environment file. Note that somewhere between python 3.7.10 and 3.10.4, current versions of bcftools <= 1.13 are not compatible any more, and hence we currently do not use the latest python version. Furthermore, we have tested grenepipe with different versions of Snakemake between 5.32.1 (and probably even earlier, if needed) and 7.6.1, and it generally works. Currently, there is [a bug in Snakemake >= 6.1.0](https://github.com/snakemake/snakemake/issues/1654) that affects the way [we use cluster profiles](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Cluster-and-Profiles), and hence use Snakemake 6.0.5 at the moment.
 
 We install and activate that environment, from within the main grenepipe directory:
 
