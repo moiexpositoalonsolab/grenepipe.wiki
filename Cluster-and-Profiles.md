@@ -42,7 +42,7 @@ Then start the pipeline within a tmux session, so that it keeps submitting jobs 
 
     tmux new-session -s my-grenepipe-run
     conda activate grenepipe
-    snakemake --conda-frontend mamba --conda-prefix ~/conda-envs --profile profiles/slurm/ --directory /path/to/config.yaml
+    snakemake --conda-frontend mamba --conda-prefix ~/conda-envs --profile profiles/slurm/ --directory /path/to/data
 
 This should work for most slurm-base cluster systems out of the box, at last for smaller datasets. For larger datasets, more memory or wall time might be needed, as described below.
 
