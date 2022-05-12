@@ -26,7 +26,7 @@ Instead of `mamba`, you can also use `conda`, but it's not as fast.
 
 ## Running the pipeline
 
-After this, the data can be fully analyzed by running the following command from the main grenepipe directory:
+Simply download grenepipe to somewhere. After this, the data can be fully analyzed by running the following command from the main grenepipe directory:
 
     snakemake --use-conda --cores 4 --directory example/
    
