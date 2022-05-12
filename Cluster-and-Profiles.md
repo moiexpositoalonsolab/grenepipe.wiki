@@ -11,7 +11,7 @@ Note that we again assume a consistent conda environment for running snakemake, 
 
 When you run multiple analyses, make also sure to specify a `--conda-prefix` in order to not re-create conda environments every time, as described in [Setup and Usage](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Setup-and-Usage#conda-environments).
 
-**Rule of thumb:** Clusters often have hiccups - some temporary network issues, some node having a problem, or jobs failing for no apparent reason, etc. No worries, just wait until snakemake/grenepipe stops running and until all currently running jobs in the queue are done (or kill them manually), and start the pipeline again, with the same command as before. It will continue where it left off.
+**Rule of thumb:** Clusters often have hiccups - some temporary network issues, some node having a problem, or jobs failing for no apparent reason, etc. No worries, just wait until snakemake/grenepipe stops running and until all currently running jobs in the queue are done (or kill them manually), and start the pipeline again, with the same command as before. It will continue where it left off. Only if the error is apparently caused by some bug or is persistent, it's worth looking into it in more detail (as described below).
 
 ## Usage
 
