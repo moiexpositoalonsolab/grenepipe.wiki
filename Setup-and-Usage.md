@@ -76,18 +76,18 @@ The "platforms" column is optional. When the `settings: recalibrate-base-qualiti
 
 We also provide a script located at [`tools/generate-table.py`](https://github.com/lczech/grenepipe/blob/master/tools/generate-table.py) that automatically generates the samples table for paired end reads by (recursively) scanning a directory of fastq files. It scans for all files ending in `.fastq`, `.fa`, `.fq`, `.fastq.gz`, `.fa.gz`, and `.fq.gz`, and matches pairs by looking for file names that only differ in a `1` and `2` (with a preference for `R1` and `R2`, in case of multiple matches) for forward and backward files, e.g.:
 
-    MLFH_L6_R1_001.fq.gz
-    MLFH_L6_R2_001.fq.gz
+    S1_R1_001.fq.gz
+    S1_R2_001.fq.gz
 
 The script prints the matched pairs that it determined. Everything before the matching `1` and `2` is considered to be the sample name (except for `R` if present, and any dashes or underscores), and everything after is used to determine the unit of the sample (identical text means same unit). For example, if two further files were present
 
-    MLFH_L6_R1_002.fq.gz
-    MLFH_L6_R2_002.fq.gz
+    S1_R1_002.fq.gz
+    S1_R2_002.fq.gz
 
 the script would consider them as a second unit (second run of a sequencing machine on the same biological sample). These four example files hence would yield a table with two lines:
 
-    MLFH_L6	1	MLFH_L6_R1_001.fq.gz	MLFH_L6_R2_001.fq.gz
-    MLFH_L6	2	MLFH_L6_R1_002.fq.gz	MLFH_L6_R2_002.fq.gz
+    S1	1	S1_R1_001.fq.gz	S1_R2_001.fq.gz
+    S1	2	S1_R1_002.fq.gz	S1_R2_002.fq.gz
 
 (leaving out platform here for simplicity)
 
