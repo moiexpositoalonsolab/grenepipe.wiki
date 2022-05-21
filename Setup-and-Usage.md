@@ -84,7 +84,7 @@ The script prints the matched pairs that it determined. Everything before the ma
     MLFH_L6_R1_002.fq.gz
     MLFH_L6_R2_002.fq.gz
 
-the script would consider them as a second unit (second run of a sequencing machine on the same biological sample).
+the script would consider them as a second unit (second run of a sequencing machine on the same biological sample). Files for which no match is found are considered to be unpaired.
 
 Usage: It only needs the directory to scan as input, and optionally takes the output file name for the table, which by default is `samples.tsv`:
 
