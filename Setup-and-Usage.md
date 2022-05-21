@@ -1,6 +1,6 @@
 This is the thorough walk-through. See [Quick Start and Full Example](../wiki/Quick-Start-and-Full-Example) for the short version. We here expect basic familiarity with Snakemake - please read the [Snakemake Tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html) to get up to speed.
 
-## Prerequisites
+# Prerequisites
 
 For the pipeline to run, we need
 
@@ -15,7 +15,7 @@ In cluster environments, we often find that versions are outdated, or tools not 
 
 Then, download grenepipe into the directory from where you want it to run - this can (and should) be a different directory as the one where your data is stored; see below for details.
 
-## Preparing the environment
+# Preparing the environment
 
 Snakemake, conda, python, pandas, and numpy are notorious for causing trouble when mixing their versions (see for example our issues [#5](https://github.com/moiexpositoalonsolab/grenepipe/issues/5) and [#21](https://github.com/moiexpositoalonsolab/grenepipe/issues/21)). We hence want to make sure to always use the same versions of these tools across all steps of the pipeline. We achieve that by running the main pipeline in an environment of its own with fixed versions of these tools, instead of relying on the local versions of the tools installed on your system. 
 
@@ -36,7 +36,7 @@ We install and activate that environment, from within the main grenepipe directo
 
 We recommend to use `mamba`, which is way faster than `conda` for this step. From here on, we assume that this is the environment from which we run the pipeline. Individual rules create their own environments, but they match the versions of python, pandas, and numpy specified above, and hence hopefully avoid any trouble due to mismatches.
 
-## Overview and Configuration
+# Overview and Configuration
 
 The file [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config.yaml) in the main grenepipe directory contains all configurations for the data and the tools to use:
 
@@ -48,7 +48,7 @@ Change this file to your needs.
 
 **Note that absolute file paths (starting with `/`) are needed in the config file!**
 
-## Samples Table
+# Samples Table
 
 The configuration (`config.yaml`) expects the key `data: samples` to point to a tab-separated
 table that lists all sample names and the absolute (!) paths to their `fastq` files:
@@ -72,7 +72,7 @@ making sure that the tabs stay tabs and don't turn into spaces accidentally).
 
 The "platforms" column is optional. When the `settings: recalibrate-base-qualities` value is set in the `config.yaml`, we run GATK BaseRecalibrator, which needs to know the sequencing instrument/platform for each sample. This can be provided via the "platform" column in the table, as shown above. Alternatively, the `params: gatk: platform` setting in the `config.yaml` can be used to set the platform for all samples.
 
-### Generate the table automatically
+# Generate the table automatically
 
 We also provide a script located at [`tools/generate-table.py`](https://github.com/lczech/grenepipe/blob/master/tools/generate-table.py) that automatically generates the samples table for paired end reads by (recursively) scanning a directory of fastq files. It scans for all files ending in `.fastq`, `.fa`, `.fq`, `.fastq.gz`, `.fa.gz`, and `.fq.gz`, and matches pairs by looking for file names that only differ in a `1` and `2` (with a preference for `R1` and `R2`, in case of multiple matches) for forward and backward files, e.g.:
 
@@ -99,7 +99,7 @@ Usage: It only needs the directory to scan as input, and optionally takes the ou
 
 If your file naming fits the above scheme, you can use the script to generate the table for you. If not, please [let us know](https://github.com/lczech/grenepipe/issues), so that we can adapt the script to other file naming schemes as well!
 
-## Running the Pipeline
+# Running the Pipeline
 
 Simply run
 
@@ -113,7 +113,7 @@ Of course, any additional snakemake options can be set as needed:
   - See our [Cluster and Profiles](../wiki/Cluster-and-Profiles) documentation for cluster environments.
   - See the snakemake [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for all options.
 
-## Output
+# Output
 
 Once the pipeline is finished, there are several files of interest:
 
@@ -123,7 +123,7 @@ Once the pipeline is finished, there are several files of interest:
 
 The pipeline also keeps most intermediate files, in case they are needed for further analyses.
 
-## Working Directory
+# Working Directory
 
 The above snakemake call will look for the `config.yaml` in the main directory, and produce output files there. This might get crowded.
 Also, one might want to use different configurations, i.e., different sets of input data,
@@ -145,7 +145,7 @@ Our typical (recommended) setup looks as follows:
 
 This puts all your results and outputs in that new directory, which also includes the configuration (good for reproducibility), without cluttering the grenepipe main directory.
 
-## Conda Environments
+# Conda Environments
 
 With the above setup, snakemake unfortunately stores all conda environments inside the specified
 `--directory`. That means, all conda environments are downloaded again and again for each `--directory`
@@ -156,7 +156,7 @@ so let's avoid that by setting
 
 This stores all conda environments in the specified directory.
 
-## Running only parts of the pipeline
+# Running only parts of the pipeline
 
 Sometimes, you do not want to run all steps of the pipeline. To this end, we offer some shortcuts:
 
@@ -181,7 +181,7 @@ Sometimes, you do not want to run all steps of the pipeline. To this end, we off
 
 Furthermore, snakemake offers to just run certain rules, and has some other tricks up its sleeve, see their [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for details.
 
-## Scaffolds
+# Scaffolds
 
 For some reference genomes, not all chromosomes/contigs have been fully assembled yet, and instead the reference genome consists of many small contigs/scaffolds. As some of the steps in the workflow however parallelize over contigs (for speed), this can lead to a large number of jobs being created, which in particular can cause issues when running in cluster environments.
 
