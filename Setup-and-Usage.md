@@ -13,7 +13,7 @@ We currently require at least snakemake >= 5.7.0, but highly recommend using sna
 
 In cluster environments, we often find that versions are outdated, or tools not even available. We hence recommend to simply install your own [miniconda](https://docs.conda.io/en/latest/miniconda.html) locally for your user. Use `wget` to obtain the binary (probably you want the generic linux one), and execute it to install locally, log out, log in again to activate it, and run `conda install mamba -n base -c conda-forge` to get mamba as well.
 
-Then, download grenepipe into the directory from where you want it to run - this can (and should) be a different directory as the one where your data is stored; see below for details.
+Then, download grenepipe into the directory from where you want it to run - this can (and should) be a different directory as the one where your data is stored; see below for details. We recommend to download a [release version](https://github.com/moiexpositoalonsolab/grenepipe/releases) for reproducibility - simply click the "Source code" link below the release description.
 
 # Preparing the environment
 
