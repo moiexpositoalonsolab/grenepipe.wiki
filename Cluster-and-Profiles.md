@@ -106,6 +106,8 @@ to give it more memory. If time was the issue, change the line `time: x` (or add
 
 ## Profiles
 
+Snakemake offers so-called [Profiles](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html#profiles) to adapt to specific cluster environments. In the academic world, the [slurm workload manager](https://slurm.schedmd.com/documentation.html) seems to be the most commonly used cluster system.
+
 ### Local
 
 The [`local`](https://github.com/lczech/grenepipe/tree/master/profiles/local) profile is meant 
