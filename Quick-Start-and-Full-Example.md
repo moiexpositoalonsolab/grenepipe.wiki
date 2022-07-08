@@ -12,7 +12,7 @@ This contains the files minimally needed to run the pipeline:
 the pipeline without known variants. It hence is of no actual use, and just for testing.
   - Lastly, a `config.yaml` file is needed to set up which input files, tools, and settings we are using. Simply copy this from the main grenepipe directory to the example directory.
 
-The only change needed are the file paths in `config.yaml` and `samples.tsv`, which need to fit with where grenepipe is located. Simply call `prepare.sh` in the `example` directory, which adjusts the paths in these files as needed.
+The only change needed are the file paths in `config.yaml` and `samples.tsv`, which need to fit with where grenepipe is located. Simply call `prepare.sh` in the `example` directory, which adjusts the paths in these files as needed. Note that we are using Arabidopsis thaliana as a small exemplary genome here; the pipeline works for other organisms as well.
 
 ## Preparing the environment
 
