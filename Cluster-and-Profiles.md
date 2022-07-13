@@ -3,7 +3,7 @@ to wrap the configurations necessary for each cluster environment.
 
 In grenepipe, we provide a starting point for Snakemake profiles, which might come in handy when running the pipeline locally or in a cluster environment. Our profiles are located in [`grenepipe/profiles`](https://github.com/lczech/grenepipe/tree/master/profiles). Currently, we provide profiles for the [slurm workload manager](https://slurm.schedmd.com/documentation.html). See [the Snakemake-Profiles repository](https://github.com/Snakemake-Profiles) for templates for other cluster environments.
 
-## Cluster environments
+# Cluster environments
 
 Many computer clusters come with a module system, where you can `module load` certain tools. In our experience, that rarely works with snakemake, as versions of tools will often mismatch. We hence want to use conda throughout the pipeline, both for installing snakemake and for all its dependencies (including python, pandas, numpy, etc). Hence, you only need to make sure that conda (or better: mamba) works on your cluster. This can either be via a module (if your cluster provides conda/mamba as a module), or simply a user-local installation of [Miniconda](https://docs.conda.io/en/latest/miniconda.html).
 
@@ -13,7 +13,7 @@ When you run multiple analyses, make also sure to specify a `--conda-prefix` in 
 
 **Rule of thumb:** Clusters often have hiccups - some temporary network issues, some node having a problem, or jobs failing for no apparent reason, etc. No worries, just wait until snakemake/grenepipe stops running and until all currently running jobs in the queue are done (or kill them manually), and start the pipeline again, with the same command as before. It will continue where it left off. Only if the error is apparently caused by some bug or is persistent, it's worth looking into it in more detail (as described below).
 
-## Usage
+# Usage
 
 Typically, cluster environments provide a "login node" from which you submit jobs to the "compute nodes" of the cluster. In such a setup, you want to make sure that Snakemake keeps running and submitting jobs for you, even when you close your terminal session on the login node. To this end, we recommend using Unix/Linux tools such as [tmux](https://en.wikipedia.org/wiki/Tmux) or [screen](https://en.wikipedia.org/wiki/GNU_Screen), which enable you to detach your session, and return to it later.
 
@@ -31,7 +31,7 @@ Alternatively, Snakemake looks for profiles in `~/.config/snakemake`. Hence, you
 the contents of the `local` or the `slurm` subdirectory to that location on your system, 
 and then do not need to specify `--profile` each time when calling Snakemake.
 
-## TL;DR (aka Summary)
+# TL;DR (aka Summary)
 
 Install the proper conda enviroment that we want for grenepipe:
 
@@ -50,7 +50,7 @@ Then start the pipeline within a tmux session, so that it keeps submitting jobs 
 
 This should work for most slurm-base cluster systems out of the box, at last for smaller datasets. For larger datasets, more memory or wall time might be needed, as described below.
 
-## Troubleshooting
+# Troubleshooting
 
 Finding errors and debugging in a cluster environment can be a bit tricky. Potential sources of error are snakemake, python, conda, slurm (or your cluster submission / workload manager system), all the tools being run, the grenepipe code itself, and the computer cluster (broken nodes, internet down, etc), and each of them manifests in a different way. That is an unfortunate part of any sufficiently complicated bioinformatics setup though. Often, some digging is needed, and we have to follow traces of log files.
 
@@ -104,17 +104,17 @@ to
 
 to give it more memory. If time was the issue, change the line `time: x` (or add that line if not present) to the respective entry. If there is no entry for the particular job step, you can add one in the same manner as the other job step entries in that file, and simply add a line for `mem` or `time` as needed. All other properties are inherited from the `__default__` entry at the top of the file. See the [Snakemake Profiles](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) documentation, and if you are using slurm, see the [Snakemake slurm profile template](https://github.com/Snakemake-Profiles/slurm) documentation for details.
 
-## Profiles
+# Profiles
 
 Snakemake offers so-called [Profiles](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html#profiles) to adapt to specific cluster environments. In the academic world, the [slurm workload manager](https://slurm.schedmd.com/documentation.html) seems to be the most commonly used cluster system.
 
-### Local
+## Local
 
 The [`local`](https://github.com/lczech/grenepipe/tree/master/profiles/local) profile is meant 
 as a helper to not having to set all necessary settings by hand each time Snakemake is called.
 Not really needed, but if you find yourself using a lot of individual Snakemake settings, it might come in handy.
 
-### Slurm
+## Slurm
 
 The [`slurm`](https://github.com/lczech/grenepipe/tree/master/profiles/slurm) profile is based 
 on the [Snakemake Profiles cookiecutter template](https://github.com/Snakemake-Profiles/slurm), 
@@ -138,7 +138,7 @@ into the submission script (via `#SBATCH` lines for example). Simply add those l
 similar to the ones already present in our `cluster_config.yaml` - that is, either to the `__default__`
 category for all jobs, or in sub-categories for individual rules only.
 
-### Memex
+## Memex
 
 The [`memex`](https://github.com/lczech/grenepipe/tree/master/profiles/memex) profile is a specialization 
 of the above slurm profile for the Carnegie Science cluster 
