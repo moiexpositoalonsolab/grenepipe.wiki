@@ -148,11 +148,3 @@ the profiles even more.
 Note that we re-used the submission scripts via symlinks, 
 and only copied the two config files to the memex profile directory.
 
-# Shadow Rules
-
-Snakemake offers a mechanism called [shadow rules](https://snakemake.readthedocs.io/en/v6.0.5/snakefiles/rules.html#shadow-rules), which result in each execution of a particular rule to be run in isolated temporary directories. This is generally useful to keep our working directories clean when programs generate a lot of unused/temporary files. We make use of this mechanism in particular for [`samtools sort`](http://www.htslib.org/doc/samtools-sort.html). This program creates temporary files that are not cleaned up when a cluster job runs out of time or otherwise fails, but which cause samtools to immediately terminate if called again, meaning that we cannot run it again with more time. Using a temporary shadow directory prevents this from happening, as the directory is never re-used.
-
-By default we do not activate shadow directories, to keep it simple and fast. Furthermore, we had issues with too many temporary files being created, leading to cluster slowdowns and max file quota being reached. We also experimented with some other solutions, such as setting the `-T` option of `samtools sort` via the `sort_extra` param, and creating and deleting temporary directories for that, but that failed due to issues with snakemake's handling of directories instead of files. Unfortunately, there seems to be not a good solution that fits every use case - some experimentation might hence be needed to get this to work properly.
-
-So, if you run into trouble with `samtools sort` in a particular rule, instead of the default (no shadow directory), you can turn this rule into a shadow rule via the `config.yaml` file. Note that some rules/wrappers use `samtools sort` implicitly. See the Snakemake documentation on [shadow rules](https://snakemake.readthedocs.io/en/v6.0.5/snakefiles/rules.html#shadow-rules) for details on which variants of shadow rules are available, and search the [`config.yaml`](https://github.com/moiexpositoalonsolab/grenepipe/blob/master/config.yaml) for `shadow` to find all rules for which we currently allow shadows.
-
