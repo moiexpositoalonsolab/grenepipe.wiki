@@ -44,9 +44,7 @@ The file [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config.
  *  Path to the reference genome `fasta` file.
  *  Settings for which tools to use, and their parameters. There are a lot of tools and options. 
 
-Change this file to your needs, and see the comments in the config file itself for details on each of the tools and settings.
-
-**Note that absolute file paths (starting with `/`) are needed in the config file!**
+**This is the main file that needs to be adapted in order to configure a run of the pipeline.** Change this file to your needs, and see the comments in the config file itself for details on each of the tools and settings. Note that absolute file paths (starting with `/`) are needed in the config file!
 
 # Samples Table
 
