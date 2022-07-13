@@ -179,6 +179,12 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 > Genome Biology. 2016. <br/>
 > [doi:10.1186/s13059-016-0974-4](https://doi.org/10.1186/s13059-016-0974-4)
 
+**SeqKit**
+> Shen W, Le S, Li Y, Hu F. <br/>
+> SeqKit: A Cross-Platform and Ultrafast Toolkit for FASTA/Q File Manipulation. <br/>
+> PLOS ONE 11(10), e0163962. 2016. <br/> 
+> [doi:10.1371/journal.pone.0163962](https://doi.org/10.1371/journal.pone.0163962)
+
 **MultiQC**
 > Ewels P, Magnusson M, Lundin S, Käller M. <br/>
 > MultiQC: Summarize analysis results for multiple tools and samples in a single report. <br/>
