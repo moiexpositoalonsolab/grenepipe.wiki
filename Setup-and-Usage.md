@@ -123,6 +123,8 @@ Once the pipeline is finished, there are several files of interest:
 
 The pipeline also keeps most intermediate files, in case they are needed for further analyses.
 
+Lastly, we provide statistics on the reference genome (number of sequences and their lenghts), using [SeqKit](https://bioinf.shenwei.me/seqkit), see also [doi:10.1371/journal.pone.0163962](https://doi.org/10.1371/journal.pone.0163962). The output file with the statistics is stored next to the reference genome file, with the additional suffix `.seqkit`.
+
 # Working Directory
 
 The above snakemake call will look for the `config.yaml` in the main directory, and produce output files there. This might get crowded.
