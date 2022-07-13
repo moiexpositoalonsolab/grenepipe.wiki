@@ -27,8 +27,6 @@ In this case, those two are equivalent, see [the Snakemake CLI](https://snakemak
 Hence, if either of them is activated, the variant calling is still being run. So, if SnpEff and VEP are not needed in your MultiQC report,
 make sure to deactivate them in your `config.yaml` first!
 
-Lastly, we provide statistics on the reference genome (number of sequences and their lenghts), using [SeqKit](https://bioinf.shenwei.me/seqkit), [doi:10.1371/journal.pone.0163962](https://doi.org/10.1371/journal.pone.0163962). The output file with the statistics is stored next to the reference genome file, with the additional suffix `.seqkit`.
-
 ## Snakemake Report
 
 We also offer to automatically generate a Snakemake report for a run of the pipeline
