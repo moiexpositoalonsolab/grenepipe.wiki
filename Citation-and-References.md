@@ -185,6 +185,12 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 > PLOS ONE 11(10), e0163962. 2016. <br/> 
 > [doi:10.1371/journal.pone.0163962](https://doi.org/10.1371/journal.pone.0163962)
 
+**bcftools stats**
+> Li H. <br/>
+> A statistical framework for SNP calling, mutation discovery, association mapping and population genetical parameter estimation from sequencing data. <br/>
+> Bioinformatics. 2011. <br/>
+> [doi:10.1093/bioinformatics/btr509](https://doi.org/10.1093/bioinformatics/btr509)
+
 **MultiQC**
 > Ewels P, Magnusson M, Lundin S, Käller M. <br/>
 > MultiQC: Summarize analysis results for multiple tools and samples in a single report. <br/>
@@ -221,6 +227,12 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 > Improved tools for biological sequence comparison. <br/>
 > Proceedings of the National Academy of Sciences. 1988. <br/>
 > [doi:10.1073/pnas.85.8.2444](https://doi.org/10.1073/pnas.85.8.2444)
+
+**SAM/BAM file format**
+> Li H, Handsaker B, Wysoker A, Fennell T, Ruan J, Homer N, Marth G, Abecasis G, Durbin R, 1000 Genome Project Data Processing Subgroup. <br/>
+> The Sequence Alignment/Map format and SAMtools. <br/>
+> Bioinformatics. 2009. <br/>
+> [doi:10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)
 
 **VCF file format**
 > Danecek P, Auton A, Abecasis G, Albers CA, Banks E, DePristo MA, et al. <br/>
