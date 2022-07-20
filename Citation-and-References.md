@@ -74,7 +74,7 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 **BamUtil clipOverlap**
 > Jun G, Wing MK, Abecasis GR, Kang HM. <br/>
 > An efficient and scalable analysis framework for variant extraction and refinement from population scale DNA sequence data. <br/>
-> Genome Research, 25(6), gr.176552.114. 2015.
+> Genome Research, 25(6), gr.176552.114. 2015. <br/>
 > [doi:10.1101/GR.176552.114](https://doi.org/10.1101/GR.176552.114)
 
 **Picard MarkDuplicates**
