@@ -71,6 +71,12 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 > 2019 IEEE International Parallel and Distributed Processing Symposium (IPDPS). 2019. <br/>
 > [doi:10.1109/IPDPS.2019.00041](https://doi.org/10.1109/IPDPS.2019.00041)
 
+**BamUtil clipOverlap**
+> Jun G, Wing MK, Abecasis GR, Kang HM. <br/>
+> An efficient and scalable analysis framework for variant extraction and refinement from population scale DNA sequence data. <br/>
+> Genome Research, 25(6), gr.176552.114. 2015.
+> [doi:10.1101/GR.176552.114](https://doi.org/10.1101/GR.176552.114)
+
 **Picard MarkDuplicates**
 > Broad Institute. <br/>
 > Picard toolkit. <br/>
