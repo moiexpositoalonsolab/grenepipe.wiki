@@ -11,7 +11,12 @@ to be available.
 
 We currently require at least snakemake >= 5.7.0, but highly recommend using snakemake >= 5.18.0 and [mamba](https://mamba.readthedocs.io/en/latest/), to be able to use mamba for dependency management via the [`snakemake --conda-frontend mamba`](https://snakemake.readthedocs.io/en/v5.18.0/executing/cli.html#CONDA) option when running the pipeline, as this is way faster for installing the tools that grenepipe uses.
 
-In cluster environments, we often find that versions are outdated, or tools not even available. We hence recommend to simply install your own [miniconda](https://docs.conda.io/en/latest/miniconda.html) locally for your user. Use `wget` to obtain the binary (probably you want the generic linux one), and execute it to install locally, log out, log in again to activate it, and run `conda install mamba -n base -c conda-forge` to get mamba as well.
+In cluster environments, we often find that versions are outdated, or tools not even available. We hence recommend to simply install your own [miniconda](https://docs.conda.io/en/latest/miniconda.html) locally for your user. Use `wget` to obtain the binary (probably you want the generic linux one), and execute it to install locally, log out, log in again to activate it, and also get mamba:
+
+    cd ~/path/to/my/software
+    wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+    sh Miniconda3-latest-Linux-x86_64.sh
+    conda install mamba -n base -c conda-forge
 
 Then, download grenepipe into the directory from where you want it to run - this can (and should) be a different directory as the one where your data is stored; see below for details. We recommend to download a [release version](https://github.com/moiexpositoalonsolab/grenepipe/releases) for reproducibility - simply click the "Source code" link below the release description.
 
@@ -26,9 +31,13 @@ Currently, we recommend using grenepipe with:
   - pandas == 1.3.1
   - numpy == 1.21.2
 
-as listed in the [`grenepipe.yaml`](https://github.com/moiexpositoalonsolab/grenepipe/blob/master/envs/grenepipe.yaml) conda environment file. Note that somewhere between python 3.7.10 and 3.10.4, current versions of bcftools <= 1.13 are not compatible any more, and hence we currently do not use the latest python version. Furthermore, we have tested grenepipe with different versions of Snakemake between 5.32.1 (and probably even earlier, if needed) and 7.6.1, and it generally works. Currently, there is [a bug in Snakemake >= 6.1.0](https://github.com/snakemake/snakemake/issues/1654) that affects the way [we use cluster profiles](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Cluster-and-Profiles), and hence use Snakemake 6.0.5 at the moment.
+as listed in the [`grenepipe.yaml`](https://github.com/moiexpositoalonsolab/grenepipe/blob/master/envs/grenepipe.yaml) conda environment file. 
 
-We install and activate that environment, from within the main grenepipe directory:
+<details><summary>A note on these versions.</summary>
+Note that somewhere between python 3.7.10 and 3.10.4, current versions of bcftools <= 1.13 are not compatible any more, and hence we currently do not use the latest python version. Furthermore, we have tested grenepipe with different versions of Snakemake between 5.32.1 (and probably even earlier, if needed) and 7.6.1, and it generally works. Currently, there is [a bug in Snakemake >= 6.1.0](https://github.com/snakemake/snakemake/issues/1654) that affects the way [we use cluster profiles](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Cluster-and-Profiles), and hence use Snakemake 6.0.5 at the moment.
+</details>
+
+We install and activate that environment, from within the directory that you dowloaded grenepipe into:
 
     cd /path/to/grenepipe
     mamba env create -f envs/grenepipe.yaml
