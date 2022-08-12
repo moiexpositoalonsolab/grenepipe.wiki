@@ -147,6 +147,19 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 > Genome Res. 2010. <br/>
 > [doi:10.1101/GR.107524.110](https://doi.org/10.1101/GR.107524.110)
 
+## Frequency calling
+
+**HAF-pipe**
+> Tilk S, Bergland A, Goodman A, Schmidt P, Petrov D, Greenblum S. <br/>
+> Accurate Allele Frequencies from Ultra-low Coverage Pool-Seq Samples in Evolve-and-Resequence Experiments. <br/>
+> G3: Genes|Genomes|Genetics. 2019.<br/>
+> [doi:10.1534/g3.119.400755](https://doi.org/10.1534/g3.119.400755)
+
+> Kessner D, Turner T, Novembre J. <br/>
+> Maximum Likelihood Estimation of Frequencies of Known Haplotypes from Pooled Sequence Data. <br/>
+> Molecular Biology and Evolution. 2013.<br/>
+> [doi:10.1093/molbev/mst016](https://doi.org/10.1093/molbev/mst016)
+
 ## Quality control, statistics, SNP annotation, reporting
 
 **FastQC**
