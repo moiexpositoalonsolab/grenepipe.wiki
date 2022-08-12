@@ -23,30 +23,30 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 >  [doi:10.1186/s13104-016-1900-2](https://doi.org/10.1186/s13104-016-1900-2)
 
 **Cutadapt**
-> **Cutadapt removes adapter sequences from high-throughput sequencing reads. **<br/>
+> **Cutadapt removes adapter sequences from high-throughput sequencing reads.** <br/>
 > Martin M. <br/>
 > EMBnet journal. 2011. <br/>
 > [doi:10.14806/ej.17.1.200](https://doi.org/10.14806/ej.17.1.200)
 
 **fastp**
-> **fastp: an ultra-fast all-in-one FASTQ preprocessor. **<br/>
+> **fastp: an ultra-fast all-in-one FASTQ preprocessor.** <br/>
 > Chen S, Zhou Y, Chen Y, Gu J. <br/>
 > Bioinformatics. 2018. <br/>
 > [doi:10.1093/bioinformatics/bty560](https://doi.org/10.1093/bioinformatics/bty560)
 
 **SeqPrep**
-> **SeqPrep: Tool for stripping adaptors and/or merging paired reads with overlap into single reads. **<br/>
+> **SeqPrep: Tool for stripping adaptors and/or merging paired reads with overlap into single reads.** <br/>
 > John, JS. <br/>
 > https://github.com/jstjohn/SeqPrep
 
 **skewer**
-> **Skewer: a fast and accurate adapter trimmer for next-generation sequencing paired-end reads. **<br/>
+> **Skewer: a fast and accurate adapter trimmer for next-generation sequencing paired-end reads.** <br/>
 > Jiang H, Lei R, Ding S-W, Zhu S. <br/>
 > BMC Bioinformatics. 2014. <br/>
 > [doi:10.1186/1471-2105-15-182](https://doi.org/10.1186/1471-2105-15-182)
 
 **trimmomatic**
-> **Trimmomatic: A flexible trimmer for Illumina sequence data. **<br/>
+> **Trimmomatic: A flexible trimmer for Illumina sequence data.** <br/>
 > Bolger AM, Lohse M, Usadel B. <br/>
 > Bioinformatics. 2014. <br/>
 > [doi:10.1093/bioinformatics/btu170](https://doi.org/10.1093/bioinformatics/btu170)
@@ -54,48 +54,48 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 ## Read mapping, duplication removal, and quality score recalibration
 
 **Bowtie 2**
-> **Fast gapped-read alignment with Bowtie 2. **<br/>
+> **Fast gapped-read alignment with Bowtie 2.** <br/>
 > Langmead B, Salzberg SL. <br/>
 > Nat Methods. 2012. <br/>
 > [doi:10.1038/nmeth.1923](https://doi.org/10.1038/nmeth.1923)
 
 **bwa mem** and **bwa aln**
-> **Fast and accurate short read alignment with Burrows-Wheeler transform. **<br/>
+> **Fast and accurate short read alignment with Burrows-Wheeler transform.** <br/>
 > Li H, Durbin R. <br/>
 > Bioinformatics. 2009. <br/>
 > [doi:10.1093/bioinformatics/btp324](https://doi.org/10.1093/bioinformatics/btp324)
 
 **bwa mem2** 
-> **Efficient Architecture-Aware Acceleration of BWA-MEM for Multicore Systems. **<br/>
+> **Efficient Architecture-Aware Acceleration of BWA-MEM for Multicore Systems.** <br/>
 > Vasimuddin M, Misra S, Li H, Aluru S. <br/>
 > 2019 IEEE International Parallel and Distributed Processing Symposium (IPDPS). 2019. <br/>
 > [doi:10.1109/IPDPS.2019.00041](https://doi.org/10.1109/IPDPS.2019.00041)
 
 **BamUtil clipOverlap**
-> **An efficient and scalable analysis framework for variant extraction and refinement from population scale DNA sequence data. **<br/>
+> **An efficient and scalable analysis framework for variant extraction and refinement from population scale DNA sequence data.** <br/>
 > Jun G, Wing MK, Abecasis GR, Kang HM. <br/>
 > Genome Research, 25(6), gr.176552.114. 2015. <br/>
 > [doi:10.1101/GR.176552.114](https://doi.org/10.1101/GR.176552.114)
 
 **Picard MarkDuplicates**
-> **Picard toolkit. **<br/>
+> **Picard toolkit.** <br/>
 > Broad Institute; 2018.<br/>
 > GitHub repository, online: http://broadinstitute.github.io/picard/
 
 **DeDup**
-> **EAGER: efficient ancient genome reconstruction. **<br/>
+> **EAGER: efficient ancient genome reconstruction.** <br/>
 > Peltzer A, Jäger G, Herbig A, Seitz A, Kniep C, Krause J, et al. <br/>
 > Genome Biol. 2016. <br/>
 > [doi:10.1186/s13059-016-0918-z](https://doi.org/10.1186/s13059-016-0918-z)
 
 **GATK BaseRecalibrator**
-> **The Genome Analysis Toolkit: A MapReduce framework for analyzing next-generation DNA sequencing data. **<br/>
+> **The Genome Analysis Toolkit: A MapReduce framework for analyzing next-generation DNA sequencing data.** <br/>
 > McKenna A, Hanna M, Banks E, Sivachenko A, Cibulskis K, Kernytsky A, et al. <br/>
 > Genome Res. 2010. <br/>
 > [doi:10.1101/GR.107524.110](https://doi.org/10.1101/GR.107524.110)
 
 **samtool merge** and **samtool mpileup**
-> **The Sequence Alignment/Map format and SAMtools. **<br/>
+> **The Sequence Alignment/Map format and SAMtools.** <br/>
 > Li H, Handsaker B, Wysoker A, Fennell T, Ruan J, Homer N, et al. <br/>
 > Bioinformatics. 2009. <br/>
 > [doi:10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)
@@ -109,14 +109,14 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 > Bioinformatics. 2011.<br/>
 > [doi:10.1093/bioinformatics/btr347](https://doi.org/10.1093/bioinformatics/btr347)
 
-> **mapDamage2.0: fast approximate Bayesian estimates of ancient DNA damage parameters. **<br/>
+> **mapDamage2.0: fast approximate Bayesian estimates of ancient DNA damage parameters.** <br/>
 > Jónsson H, Ginolhac A, Schubert M, Johnson PLF, Orlando L. <br/>
 > Bioinformatics. 2013.<br/>
 > [doi:10.1093/bioinformatics/btt193](https://doi.org/10.1093/bioinformatics/btt193)
 
 **DamageProfiler**
 
-> **DamageProfiler: Fast damage pattern calculation for ancient DNA. **<br/>
+> **DamageProfiler: Fast damage pattern calculation for ancient DNA.** <br/>
 > Neukamm J, Peltzer A, Nieselt K.<br/>
 > bioRxiv. 2020. <br/>
 > [doi:10.1101/2020.10.01.322206](https://doi.org/10.1101/2020.10.01.322206)
@@ -124,24 +124,24 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 ## Variant calling, genotyping, and filtering
 
 **bcftools call**
-> **A statistical framework for SNP calling, mutation discovery, association mapping and population genetical parameter estimation from sequencing data. **<br/>
+> **A statistical framework for SNP calling, mutation discovery, association mapping and population genetical parameter estimation from sequencing data.** <br/>
 > Li H. <br/>
 > Bioinformatics. 2011. <br/>
 > [doi:10.1093/bioinformatics/btr509](https://doi.org/10.1093/bioinformatics/btr509)
 
 **freebayes**
-> **Haplotype-based variant detection from short-read sequencing. **<br/>
+> **Haplotype-based variant detection from short-read sequencing.** <br/>
 > Garrison E, Marth G. <br/>
 > arXiv. 2012.<br/>
 > [arxiv:1207.3907](http://arxiv.org/abs/1207.3907)
 
-> **BEDOPS: high-performance genomic feature operations. **<br/>
+> **BEDOPS: high-performance genomic feature operations.** <br/>
 > Neph S, Kuehn MS, Reynolds AP, Haugen E, Thurman RE, Johnson AK, et al. <br/>
 > Bioinformatics. 2012;28. <br/>
 > [doi:10.1093/bioinformatics/bts277](https://doi.org/10.1093/bioinformatics/bts277)
 
 **GATK HaplotypeCaller**, **GATK SelectVariants**, **GATK VariantFiltration**, **GATK VariantRecalibrator**
-> **The Genome Analysis Toolkit: A MapReduce framework for analyzing next-generation DNA sequencing data. **<br/>
+> **The Genome Analysis Toolkit: A MapReduce framework for analyzing next-generation DNA sequencing data.** <br/>
 > McKenna A, Hanna M, Banks E, Sivachenko A, Cibulskis K, Kernytsky A, et al. <br/>
 > Genome Res. 2010. <br/>
 > [doi:10.1101/GR.107524.110](https://doi.org/10.1101/GR.107524.110)
@@ -149,7 +149,7 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 ## Frequency calling
 
 **HAF-pipe**
-> **Accurate Allele Frequencies from Ultra-low Coverage Pool-Seq Samples in Evolve-and-Resequence Experiments. **<br/>
+> **Accurate Allele Frequencies from Ultra-low Coverage Pool-Seq Samples in Evolve-and-Resequence Experiments.** <br/>
 > Tilk S, Bergland A, Goodman A, Schmidt P, Petrov D, Greenblum S. <br/>
 > G3: Genes|Genomes|Genetics. 2019.<br/>
 > [doi:10.1534/g3.119.400755](https://doi.org/10.1534/g3.119.400755)
