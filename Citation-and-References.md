@@ -2,7 +2,7 @@
 
 When using grenepipe, please cite:
 
-> grenepipe: A flexible, scalable, and reproducible pipeline to automate variant and frequency calling from sequence reads.<br/>
+> **grenepipe: A flexible, scalable, and reproducible pipeline to automate variant and frequency calling from sequence reads.**<br/>
 > Lucas Czech, Moises Exposito-Alonso.<br/>
 > arXiv. 2021.<br/>
 > [arXiv:2103.15167](https://arxiv.org/abs/2103.15167)
@@ -12,7 +12,7 @@ Furthermore, please do not forget to cite all tools that you selected to be run 
 ## Read trimming
 
 **AdapterRemoval**
-> AdapterRemoval: Easy cleaning of next-generation sequencing reads.<br/>
+> **AdapterRemoval: Easy cleaning of next-generation sequencing reads.**<br/>
 > Lindgreen S.<br/>
 > BMC Res Notes. 2012.<br/>
 > [doi:10.1186/1756-0500-5-337](https://doi.org/10.1186/1756-0500-5-337)
