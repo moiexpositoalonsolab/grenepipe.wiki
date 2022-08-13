@@ -48,7 +48,9 @@ The data can then be fully analyzed by running the following command from the ma
 snakemake --use-conda --cores 4 --directory example/
 ```
    
-to run the actual pipeline. We recommend specifying `--conda-frontend mamba`, for speed.
+to run the actual pipeline. We recommend specifying `--conda-frontend mamba`, for speed. 
+
+**Note:** Snakemake always needs to be run from within the grenepipe directory; you always specify where your config file is (and hence, where the output files are produced) via the `--directory` option.
 
 The most important outputs of this are:
 
