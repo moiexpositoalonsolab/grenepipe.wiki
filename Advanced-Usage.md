@@ -24,7 +24,7 @@ Using a different `--directory` for each run will also easily allow you to repea
 
 With the typical setup, snakemake unfortunately stores all conda environments inside the specified `--directory`. That means, all conda environments are downloaded again and again for each `--directory` (i.e., each run of the pipeline) that we use. This is of course not desirable (and it is mysterious why snakemake behaves that way), so let's avoid that by setting
 
-    snakemake [other options] --conda-prefix /path/to/some/conda/directory
+    snakemake [other options] --conda-prefix ~/path/to/my/software/conda-envs
 
 This stores all conda environments in the specified directory. This can be in your home directory (`~/conda-envs`) for example. Just make sure to use the same prefix for every run.
 
