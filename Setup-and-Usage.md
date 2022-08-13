@@ -88,7 +88,7 @@ Columns have to be labelled as above (that is, simply copy the first row over to
 making sure that the tabs stay tabs and don't turn into spaces accidentally). 
 
 <details>
-<summary>[Expand] The "platforms" columns and GATK BaseRecalibrator.</summary>
+<summary>[Expand] The "platform" column and GATK BaseRecalibrator.</summary>
 
 The "platforms" column is optional. When the `settings: recalibrate-base-qualities` value is set in the `config.yaml`, we run [GATK BaseRecalibrator](https://gatk.broadinstitute.org/hc/en-us/articles/360036898312-BaseRecalibrator), which needs to know the sequencing instrument/platform for each sample. This can be provided via the "platform" column in the table, as shown above, for each sample individually. Alternatively, the `params: gatk: platform` setting in the `config.yaml` can be used to set the platform for all samples.
 </details>
