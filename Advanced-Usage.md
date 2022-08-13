@@ -12,7 +12,7 @@ That is, we are still calling snakemake from the main grenepipe directory, but t
 Our typical (recommended) setup looks as follows:
 
  - For a new project/analysis, create a new directory. In that directory:
- - Create a `samples.tsv` table, listing all fastq file paths (which can be located wherever, depending on your preferences). Note that your actual sequence data (fastq files) do _not_ need to be stored there as well - and we even recommend to not have them stored with your analysis. They can be in some safe storage on your cluster, and only need to be referenced from the samples table.
+ - Create a `samples.tsv` table, listing all fastq file paths (which can be located wherever, depending on your preferences). Note that your actual sequence data (fastq) files do _not_ need to be stored there as well - and we even recommend to not have them stored with your analysis. They can be in some safe storage on your cluster, and only need to be referenced from the samples table.
  - Copy the `config.yaml` into it, and edit as needed. In particular, edit the path to the `samples.tsv` table, and to the reference genome (which also can be located wherever).
  - Run the pipeline by calling snakemake from the main grenepipe directory, and specify the `--directory` to point to our newly created directory with the `samples.tsv` and `config.yaml` in it.
 
