@@ -64,6 +64,52 @@ Now you should see the Snakemake output again.
 
 **Note:** Large clusters tend to have multiple login nodes, to distribute load between them. Your tmux session lives only on the node where it was started. Hence, take note of this; you might need to `ssh login-xyz` to that node if your initial login put you on a different login node.
 
+# Profiles
+
+Snakemake offers so-called [Profiles](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html#profiles) to adapt to specific cluster environments. In the academic world, the [slurm workload manager](https://slurm.schedmd.com/documentation.html) seems to be the most commonly used cluster system.
+
+In grenepipe, we provide a starting point for Snakemake profiles, which might come in handy when running the pipeline locally or in a cluster environment. Our profiles are located in [`grenepipe/profiles`](https://github.com/lczech/grenepipe/tree/master/profiles). Currently, we provide profiles for the [slurm workload manager](https://slurm.schedmd.com/documentation.html). See [the Snakemake-Profiles repository](https://github.com/Snakemake-Profiles) for templates for other cluster environments.
+
+## Slurm
+
+The [`slurm`](https://github.com/lczech/grenepipe/tree/master/profiles/slurm) profile is based 
+on the [Snakemake Profiles cookiecutter template](https://github.com/Snakemake-Profiles/slurm), 
+and is a general starting point for running grenepipe on slurm-based clusters that should work 
+out of the box on most systems.
+
+We also extended the original template as follows:
+
+ - Slurm log files are collected in a subdirectory, instead of cluttering the main directory.
+ - We write some more debugging log files that list how jobs are submitted to the cluster.
+ - Some more quality of life additions and fixes, nicer output, etc.
+
+There are two files of interest for customization:
+
+ - `config.yaml`: General Snakemake configuration, similar to what the above "local" profile offers.
+   It also sets the submission scripts for slurm as needed.
+ - `cluster_config.yaml`: This file contains per-rule customization, for example, execution times,
+   memory limits, partitions and user names to use for the submission, etc.
+
+The latter file is also important to set further slurm attributes that would normally go directly
+into the submission script (via `#SBATCH` lines for example). Simply add those lines as key-value pairs
+similar to the ones already present in our `cluster_config.yaml` - that is, either to the `__default__`
+category for all jobs, or in sub-categories for individual rules only.
+
+## Local
+
+The [`local`](https://github.com/lczech/grenepipe/tree/master/profiles/local) profile is meant 
+as a helper to not having to set all necessary settings by hand each time Snakemake is called.
+Not really needed, but if you find yourself using a lot of individual Snakemake settings, it might come in handy.
+
+## Memex
+
+The [`memex`](https://github.com/lczech/grenepipe/tree/master/profiles/memex) profile is a specialization 
+of the above slurm profile for the Carnegie Science cluster 
+["memex"](https://carnegiescience.edu/memex). It here serves as an example of how to customize
+the profiles even more.
+
+Note that we re-used the submission scripts via symlinks, and only copied the two config files to the memex profile directory.
+
 # Troubleshooting
 
 Finding errors and debugging in a cluster environment can be a bit tricky. Potential sources of error are snakemake, python, conda, slurm (or your cluster submission / workload manager system), all the tools being run, the grenepipe code itself, and the computer cluster (broken nodes, internet down, etc), and each of them manifests in a different way. That is an unfortunate part of any sufficiently complicated bioinformatics setup though. Often, some digging is needed, and we have to follow traces of log files.
@@ -129,50 +175,4 @@ to
       mem: 5G
 
 to give it more memory. If time was the issue, change the line `time: x` (or add that line if not present) to the respective entry. If there is no entry for the particular job step, you can add one in the same manner as the other job step entries in that file, and simply add a line for `mem` or `time` as needed. All other properties are inherited from the `__default__` entry at the top of the file. See the [Snakemake Profiles](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) documentation, and if you are using slurm, see the [Snakemake slurm profile template](https://github.com/Snakemake-Profiles/slurm) documentation for details.
-
-# Profiles
-
-Snakemake offers so-called [Profiles](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html#profiles) to adapt to specific cluster environments. In the academic world, the [slurm workload manager](https://slurm.schedmd.com/documentation.html) seems to be the most commonly used cluster system.
-
-In grenepipe, we provide a starting point for Snakemake profiles, which might come in handy when running the pipeline locally or in a cluster environment. Our profiles are located in [`grenepipe/profiles`](https://github.com/lczech/grenepipe/tree/master/profiles). Currently, we provide profiles for the [slurm workload manager](https://slurm.schedmd.com/documentation.html). See [the Snakemake-Profiles repository](https://github.com/Snakemake-Profiles) for templates for other cluster environments.
-
-## Slurm
-
-The [`slurm`](https://github.com/lczech/grenepipe/tree/master/profiles/slurm) profile is based 
-on the [Snakemake Profiles cookiecutter template](https://github.com/Snakemake-Profiles/slurm), 
-and is a general starting point for running grenepipe on slurm-based clusters that should work 
-out of the box on most systems.
-
-We also extended the original template as follows:
-
- - Slurm log files are collected in a subdirectory, instead of cluttering the main directory.
- - We write some more debugging log files that list how jobs are submitted to the cluster.
- - Some more quality of life additions and fixes, nicer output, etc.
-
-There are two files of interest for customization:
-
- - `config.yaml`: General Snakemake configuration, similar to what the above "local" profile offers.
-   It also sets the submission scripts for slurm as needed.
- - `cluster_config.yaml`: This file contains per-rule customization, for example, execution times,
-   memory limits, partitions and user names to use for the submission, etc.
-
-The latter file is also important to set further slurm attributes that would normally go directly
-into the submission script (via `#SBATCH` lines for example). Simply add those lines as key-value pairs
-similar to the ones already present in our `cluster_config.yaml` - that is, either to the `__default__`
-category for all jobs, or in sub-categories for individual rules only.
-
-## Local
-
-The [`local`](https://github.com/lczech/grenepipe/tree/master/profiles/local) profile is meant 
-as a helper to not having to set all necessary settings by hand each time Snakemake is called.
-Not really needed, but if you find yourself using a lot of individual Snakemake settings, it might come in handy.
-
-## Memex
-
-The [`memex`](https://github.com/lczech/grenepipe/tree/master/profiles/memex) profile is a specialization 
-of the above slurm profile for the Carnegie Science cluster 
-["memex"](https://carnegiescience.edu/memex). It here serves as an example of how to customize
-the profiles even more.
-
-Note that we re-used the submission scripts via symlinks, and only copied the two config files to the memex profile directory.
 
