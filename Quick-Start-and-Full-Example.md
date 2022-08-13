@@ -8,7 +8,9 @@ You will furthermore need [conda](https://docs.conda.io/en/latest/) / [miniconda
 
 # Preparing the environment
 
-Snakemake, conda, python, pandas, and numpy are notorious for causing trouble when mixing their versions. We make sure to always use the same versions of these tools by running the main pipeline in an environment of its own, instead of using your local versions of the tools. First install and activate the environment, from within the main grenepipe directory:
+Snakemake, conda, python, pandas, and numpy are notorious for causing trouble when mixing their versions. We make sure to always use the same versions of these tools by running the main pipeline in an environment of its own, instead of using your local versions of the tools. 
+
+First install and activate the environment, from within the main grenepipe directory:
 
     cd /path/to/grenepipe
     mamba env create -f envs/grenepipe.yaml
