@@ -22,7 +22,7 @@ This is a summary, showing how we recommend to use the pipeline in a cluster env
         --profile profiles/slurm/ \
         --directory /path/to/data
 
-This should work for most slurm-based cluster systems out of the box, at last for smaller datasets. For larger datasets, more memory or [wall time](https://en.wikipedia.org/wiki/Elapsed_real_time) might be needed, as described below.
+This should work for most slurm-based cluster systems out of the box, at last for smaller datasets. For larger datasets, more memory or [wall time](https://en.wikipedia.org/wiki/Elapsed_real_time) might be needed for some of the jobs, as described below. You will notice this by seeing jobs fail; see also below for hints on [Troubleshooting](../wiki/Cluster-and-Profiles#troubleshooting).
 
 After this, press `control + b`, and then `d` to detach from the tmux sessions (when using screen instead, the commands differ). Now you can close your terminal.
 
