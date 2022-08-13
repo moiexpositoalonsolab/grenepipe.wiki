@@ -61,7 +61,7 @@ Change the settings in this file to your needs, and see the comments in the conf
 
 The recommended way to use this is to copy the `config.yaml` file to an empty directory where you want your analysis to run. Then, you specify 
 
-   snakemake [other options] --directory /path/to/my-analysis
+    snakemake [other options] --directory /path/to/my-analysis
 
 to point snakemake to that directory, and the pipeline output files will then be written to that directory. See [Working Directory](../wiki/Advanced-Usage#working-directory) for details.
 
