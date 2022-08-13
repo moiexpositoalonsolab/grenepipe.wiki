@@ -65,7 +65,7 @@ The recommended way to use this is to copy the `config.yaml` file to an empty di
 
 to point snakemake to that directory, and the pipeline output files will then be written to that directory. See [Working Directory](../wiki/Advanced-Usage#working-directory) for details.
 
-# Samples Table
+# Samples table
 
 The configuration (`config.yaml`) expects `data: samples` to point to a tab-separated
 table that lists all sample names and the absolute (!) paths to their `fastq` files:
@@ -122,7 +122,7 @@ Lastly, files for which no match is found are considered to be unpaired single e
 
 If your file naming fits the above scheme, you can use the script to generate the table for you. If not, please [let us know](https://github.com/lczech/grenepipe/issues), so that we can adapt the script to other file naming schemes as well!
 
-# Running the Pipeline
+# Running the pipeline
 
 Simply run
 
