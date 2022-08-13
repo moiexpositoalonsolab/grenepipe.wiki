@@ -30,7 +30,9 @@ This contains the files minimally needed to run the pipeline:
 the pipeline without known variants. It hence is of no actual use, and just for illustration purposes.
   - Lastly, a `config.yaml` file is needed to set up which input files, tools, and settings we are using. The main grenepipe directory contains the base config file, which we will use.
 
-We now need to prepare the `config.yaml` file for the example, and to adjust the file paths to the fastq files in the `samples.tsv`, which need to fit with where grenepipe is located. Simply call 
+We now need to prepare the `config.yaml` file for the example, and to adjust the file paths to the fastq files in the `samples.tsv`, which need to fit with where grenepipe is located.
+
+Simply call 
 
 ```.sh
 # Prepare as described above.
