@@ -1,30 +1,30 @@
 # Working Directory
 
-We call snakemake from within the grenepipe directory, because this is where it is looking for the code run the pipeline. However, that typically is not the directory where you want to store your data. Hence, we need to tell snakemake where to find the `config.yaml` file of your run.
+We **always** call snakemake from within the grenepipe directory, because this is where it is looking for the code run the pipeline. However, that typically is not the directory where you want to store your data. Hence, we need to tell snakemake where to find the `config.yaml` file of your run.
 
 To this end, we use the the snakemake `--directory` option, which specifies the directory where your `config.yaml` file is, and to which
 output files will be written:
 
     snakemake [other options] --directory /path/to/my-analysis
 
-That is, we are still calling snakemake from the main grenepipe directory, but this time we specify a different `--directory` for the config and output files.
+That is, we are still calling snakemake from the directory where you downloaded grenepipe to, but we specify a `--directory`, telling Snakemake where to find the the config file and where to put the output files.
 
 Our typical (recommended) setup looks as follows:
 
- - For a new project/analysis, create a new directory. In that directory:
- - Create a `samples.tsv` table, listing all fastq file paths (which can be located wherever, depending on your preferences). Note that your actual sequence data (fastq) files do _not_ need to be stored there as well - and we even recommend to not have them stored with your analysis. They can be in some safe storage on your cluster, and only need to be referenced from the samples table.
- - Copy the `config.yaml` into it, and edit as needed. In particular, edit the path to the `samples.tsv` table, and to the reference genome (which also can be located wherever).
- - Run the pipeline by calling snakemake from the main grenepipe directory, and specify the `--directory` to point to our newly created directory with the `samples.tsv` and `config.yaml` in it.
+ - For a new project/analysis, create a new directory. **In that directory:**
+ - Create a `samples.tsv` table, listing all fastq file paths (which can be located wherever, depending on your preferences), for example by using [the `generate-table.py` script](../wiki/Setup-and-Usage#generate-the-table-automatically). Note that your actual sequence data (fastq) files do _not_ need to be stored there as well - and we even recommend to not have them stored with your analysis. They can be in some safe storage on your cluster, and only need to be referenced from the samples table.
+ - Copy the `config.yaml` into that directory as well, and edit as needed. In particular, edit the path to the `samples.tsv` table, and to the reference genome (which also can be located wherever).
+ - Run the pipeline by calling snakemake from the directory where you downloaded grenepipe to, and specify the `--directory` to point to our newly created directory (the one with the `samples.tsv` and `config.yaml` in it).
 
 This puts all your results and outputs in that new directory, which also includes the configuration (good for reproducibility). 
 
-Using a different `--directory` for each run will also easily allow you to repeat analyses with different tools and parameters, which allows data exploration. You will only need to create a new `config.yaml` file per run, each in a separate directory, specify your settings, and start the pipeline.
+Using a different `--directory` for each run will also easily allow you to repeat analyses with different tools and parameters, which is useful for data exploration. You will only need to create a new `config.yaml` file per run, each in a separate directory, specify your settings, and start the pipeline.
 
 # Conda Environments
 
-With the typical setup, snakemake unfortunately stores all conda environments inside the specified `--directory`. That means, all conda environments are downloaded again and again for each `--directory` (each run) that we use. This is of course not desirable (and it is mysterious why snakemake behaves that way),so let's avoid that by setting
+With the typical setup, snakemake unfortunately stores all conda environments inside the specified `--directory`. That means, all conda environments are downloaded again and again for each `--directory` (i.e., each run of the pipeline) that we use. This is of course not desirable (and it is mysterious why snakemake behaves that way), so let's avoid that by setting
 
-    snakemake [other options] --conda-prefix /path/to/some/stable/conda/directory
+    snakemake [other options] --conda-prefix /path/to/some/conda/directory
 
 This stores all conda environments in the specified directory. This can be in your home directory (`~/conda-envs`) for example. Just make sure to use the same prefix for every run.
 
@@ -57,7 +57,7 @@ Sometimes, you do not want to run all steps of the pipeline. To this end, we off
 
    This is the same as the above `all_bams` step, but additionally creates the `mpileup` files as specified in the config "settings:pileups" list. Note that in order for this target to do anything at all, at least one of the pileup options has to be activated in the config file.
 
-Furthermore, snakemake offers to just run certain rules, and has some other tricks up its sleeve, see their [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for details.
+Furthermore, snakemake offers to just run certain rules, and has some other tricks up its sleeve, see their [command line interface](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html) for details.
 
 # Un-assembled reference genomes with many contigs/scaffolds
 
