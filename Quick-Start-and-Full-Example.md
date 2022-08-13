@@ -1,4 +1,4 @@
-This is meant for the impatient. See the [Snakemake Tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html) for how to work with Snakemake in general, and see [Setup and Usage](../wiki/Setup-and-Usage) for a thorough explanation of all the steps of grenepipe.
+This page is meant for the impatient. 
 
 # Get grenepipe
 
