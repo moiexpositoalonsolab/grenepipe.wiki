@@ -4,7 +4,7 @@ This page is meant for the impatient.
 
 Simply download grenepipe to somewhere. We recommend to use a [release version](https://github.com/moiexpositoalonsolab/grenepipe/releases), so that you have a stable point of reference. No installation is needed - just extract the files to somewhere.
 
-You will furthermore need [conda](https://docs.conda.io/en/latest/) / [miniconda](https://docs.conda.io/en/latest/miniconda.html) / [anaconda](https://www.anaconda.com/) / [mamba](https://mamba.readthedocs.io/en/latest/). On [computer clusters](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Cluster-and-Profiles), this might already be available as a module, or you can install it locally for your user. We highly recommended to use mamba, for speed. We will then use that to install snakemake, which is the backend that grenepipe runs in.
+You will furthermore need [conda](https://docs.conda.io/en/latest/) / [miniconda](https://docs.conda.io/en/latest/miniconda.html) / [anaconda](https://www.anaconda.com/) / [mamba](https://mamba.readthedocs.io/en/latest/). On [computer clusters](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Cluster-and-Profiles), this might already be available as a module, or you can install it locally for your user. We highly recommended to use mamba, for speed. We will then use that to install and run [Snakemake](https://snakemake.readthedocs.io/en/stable/), which is the backend that grenepipe runs in.
 
 # Preparing the environment
 
