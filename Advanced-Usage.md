@@ -1,4 +1,4 @@
-# Working Directory
+# Working directory
 
 We **always** call snakemake from within the grenepipe directory, because this is where it is looking for the code run the pipeline. However, that typically is not the directory where you want to store your data. Hence, we need to tell snakemake where to find the `config.yaml` file of your run.
 
@@ -20,7 +20,7 @@ This puts all your results and outputs in that new directory, which also include
 
 Using a different `--directory` for each run will also easily allow you to repeat analyses with different tools and parameters, which is useful for data exploration. You will only need to create a new `config.yaml` file per run, each in a separate directory, specify your settings, and start the pipeline.
 
-# Conda Environments
+# Re-using conda environments
 
 With the typical setup, snakemake unfortunately stores all conda environments inside the specified `--directory`. That means, all conda environments are downloaded again and again for each `--directory` (i.e., each run of the pipeline) that we use. This is of course not desirable (and it is mysterious why snakemake behaves that way), so let's avoid that by setting
 
