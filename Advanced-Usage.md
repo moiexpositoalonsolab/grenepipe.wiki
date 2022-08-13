@@ -32,20 +32,26 @@ This stores all conda environments in the specified directory. This can be in yo
 
 Sometimes, you do not want to run all steps of the pipeline. To this end, we offer some shortcuts:
 
- * Only run quality control, see also [this page](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Report-and-Quality-Control#multiqc).
+ * Only run the **reference genome preparation** step.
+
+       snakemake [other options] all_prep
+
+   This can be useful if you want to start several runs of grenepipe with the same reference genome, but different config files (e.g., for exploring the effects of different tools and parameters). In that case, if you started all runs at the same time, they would all be trying to process the reference genome simultaneously, which might lead to corrupt files. Running the preparation step once before makes sure that all later runs already have the necessary index files etc, and do not try to create them again, thus avoiding clashes.
+
+ * Only run **quality control**, see also [this page](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Report-and-Quality-Control#multiqc).
    
        snakemake [other options] all_qc
 
    This will produce all quality control statistics, including the MultiQC report.
    Note that this might still need to run the whole variant calling if you activated SnpEff or VEP, as those will be included in the MultiQC report, and they depend on the variants. Deactivate them in the config to avoid this.
 
- * Only run the mapping, to get a set of bam files.
+ * Only run the **mapping**, to get a set of bam files.
    
        snakemake [other options] all_bams
 
    This will yield all bam files that are requested in the config, i.e., just the sorted bams, the samtools filtered bams (e.g., for ancient DNA), the duplicate-marked bams, or the base quality recalibrated bams, in their respective output directories.
 
- * Only run the mapping, and the mpileup creation.
+ * Only run the **mapping, and mpileup** creation.
    
        snakemake [other options] all_pileups
 
