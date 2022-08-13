@@ -5,12 +5,14 @@ to wrap the configurations necessary for each cluster environment. See the [Prof
 
 # TL;DR (aka Summary)
 
-Install the proper conda enviroment that we want for grenepipe (as descriped in [Setup and Usage](../wiki/Setup-and-Usage#preparing-the-environment)):
+This is a summary, showing how we recommend to use the pipeline in a cluster environment. See [Setup and Usage](../wiki/Setup-and-Usage#preparing-the-environment) for details on the general setup, and see below for details on running grenepipe on a cluster.
+
+**Preparing the environment:** As before, install the proper conda enviroment that we want for grenepipe:
 
     cd /path/to/grenepipe
     mamba env create -f envs/grenepipe.yaml
 
-Then start the pipeline within a tmux session, so that it keeps submitting jobs to the cluster, and make sure that conda environments are re-used across runs:
+**Running the pipeline:** For each analysis you want to conduct, start the pipeline within a tmux session, so that it keeps submitting jobs to the cluster, and make sure that conda environments are re-used across runs:
 
     tmux new-session -s my-grenepipe-run
     conda activate grenepipe
