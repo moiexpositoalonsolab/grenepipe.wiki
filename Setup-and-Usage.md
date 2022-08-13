@@ -130,7 +130,7 @@ Simply run
 
 from the directory where you downloaded grenepipe into, to execute the whole pipeline on your computer, using the `config.yaml` that you stored in `/path/to/my-analysis`.
 
-**Important:** We always want to call `snakemake` from within the grenepipe directory (where the code is), and not from the analysis directory (where the `config.yaml` is)! The analysis directory is always specified via the `--directory` option of snakemake.
+**Important:** We always want to call `snakemake` from within the grenepipe directory (where the code is), and not from the analysis directory (where the `config.yaml` is). The analysis directory with the `config.yaml` is always specified via the `--directory` option of snakemake.
 
 Of course, any additional snakemake options can be set as needed:
 
