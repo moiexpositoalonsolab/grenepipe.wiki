@@ -22,7 +22,7 @@ Then, download grenepipe into the directory from where you want it to run - this
 
 # Preparing the environment
 
-Snakemake, conda, python, pandas, and numpy are notorious for causing trouble when mixing their versions (see for example our issues [#5](https://github.com/moiexpositoalonsolab/grenepipe/issues/5) and [#21](https://github.com/moiexpositoalonsolab/grenepipe/issues/21)). We hence want to make sure to always use the same versions of these tools across all steps of the pipeline. We achieve that by running the main pipeline in an environment of its own with fixed versions of these tools, instead of relying on the local versions of the tools installed on your system. 
+Snakemake, conda, python, pandas, and numpy are notorious for causing trouble when mixing their versions<!-- (see for example our issues [#5](https://github.com/moiexpositoalonsolab/grenepipe/issues/5) and [#21](https://github.com/moiexpositoalonsolab/grenepipe/issues/21)) -->. We hence want to make sure to always use the same versions of these tools across all steps of the pipeline. We achieve that by running the main pipeline in an environment of its own with fixed versions of these tools, instead of relying on the local versions of the tools installed on your system. 
 
 Currently, we recommend using grenepipe with:
 
@@ -33,7 +33,9 @@ Currently, we recommend using grenepipe with:
 
 as listed in the [`grenepipe.yaml`](https://github.com/moiexpositoalonsolab/grenepipe/blob/master/envs/grenepipe.yaml) conda environment file. 
 
-<details><summary>A note on these versions.</summary>
+<details>
+<summary>[Expand] A note on these versions.</summary>
+
 Note that somewhere between python 3.7.10 and 3.10.4, current versions of bcftools <= 1.13 are not compatible any more, and hence we currently do not use the latest python version. Furthermore, we have tested grenepipe with different versions of Snakemake between 5.32.1 (and probably even earlier, if needed) and 7.6.1, and it generally works. Currently, there is [a bug in Snakemake >= 6.1.0](https://github.com/snakemake/snakemake/issues/1654) that affects the way [we use cluster profiles](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Cluster-and-Profiles), and hence use Snakemake 6.0.5 at the moment.
 </details>
 
@@ -45,7 +47,7 @@ We install and activate that environment, from within the directory that you dow
 
 We recommend to use `mamba`, which is way faster than `conda` for this step. From here on, we assume that this is the environment from which we run the pipeline. Individual rules create their own environments, but they match the versions of python, pandas, and numpy specified above, and hence hopefully avoid any trouble due to mismatches.
 
-# Overview and Configuration
+# Configuration file
 
 The file [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config.yaml) in the main grenepipe directory contains all configurations for the data and the tools to use:
 
@@ -53,11 +55,19 @@ The file [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config.
  *  Path to the reference genome `fasta` file.
  *  Settings for which tools to use, and their parameters. There are a lot of tools and options. 
 
-**This is the main file that needs to be adapted in order to configure a run of the pipeline.** Change the settings in this file to your needs, and see the comments in the config file itself for details on each of the tools and settings. Note that absolute file paths (starting with `/`) are needed in the config file!
+**This is the main file that needs to be adapted in order to configure a run of the pipeline.**
+
+Change the settings in this file to your needs, and see the comments in the config file itself for details on each of the tools and settings. Note that absolute file paths (starting with `/`) are needed in the config file!
+
+The recommended way to use this is to copy the `config.yaml` file to an empty directory where you want your analysis to run. Then, you specify 
+
+   snakemake [other options] --directory /path/to/my-analysis
+
+to point snakemake to that directory, and the pipeline output files will then be written to that directory. See [Working Directory](../wiki/Advanced-Usage#working-directory) for details.
 
 # Samples Table
 
-The configuration (`config.yaml`) expects the key `data: samples` to point to a tab-separated
+The configuration (`config.yaml`) expects `data: samples` to point to a tab-separated
 table that lists all sample names and the absolute (!) paths to their `fastq` files:
 
     sample	unit	platform	fq1	fq2
@@ -77,11 +87,15 @@ itself does not matter though). See also [our exemplary table](https://github.co
 Columns have to be labelled as above (that is, simply copy the first row over to your table,
 making sure that the tabs stay tabs and don't turn into spaces accidentally). 
 
-The "platforms" column is optional. When the `settings: recalibrate-base-qualities` value is set in the `config.yaml`, we run GATK BaseRecalibrator, which needs to know the sequencing instrument/platform for each sample. This can be provided via the "platform" column in the table, as shown above. Alternatively, the `params: gatk: platform` setting in the `config.yaml` can be used to set the platform for all samples.
+<details>
+<summary>[Expand] The "platforms" columns and GATK BaseRecalibrator.</summary>
+
+The "platforms" column is optional. When the `settings: recalibrate-base-qualities` value is set in the `config.yaml`, we run [GATK BaseRecalibrator](https://gatk.broadinstitute.org/hc/en-us/articles/360036898312-BaseRecalibrator), which needs to know the sequencing instrument/platform for each sample. This can be provided via the "platform" column in the table, as shown above, for each sample individually. Alternatively, the `params: gatk: platform` setting in the `config.yaml` can be used to set the platform for all samples.
+</details>
 
 # Generate the table automatically
 
-We also provide a script located at [`tools/generate-table.py`](https://github.com/lczech/grenepipe/blob/master/tools/generate-table.py) that automatically generates the samples table for paired end reads by (recursively) scanning a directory of fastq files. It scans for all files ending in `.fastq`, `.fa`, `.fq`, `.fastq.gz`, `.fa.gz`, and `.fq.gz`, and matches pairs by looking for file names that only differ in a `1` and `2` (with a preference for `R1` and `R2`, in case of multiple matches) for forward and backward files, e.g.:
+We also provide a script located at [`tools/generate-table.py`](https://github.com/lczech/grenepipe/blob/master/tools/generate-table.py) that automatically generates the samples table by (recursively) scanning a directory of fastq files. It scans for all files ending in `.fastq`, `.fa`, `.fq`, `.fastq.gz`, `.fa.gz`, and `.fq.gz`, and matches pair-end read files by looking for file names that only differ in a `1` and `2` (with a preference for `R1` and `R2`, in case of multiple matches) for forward and backward files, e.g.:
 
     S1_R1_001.fq.gz
     S1_R2_001.fq.gz
@@ -100,7 +114,7 @@ the script would consider them as a second unit (second run of a sequencing mach
 
 Of course, the unit information does not have to be present. For example, file names such as `S1_R1.fq.gz` work fine, and would just use the `S1` part to determine the sample name, and always be single-unit, as there is nothing after the `R1` to distinguish between units.
 
-Lastly, files for which no match is found are considered to be unpaired.
+Lastly, files for which no match is found are considered to be unpaired single end read files.
 
 **Usage:** It only needs the directory to scan as input, and optionally takes the output file name for the table, which by default is `samples.tsv`:
 
@@ -112,13 +126,15 @@ If your file naming fits the above scheme, you can use the script to generate th
 
 Simply run
 
-    snakemake --cores <n> --use-conda [other options, see below]
+    snakemake --cores <n> --use-conda --directory /path/to/my-analysis [other options]
 
-from the main grenepipe directory, to execute the whole pipeline in the main directory with the config file given there.
+from the directory where you downloaded grenepipe into, to execute the whole pipeline on your computer, using the `config.yaml` that you stored in `/path/to/my-analysis`.
+
+**Important:** We always want to call `snakemake` from within the grenepipe directory (where the code is), and not from the analysis directory (where the `config.yaml` is)! The analysis directory is always specified via the `--directory` option of snakemake.
 
 Of course, any additional snakemake options can be set as needed:
 
-  - See below for **two important options** (working directory and conda environments).
+  - See [Advanced Usage](../wiki/Advanced-Usage) for details on the working directory, and for an important conda environment setting.
   - See our [Cluster and Profiles](../wiki/Cluster-and-Profiles) documentation for cluster environments.
   - See the snakemake [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for all options.
 
@@ -130,6 +146,6 @@ Once the pipeline is finished, there are several files of interest:
   - `annotated/[snpeff|vep].vcf.gz`: If SnpEff and/or VEP are activated in the `config.yaml` (neither are by default), these are the annotated versions of the above variant call result. See [Variant Annotations](../wiki/Variant-Annotations) for details on SnpEff and VEP in grenepipe.
   - `qc/multiqc.html`: The [MultiQC](https://multiqc.info/) report. See also [Report and Quality Control](../wiki/Report-and-Quality-Control).
 
-The pipeline also keeps most intermediate files, in case they are needed for further analyses.
+The pipeline also keeps most intermediate files by default, in case they are needed for further analyses.
 
-Lastly, we provide statistics on the reference genome (number of sequences and their lenghts), using [SeqKit](https://bioinf.shenwei.me/seqkit), see also [doi:10.1371/journal.pone.0163962](https://doi.org/10.1371/journal.pone.0163962). The output file with the statistics is stored next to the reference genome file, with the additional suffix `.seqkit`.
+Lastly, we provide statistics on the reference genome (number of sequences and their lenghts), using [SeqKit](https://bioinf.shenwei.me/seqkit), published [here](https://doi.org/10.1371/journal.pone.0163962). The output file with the statistics is stored next to the reference genome file, with the additional suffix `.seqkit`.
