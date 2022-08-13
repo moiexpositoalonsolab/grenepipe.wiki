@@ -12,9 +12,12 @@ Snakemake, conda, python, pandas, and numpy are notorious for causing trouble wh
 
 First install and activate the environment, from within the main grenepipe directory:
 
-    cd /path/to/grenepipe
-    mamba env create -f envs/grenepipe.yaml
-    conda activate grenepipe
+```.sh
+# Create and activate a conda environment for running snakemake.
+cd /path/to/grenepipe
+mamba env create -f envs/grenepipe.yaml
+conda activate grenepipe
+```
 
 Instead of `mamba`, you can also use `conda`, but it's not as fast.
 
@@ -35,7 +38,7 @@ We now need to prepare the `config.yaml` file for the example, and to adjust the
 Simply call 
 
 ```.sh
-# Prepare as described above.
+# Prepare the config.yaml and samples.tsv as described above.
 ./example/prepare.sh 
 ```
    
