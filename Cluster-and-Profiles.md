@@ -1,7 +1,7 @@
-To fully leverage cluster environments, independent steps of the pipeline can be executed as individual jobs, running in parallel. See the [Snakemake Cluster Execution](https://snakemake.readthedocs.io/en/v6.0.5/executing/cluster.html) page for details. As different cluster systems work differently, Snakemake provides so-called [**profiles**](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html#profiles)
-to wrap the configurations necessary for each cluster environment.
+To fully leverage cluster environments, independent steps of the pipeline can be executed as individual jobs, running in parallel. See the [Snakemake Cluster Execution](https://snakemake.readthedocs.io/en/v6.0.5/executing/cluster.html) page for details. 
 
-See the [Profiles](#profiles) section below for details.
+As different cluster systems work differently, Snakemake provides so-called [profiles](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html#profiles)
+to wrap the configurations necessary for each cluster environment. See the [Profiles](#profiles) section below for details.
 
 # Cluster environments
 
@@ -60,7 +60,9 @@ Next time you want to check in on your analysis, log onto the cluster, and re-at
 
     tmux attach-session -t my-grenepipe-run
 
-Now you should see the Snakemake output again. **Note:** Large clusters tend to have multiple login nodes, to distribute load between them. Your tmux session lives only on the node where it was started. Hence, take note of this; you might need to `ssh login-xyz` to that node if your initial login put you on a different login node.
+Now you should see the Snakemake output again. 
+
+**Note:** Large clusters tend to have multiple login nodes, to distribute load between them. Your tmux session lives only on the node where it was started. Hence, take note of this; you might need to `ssh login-xyz` to that node if your initial login put you on a different login node.
 
 # Troubleshooting
 
