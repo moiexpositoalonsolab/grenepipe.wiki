@@ -64,3 +64,19 @@ Furthermore, snakemake offers to just run certain rules, and has some other tric
 For some reference genomes, not all chromosomes/contigs have been fully assembled yet, and instead the reference genome consists of many small contigs/scaffolds. As some of the steps in the workflow however parallelize over contigs (for speed), this can lead to a large number of jobs being created, which in particular can cause issues when running in cluster environments. It will slow down the snakemake execution itself, but also might start hundreds of thousands of jobs, which is rarely a good idea.
 
 To solve this issue, use the setting `contig-group-size` in the `config.yaml`. See there for more details and an explanation of how this feature works. In short, it runs the computation for several contigs in a single job, without however affecting the produced output.
+
+# Frequency calling from pool-seq data with HAFpipe
+
+Although grenepipe is to a large extend about calling variants from sequenced individuals, we also offer tools that are useful for pool-sequencing data, where each sample is obtained from genetic material of a whole pool of individuals (of the same species). This can be a cost effective way to assess diversity and changes in allele frequencies, for example in Evolve and Resequence experiments. See for example [here](https://www.biorxiv.org/content/10.1101/2022.02.02.477408v2.abstract) for some details and experiments with that approach.
+
+For obtaining allele frequencies from pool-seq data, we typically do not need to execute the variant calling step. Instead, we use the mapped reads, and work from there. For each sample - representing a pool of individuals - we could just count the bases at each position, and compute the frequency of any alternative base compared to the reference base (based on the reference genome). See again [here](https://www.biorxiv.org/content/10.1101/2022.02.02.477408v2.abstract) for comparisons of different approaches and their upsides and downsides.
+
+However, in many types of experiments where populations are sequenced over multiple generations, we often have a founder generation of individuals that we can use to improve the statistical quality of the frequencies. In grenepipe, we offer to run [HAF-pipe](https://github.com/petrov-lab/HAFpipe-line), which is a tool to calculate haplotype-inferred allele frequencies from pool-seq data and founder SNP profiles.
+
+After setting the necessary files and parameters in the `hafpipe` section of the `config.yaml`, run
+
+    snakemake [other options] all_hafpipe
+
+to obtain the frequency files. We improve upon the original HAF-pipe, which outputs individual files per sample and per chromosome, by creating a combined table containing all frequencies in the file "hafpipe/all.csv".
+
+See the `hafpipe` section in the `config.yaml` for more details and information.
