@@ -134,9 +134,10 @@ from the directory where you downloaded grenepipe into, to execute the whole pip
 
 Of course, any additional snakemake options can be set as needed:
 
-  - See [Advanced Usage](../wiki/Advanced-Usage) for details on the working directory, and for an important conda environment setting.
+  - See [Advanced Usage](../wiki/Advanced-Usage) for details on the working directory, and for an important conda setting to save time.
   - See our [Cluster and Profiles](../wiki/Cluster-and-Profiles) documentation for cluster environments.
-  - See the snakemake [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) for all options.
+
+The snakemake [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) offers a lot of useful options, see there for more details.
 
 # Output
 
@@ -148,4 +149,4 @@ Once the pipeline is finished, there are several files of interest:
 
 The pipeline also keeps most intermediate files by default, in case they are needed for further analyses.
 
-Lastly, we provide statistics on the reference genome (number of sequences and their lenghts), using [SeqKit](https://bioinf.shenwei.me/seqkit), published [here](https://doi.org/10.1371/journal.pone.0163962). The output file with the statistics is stored next to the reference genome file, with the additional suffix `.seqkit`.
+Lastly, we provide statistics on the reference genome (number of sequences and their lenghts), using [SeqKit](https://bioinf.shenwei.me/seqkit)<!--, published [here](https://doi.org/10.1371/journal.pone.0163962)-->. The output file with the statistics is stored next to the reference genome file, with the additional suffix `.seqkit`.
