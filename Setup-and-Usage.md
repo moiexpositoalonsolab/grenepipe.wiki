@@ -133,36 +133,3 @@ Once the pipeline is finished, there are several files of interest:
 The pipeline also keeps most intermediate files, in case they are needed for further analyses.
 
 Lastly, we provide statistics on the reference genome (number of sequences and their lenghts), using [SeqKit](https://bioinf.shenwei.me/seqkit), see also [doi:10.1371/journal.pone.0163962](https://doi.org/10.1371/journal.pone.0163962). The output file with the statistics is stored next to the reference genome file, with the additional suffix `.seqkit`.
-
-# Working Directory
-
-The above snakemake call will look for the `config.yaml` in the main directory, and produce output files there. This might get crowded.
-Also, one might want to use different configurations, i.e., different sets of input data,
-different choices of tools and their parameters, etc.
-
-Hence, the snakemake `--directory` can be set, from which the `config.yaml` file is read and to which
-output files are written:
-
-    snakemake [other options] --directory my-analysis
-
-That is, we are still calling snakemake from the main grenepipe directory as before, but this time we specify a different `--directory` for the config and output files.
-
-Our typical (recommended) setup looks as follows:
-
- - For a new project/analysis, create a new directory. In that directory:
- - Create a `samples.tsv` table, listing all fastq file paths (which can be located wherever, depending on your preferences).
- - Copy the `config.yaml` into it, and edit as needed. In particular, edit the path to the `samples.tsv` table, and to the reference genome (which also can be located wherever).
- - Run the pipeline by calling snakemake from the main grenepipe directory, and specify the `--directory` to point to our newly created directory with the `samples.tsv` and `config.yaml` in it.
-
-This puts all your results and outputs in that new directory, which also includes the configuration (good for reproducibility), without cluttering the grenepipe main directory.
-
-# Conda Environments
-
-With the above setup, snakemake unfortunately stores all conda environments inside the specified
-`--directory`. That means, all conda environments are downloaded again and again for each `--directory`
-that we use. This is of course not desirable (and it is mysterious why snakemake behaves that way),
-so let's avoid that by setting
-
-    snakemake [other options] --conda-prefix /path/to/some/stable/conda/directory
-
-This stores all conda environments in the specified directory.
