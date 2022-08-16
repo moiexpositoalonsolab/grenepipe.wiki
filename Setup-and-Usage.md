@@ -42,7 +42,7 @@ Note that somewhere between python 3.7.10 and 3.10.4, current versions of bcftoo
 We install and activate that environment, from within the directory that you dowloaded grenepipe into:
 
     cd /path/to/grenepipe
-    mamba env create -f envs/grenepipe.yaml
+    mamba env create -f envs/grenepipe.yaml -n grenepipe
     conda activate grenepipe
 
 We recommend to use `mamba`, which is way faster than `conda` for this step. From here on, we assume that this is the environment from which we run the pipeline. Individual rules create their own environments, but they match the versions of python, pandas, and numpy specified above, and hence hopefully avoid any trouble due to mismatches.
