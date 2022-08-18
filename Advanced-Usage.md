@@ -65,6 +65,14 @@ For some reference genomes, not all chromosomes/contigs have been fully assemble
 
 To solve this issue, use the setting `contig-group-size` in the `config.yaml`. See there for more details and an explanation of how this feature works. In short, it runs the computation for several contigs in a single job, without however affecting the produced output.
 
+# Cluster environments with different file system partitions
+
+Many clusters have different file system partitions, intended for different use cases. Often, there is long-term storage (typically backed-up), and so-called scratch space, which is meant for faster file access. This temporary storage is often recommended for fast access of large files - such as what we need in grenepipe.
+
+Hence, when your cluster offers such a scratch partition, we recommend to copy your input fastq files onto this partition (typically, you want to _copy_ instead of _move_, to ensure that a backed-up version of the files remains). To this end, you can use the [`tools/copy-samples.py`](https://github.com/lczech/grenepipe/blob/master/tools/copy-samples.py) script. The script also allows to clean up sample and file names with invalid or difficult characters, which might be useful as well.
+
+Furthermore, it is recommended to use a [working directory](../wiki/Advanced-Usage#working-directory) for running grenepipe that is also located on that scratch space, for the same reasons. See above for details on this.
+
 # Frequency calling from pool-seq data with HAF-pipe
 
 Although grenepipe is to a large extend about calling variants from sequenced individuals, we also offer tools that are useful for pool-sequencing data, where each sample is obtained from genetic material of a whole pool of individuals (of the same species). This can be a cost effective way to assess diversity and changes in allele frequencies, for example in Evolve and Resequence experiments. See for example [here](https://www.biorxiv.org/content/10.1101/2022.02.02.477408v2.abstract) for some details and experiments with that approach.
