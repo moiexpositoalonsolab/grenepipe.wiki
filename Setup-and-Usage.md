@@ -122,6 +122,8 @@ Lastly, files for which no match is found are considered to be unpaired single e
 
 If your file naming fits the above scheme, you can use the script to generate the table for you. If not, please [let us know](https://github.com/lczech/grenepipe/issues), so that we can adapt the script to other file naming schemes as well!
 
+Also note that we recommend to ensure file names that only consist of alpha-numerical characters, dots, dashes, and underscores. Almost all other characters are special in some contexts, and might hence cause trouble when running the pipeline. See the [`tools/copy-samples.py`](https://github.com/lczech/grenepipe/blob/master/tools/copy-samples.py) script for a tool to create a copy (or symlink) of the fastq files that allows to clean this.
+
 # Running the pipeline
 
 Simply run
