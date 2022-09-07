@@ -1,5 +1,7 @@
 ![grenepipe logo](https://github.com/lczech/grenepipe/blob/master/doc/logo/grenepipe.png?raw=true)
 
+# Grenepipe Wiki
+
 Before running grenepipe, we expect basic familiarity with Snakemake, and recommend to read the [Snakemake Tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html), or the [Short tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/short.html) first, at least for the parts describing the general setup and workflow of Snakemake pipelines.
 
 Then, get started with grenepipe with either
@@ -9,8 +11,7 @@ Then, get started with grenepipe with either
 
 and see the "Pages" bar on the right for the available documentation.
 
-Citation
--------------------
+# Citation
 
 When using grenepipe, please cite:
 
