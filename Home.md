@@ -8,3 +8,15 @@ Then, get started with grenepipe with either
   - [Setup and Usage](../wiki/Setup-and-Usage) - the thorough walk-through with more detail
 
 and see the "Pages" bar on the right for the available documentation.
+
+Citation
+-------------------
+
+When using grenepipe, please cite:
+
+> **grenepipe: A flexible, scalable, and reproducible pipeline <br/>to automate variant calling from sequence reads.**<br/>
+> Lucas Czech and Moises Exposito-Alonso. *Bioinformatics*. 2022.<br/>
+> [doi:10.1093/bioinformatics/btac600](https://doi.org/10.1093/bioinformatics/btac600)
+
+Furthermore, please do not forget to cite all tools that you selected to be run for your analysis. See [Citation and References
+](../wiki/Citation-and-References) for their references.
