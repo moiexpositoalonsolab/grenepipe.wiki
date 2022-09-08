@@ -29,8 +29,7 @@ This contains the files minimally needed to run the pipeline:
   - `samples.tsv`: table listing all input fastq files.
   - `samples/*.fastq.gz`: actual sequence data, referenced from the table.
   - `TAIR10_chr_all.fa.gz`: reference genome (here, _Arabidopsis thaliana_).
-  - `known-variants.vcf.gz`: to constrain the variant calling process. This file is simply the resulting vcf from running
-the pipeline without known variants. It hence is of no actual use, and just for illustration purposes.
+  - `known-variants.vcf.gz`: to constrain the variant calling process. This file is based on the [1001 Genomes](https://www.1001genomes.org/) dataset, and imputed and subset to serve for exemplary and test purposes.
   - Lastly, a `config.yaml` file is needed to set up which input files, tools, and settings we are using. The main grenepipe directory contains the base config file, which we will use.
 
 We now need to prepare the `config.yaml` file for the example, and to adjust the file paths to the fastq files in the `samples.tsv`, which need to fit with where grenepipe is located.
