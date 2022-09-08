@@ -1,4 +1,4 @@
-## Reference
+## Citation
 
 When using grenepipe, please cite:
 
