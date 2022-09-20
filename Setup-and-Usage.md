@@ -145,7 +145,8 @@ The snakemake [command line interface](https://snakemake.readthedocs.io/en/stabl
 
 Once the pipeline is finished, there are several files of interest:
 
-  - `filtered/all.vcf.gz`: The full variant call result (excluding SnpEff and VEP annotations).
+  - `genotyped/all.vcf.gz`: The raw variant call result.
+  - `filtered/all.vcf.gz`: The filtered variant call result.
   - `annotated/[snpeff|vep].vcf.gz`: If SnpEff and/or VEP are activated in the `config.yaml` (neither are by default), these are the annotated versions of the above variant call result. See [Variant Annotations](../wiki/Variant-Annotations) for details on SnpEff and VEP in grenepipe.
   - `qc/multiqc.html`: The [MultiQC](https://multiqc.info/) report. See also [Report and Quality Control](../wiki/Report-and-Quality-Control).
 
