@@ -49,7 +49,9 @@ Sometimes, you do not want to run all steps of the pipeline. To this end, we off
    
        snakemake [other options] all_bams
 
-   This will yield all bam files that are requested in the config, i.e., just the sorted bams, the samtools filtered bams (e.g., for ancient DNA), the duplicate-marked bams, or the base quality recalibrated bams, in their respective output directories.
+   This will yield all bam files that are requested in the config, i.e., just the sorted bams, the samtools filtered bams (e.g., for ancient DNA), the duplicate-marked bams, or the base quality recalibrated bams, in their respective output directories. 
+
+    Furthermore, a set of merged bam files is produced in `mapping-merged`, where each file is one sample, merging all its units. The input for this merging step is the respective last of the previously mentioned steps as requested in the config file. That is, for example, wit filtering and duplicate marking, but without base quality recalibration, the input for this merging are the duplicate-marked bams. That means, these merged bam files represent the same data that would also be used for variant calling downstream (if that part of the pipeline is being run).
 
  * Only run the **mapping, and mpileup** creation.
    
