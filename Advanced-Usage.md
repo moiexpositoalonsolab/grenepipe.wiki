@@ -61,6 +61,14 @@ Sometimes, you do not want to run all steps of the pipeline. To this end, we off
 
 Furthermore, snakemake offers to just run certain rules, and has some other tricks up its sleeve, see their [command line interface](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html) for details.
 
+# Ancient DNA (aDNA)
+
+A more advanced use case is that of ancient DNA. In that case, similar to the above section, we usually do not want to run the whole pipeline - variant calling might not be of interest. Instead, typically, we want to run all steps _prior_ to the usual calling step, that is, trimming, mapping, duplicate removal, and furthermore the damage control tools.
+
+To achieve that, we can use the same above methods of running only parts of the pipeline. Two approaches are to run either `all_bams` or `all_qc`, as explained in the section above. The former will only run everything up until (and including) the mapping, with all its associated steps (clipping, duplicate removal, base recalibration) as far as those steps are activated in the `config.yaml`. The latter will additionally run the QC steps, which also include the two damage profiling tools (`mapdamage` and `damageprofiler`) if those are activated in the `config.yaml`.
+
+Note however that by default (as of now), the optional `bcftools-stats` step is activated in the `config.yaml`, which requires the filtered VCF as input. Hence, if you want to run the QC steps, but without any VCF-related steps, you need to deactivate `bcftools-stats`. We recommend to run `snakemake [other options] -nq` first, which is a dry run summary that lists all steps that would be executed - and use this to check that only the intended steps are being listed. You can further use `snakemake [other options] -n --reason` to list the reason for every step being run, if you need to investigate why certain steps are listed.
+
 # Un-assembled reference genomes with many contigs/scaffolds
 
 For some reference genomes, not all chromosomes/contigs have been fully assembled yet, and instead the reference genome consists of many small contigs/scaffolds. As some of the steps in the workflow however parallelize over contigs (for speed), this can lead to a large number of jobs being created, which in particular can cause issues when running in cluster environments. It will slow down the snakemake execution itself, but also might start hundreds of thousands of jobs, which is rarely a good idea.
