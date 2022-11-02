@@ -43,7 +43,7 @@ Sometimes, you do not want to run all steps of the pipeline. To this end, we off
        snakemake [other options] all_qc
 
    This will produce all quality control statistics, including the MultiQC report.
-   Note that this might still need to run the whole variant calling if you activated SnpEff or VEP, as those will be included in the MultiQC report, and they depend on the variants. Deactivate them in the config to avoid this.
+   Note that this might still need to run the whole variant calling if you activated SnpEff or VEP, or bcftools stats (activated by default), as those will be included in the MultiQC report, and they depend on the variants. Deactivate them in the config to avoid this.
 
  * Only run the **mapping**, to get a set of bam files.
    
