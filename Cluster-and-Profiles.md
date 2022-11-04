@@ -141,7 +141,7 @@ If you cannot access this on-screen output, for example because you already clos
 
     .snakemake/log/
 
-in the analysis directory (where the `config.yaml` is), sorted by time.
+in the analysis directory (where the `config.yaml` is), named and sorted by the time when you started the run.
 
 This error message can be used to investigate the error and look at further log files with more detail:
 
