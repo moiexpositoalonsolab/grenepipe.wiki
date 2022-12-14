@@ -69,20 +69,6 @@ To achieve that, we can use the same above methods of running only parts of the 
 
 Note however that by default (as of now), the optional `bcftools-stats` step is activated in the `config.yaml`, which requires the filtered VCF as input. Hence, if you want to run the QC steps, but without any VCF-related steps, you need to deactivate `bcftools-stats`. Before submitting any large jobs to the cluster, we recommend to run `snakemake [other options] -nq`, which is a dry run summary that lists all steps that would be executed - and use this to check that only the intended steps are being listed. You can further use `snakemake [other options] -n --reason` to list the reason for every step being run, if you need to investigate why certain steps are listed.
 
-# Un-assembled reference genomes with many contigs/scaffolds
-
-For some reference genomes, not all chromosomes/contigs have been fully assembled yet, and instead the reference genome consists of many small contigs/scaffolds. As some of the steps in the workflow however parallelize over contigs (for speed), this can lead to a large number of jobs being created, which in particular can cause issues when running in cluster environments. It will slow down the snakemake execution itself, but also might start hundreds of thousands of jobs, which is rarely a good idea.
-
-To solve this issue, use the setting `contig-group-size` in the `config.yaml`. See there for more details and an explanation of how this feature works. In short, it runs the computation for several contigs in a single job, without however affecting the produced output.
-
-# Cluster environments with different file system partitions
-
-Many clusters have different file system partitions, intended for different use cases. Often, there is long-term storage (typically backed-up), and so-called scratch space, which is meant for faster file access. This temporary storage is often recommended for fast access of large files - such as what we need in grenepipe.
-
-Hence, when your cluster offers such a scratch partition, we recommend to copy your input fastq files onto this partition (typically, you want to _copy_ instead of _move_, to ensure that a backed-up version of the files remains). To this end, you can use the [`tools/copy-samples.py`](https://github.com/lczech/grenepipe/blob/master/tools/copy-samples.py) script. The script also allows to clean up sample and file names with invalid or difficult characters, which might be useful as well.
-
-Furthermore, it is recommended to use a [working directory](../wiki/Advanced-Usage#working-directory) for running grenepipe that is also located on that scratch space, for the same reasons. See above for details on this.
-
 # Frequency calling from pool-seq data with HAF-pipe
 
 Although grenepipe is to a large extend about calling variants from sequenced individuals, we also offer tools that are useful for pool-sequencing data, where each sample is obtained from genetic material of a whole pool of individuals (of the same species). This can be a cost effective way to assess diversity and changes in allele frequencies, for example in Evolve and Resequence experiments. See for example [here](https://www.biorxiv.org/content/10.1101/2022.02.02.477408v2.abstract) for some details and experiments with that approach.
@@ -98,3 +84,18 @@ After setting the necessary files and parameters in the `hafpipe` section of the
 to obtain the frequency files. We improve upon the original HAF-pipe, which outputs individual files per sample and per chromosome, by creating a combined table containing all frequencies in the file "hafpipe/all.csv".
 
 See the `hafpipe` section in the `config.yaml` for more details and information.
+
+
+# Un-assembled reference genomes with many contigs/scaffolds
+
+For some reference genomes, not all chromosomes/contigs have been fully assembled yet, and instead the reference genome consists of many small contigs/scaffolds. As some of the steps in the workflow however parallelize over contigs (for speed), this can lead to a large number of jobs being created, which in particular can cause issues when running in cluster environments. It will slow down the snakemake execution itself, but also might start hundreds of thousands of jobs, which is rarely a good idea.
+
+To solve this issue, use the setting `contig-group-size` in the `config.yaml`. See there for more details and an explanation of how this feature works. In short, it runs the computation for several contigs in a single job, without however affecting the produced output.
+
+# Cluster environments with different file system partitions
+
+Many clusters have different file system partitions, intended for different use cases. Often, there is long-term storage (typically backed-up), and so-called scratch space, which is meant for faster file access. This temporary storage is often recommended for fast access of large files - such as what we need in grenepipe.
+
+Hence, when your cluster offers such a scratch partition, we recommend to copy your input fastq files onto this partition (typically, you want to _copy_ instead of _move_, to ensure that a backed-up version of the files remains). To this end, you can use the [`tools/copy-samples.py`](https://github.com/lczech/grenepipe/blob/master/tools/copy-samples.py) script. The script also allows to clean up sample and file names with invalid or difficult characters, which might be useful as well.
+
+Furthermore, it is recommended to use a [working directory](../wiki/Advanced-Usage#working-directory) for running grenepipe that is also located on that scratch space, for the same reasons. See above for details on this.
