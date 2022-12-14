@@ -13,5 +13,5 @@ To get the rule dependency graph (which rules depend on which other rules, as in
 
 **Remarks**:
  - Note that you might need to specify the `--directory` in which your `config.yaml` is located for the above snakemake calls. 
- - The full graph might only be shown AFTER having run the pipeline. This is because before running, we cannot determine all rule dependencies, as we first need to process the reference genome files (as part of the pipeline).
+ - The full graph might only be shown AFTER having run the pipeline, or at least after running the genome preparation steps. This is because before running, we cannot determine all rule dependencies, as we first need to process the reference genome files to know, e.g., which chromosomes are present. Hence, to get the complete rule graph, run the `all_prep` step first, as explained in [Running only parts of the pipeline](../wiki/Advanced-Usage#running-only-parts-of-the-pipeline).
  - Also, these commands need [graphviz](https://graphviz.org/download/) to be installed, which provides the `dot` command to draw the graph layout.
