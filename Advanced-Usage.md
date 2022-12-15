@@ -28,6 +28,19 @@ With the typical setup, snakemake unfortunately stores all conda environments in
 
 This stores all conda environments in the specified directory. This can be in your home directory (`~/conda-envs`) for example. Just make sure to use the same prefix for every run.
 
+# Processing of the mapped reads
+
+We offer many optional steps to process the mapped reads. Here, we explore their order.
+
+ 1. First, reads are mapped, using the selected `mapping-tool` of the config file.
+ 2. Reads are then sorted, and the units (different sequencing runs of the same biological sample/library) are merged. (This was different in grenepipe v0.11.1 and prior, where we worked on unmerged bam files, one per unit per sample. But that was not the most efficient way, and might have confused some downstream tools. So all releases after v0.11.1 merge the bam files per unit first)
+ 3. Next, optionally, if `filter-mapped-reads` is set, `samtools view` is used for filtering.
+ 4. Next, optionally, if `clip-read-overlaps` is set, `bam clipOverlap` is used to clip paired end reads.
+ 5. Now, optionally, duplicates can be removed, depending on `remove-duplicates` and `duplicates-tool`, using either `Picard MarkDuplicates` or `dedup`.
+ 6. Finally, optionally, if `recalibrate-base-qualities` is set, base quality scores are recalibrated, using `GATK BaseRecalibrator`.
+
+Whichever steps are activated, the respective next in the list uses the corresponding previous one. The resulting bam files are then used for all downstream processing. Some tools such as the bam QC tools (`samtools stats`, `samtools flagstat`, `Picard CollectMultipleMetrics`, `qualimap`) offer to instead run on the mapped, sorted, and merged reads only, that is, as they are produced by step 2 in the above list. This is offered in case users want to see the "raw" mapping QC, instead of the one after the other processing steps as listed above.
+
 # Running only parts of the pipeline
 
 Sometimes, you do not want to run all steps of the pipeline. To this end, we offer some shortcuts:
@@ -49,7 +62,7 @@ Sometimes, you do not want to run all steps of the pipeline. To this end, we off
    
        snakemake [other options] all_bams
 
-   This will yield all bam files that are requested in the config, i.e., just the sorted and merged bams, the samtools filtered bams (e.g., for ancient DNA), the clipped bams, the duplicate-marked bams, or the base quality recalibrated bams, in their respective output directories, depending on whether these options are activated in the config. These bam files are all based on the mapped files, sorted by coordinate, and merged by sample, that is, combining all units (independent sequencing runs) per sample into one bam file. That means, the respective last bam files as listed represent the same data that would also be used for variant calling downstream (if that part of the pipeline is being run).
+   This will yield all bam files that are requested in the config, i.e., just the sorted and merged bams, the samtools filtered bams (e.g., for ancient DNA), the clipped bams, the duplicate-marked bams, or the base quality recalibrated bams, in their respective output directories, depending on whether these options are activated in the config, as explained above. These bam files are all based on the mapped files, sorted by coordinate, and merged by sample, that is, combining all units (independent sequencing runs) per sample into one bam file. That means, the respective last bam files as listed represent the same data that would also be used for variant calling downstream (if that part of the pipeline is being run).
 
  * Only run the **mapping, and mpileup** creation.
    
