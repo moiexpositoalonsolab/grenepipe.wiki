@@ -115,4 +115,4 @@ Many clusters have different file system partitions, intended for different use 
 
 Hence, when your cluster offers such a scratch partition, we recommend to copy your input fastq files onto this partition (typically, you want to _copy_ instead of _move_, to ensure that a backed-up version of the files remains). To this end, you can use the [`tools/copy-samples.py`](https://github.com/lczech/grenepipe/blob/master/tools/copy-samples.py) script. The script also allows to clean up sample and file names with invalid or difficult characters, which might be useful as well.
 
-Furthermore, it is recommended to use a [working directory](../wiki/Advanced-Usage#working-directory) for running grenepipe that is also located on that scratch space, for the same reasons. See above for details on this.
+Furthermore, it is recommended to use a [working directory](../wiki/Advanced-Usage#working-directory) for running grenepipe that is also located on that scratch space, for the same reasons. See above for details on this. Furthermore, see our [Cluster and Profiles](../wiki/Cluster-and-Profiles) page for more details on running grenepipe on clusters.
