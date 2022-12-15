@@ -33,13 +33,19 @@ This stores all conda environments in the specified directory. This can be in yo
 We offer many optional steps to process the mapped reads. Here, we explore their order.
 
  1. First, reads are mapped, using the selected `mapping-tool` of the config file.
- 2. Reads are then sorted, and the units (different sequencing runs of the same biological sample/library) are merged. (This was different in grenepipe v0.11.1 and prior, where we worked on unmerged bam files, one per unit per sample. But that was not the most efficient way, and might have confused some downstream tools. So all releases after v0.11.1 merge the bam files per unit first)
+ 2. Reads are then sorted, and the units (different sequencing runs of the same biological sample/library) are merged.
  3. Next, optionally, if `filter-mapped-reads` is set, `samtools view` is used for filtering.
  4. Next, optionally, if `clip-read-overlaps` is set, `bam clipOverlap` is used to clip paired end reads.
  5. Now, optionally, duplicates can be removed, depending on `remove-duplicates` and `duplicates-tool`, using either `Picard MarkDuplicates` or `dedup`.
  6. Finally, optionally, if `recalibrate-base-qualities` is set, base quality scores are recalibrated, using `GATK BaseRecalibrator`.
 
 Whichever steps are activated, the respective next in the list uses the corresponding previous one. The resulting bam files are then used for all downstream processing. Some tools such as the bam QC tools (`samtools stats`, `samtools flagstat`, `Picard CollectMultipleMetrics`, `qualimap`) offer to instead run on the mapped, sorted, and merged reads only, that is, as they are produced by step 2 in the above list. This is offered in case users want to see the "raw" mapping QC, instead of the one after the other processing steps as listed above.
+
+<details>
+<summary>[Expand] A note on the behavior up to grenepipe v0.11.1.</summary>
+
+The order of steps was different in grenepipe v0.11.1 and prior, where we worked on un-merged bam files, one per unit per sample, instead. That is, the "merging" of different units of the same sample did not happen on the bam files, but instead we forwarded all bam files of a sample to the selected variant caller. This usually works, as the bam files contain Read Group information that identifies them as the same sample. But still, this approach was not the most efficient way, and might have confused some downstream tools. So all releases after v0.11.1 merge the bam files per unit first.
+</details>
 
 # Running only parts of the pipeline
 
