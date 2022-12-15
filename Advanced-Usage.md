@@ -28,25 +28,6 @@ With the typical setup, snakemake unfortunately stores all conda environments in
 
 This stores all conda environments in the specified directory. This can be in your home directory (`~/conda-envs`) for example. Just make sure to use the same prefix for every run.
 
-# Processing of the mapped reads
-
-We offer many optional steps to process the mapped reads. Here, we explore their order.
-
- 1. First, reads are mapped, using the selected `mapping-tool` of the config file.
- 2. Reads are then sorted, and the units (different sequencing runs of the same biological sample/library) are merged.
- 3. Next, optionally, if `filter-mapped-reads` is set, `samtools view` is used for filtering.
- 4. Next, optionally, if `clip-read-overlaps` is set, `bam clipOverlap` is used to clip paired end reads.
- 5. Now, optionally, duplicates can be removed, depending on `remove-duplicates` and `duplicates-tool`, using either `Picard MarkDuplicates` or `dedup`.
- 6. Finally, optionally, if `recalibrate-base-qualities` is set, base quality scores are recalibrated, using `GATK BaseRecalibrator`.
-
-Whichever steps are activated, the respective next in the list uses the corresponding previous one. The resulting bam files are then used for all downstream processing. Some tools such as the bam QC tools (`samtools stats`, `samtools flagstat`, `Picard CollectMultipleMetrics`, `qualimap`) offer to instead run on the mapped, sorted, and merged reads only, that is, as they are produced by step 2 in the above list. This is offered in case users want to see the "raw" mapping QC, instead of the one after the other processing steps as listed above.
-
-<details>
-<summary>[Expand] A note on the behavior up to grenepipe v0.11.1.</summary>
-
-The order of steps was different in grenepipe v0.11.1 and prior, where we worked on un-merged bam files, one per unit per sample, instead. That is, the "merging" of different units of the same sample did not happen on the bam files, but instead we forwarded all bam files of a sample to the selected variant caller. This usually works, as the bam files contain Read Group information that identifies them as the same sample. But still, this approach was not the most efficient way, and might have confused some downstream tools. So all releases after v0.11.1 merge the bam files per unit first.
-</details>
-
 # Running only parts of the pipeline
 
 Sometimes, you do not want to run all steps of the pipeline. To this end, we offer some shortcuts:
@@ -77,6 +58,25 @@ Sometimes, you do not want to run all steps of the pipeline. To this end, we off
    This is the same as the above `all_bams` step, but additionally creates the `mpileup` files as specified in the config "settings:pileups" list. Note that in order for this target to do anything at all, at least one of the pileup options has to be activated in the config file.
 
 Furthermore, snakemake offers to just run certain rules, and has some other tricks up its sleeve, see their [command line interface](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html) for details.
+
+# Processing of the mapped reads
+
+We offer many optional steps to process the mapped reads. Here, we explore their order.
+
+ 1. First, reads are mapped, using the selected `mapping-tool` of the config file.
+ 2. Reads are then sorted, and the units (different sequencing runs of the same biological sample/library) are merged.
+ 3. Next, optionally, if `filter-mapped-reads` is set, `samtools view` is used for filtering.
+ 4. Next, optionally, if `clip-read-overlaps` is set, `bam clipOverlap` is used to clip paired end reads.
+ 5. Now, optionally, duplicates can be removed, depending on `remove-duplicates` and `duplicates-tool`, using either `Picard MarkDuplicates` or `dedup`.
+ 6. Finally, optionally, if `recalibrate-base-qualities` is set, the nucleotide base quality scores of the reads are recalibrated, using `GATK BaseRecalibrator`.
+
+Whichever steps are activated, the respective next in the list uses the corresponding previous one. The resulting bam files are then used for all downstream processing. Some tools such as the bam QC tools (`samtools stats`, `samtools flagstat`, `Picard CollectMultipleMetrics`, `qualimap`) offer to instead run on the mapped, sorted, and merged reads only, that is, as they are produced by step 2 in the above list. This is offered in case users want to see the "raw" mapping QC, instead of the one after the other processing steps as listed above.
+
+<details>
+<summary>[Expand] A note on the behavior up to grenepipe v0.11.1.</summary>
+
+The order of steps was different in grenepipe v0.11.1 and prior, where we worked on un-merged bam files, one per unit per sample, instead. That is, the "merging" of different units of the same sample did not happen on the bam files, but instead we forwarded all bam files of a sample to the selected variant caller. This usually works, as the bam files contain Read Group information that identifies them as the same sample. But still, this approach was not the most efficient way, and might have confused some downstream tools. So all releases after v0.11.1 merge the bam files per unit first.
+</details>
 
 # Ancient DNA (aDNA)
 
