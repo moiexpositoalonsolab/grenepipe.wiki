@@ -67,7 +67,7 @@ to point snakemake to that directory, and the pipeline output files will then be
 
 # Samples table
 
-The configuration (`config.yaml`) expects `data: samples` to point to a tab-separated
+The configuration (`config.yaml`) expects `data: samples-table` to point to a tab-separated
 table that lists all sample names and the absolute (!) paths to their `fastq` files:
 
     sample	unit	platform	fq1	fq2
