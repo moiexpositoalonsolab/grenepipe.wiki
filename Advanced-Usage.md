@@ -61,7 +61,7 @@ Furthermore, snakemake offers to just run certain rules, and has some other tric
 
 # Processing of the mapped reads
 
-We offer many optional steps to process the mapped reads. Here, we explore their order.
+We offer many optional steps to process the mapped reads, before the variant calling. Here, we explore their order.
 
  1. First, reads are mapped, using the selected `mapping-tool` of the config file.
  2. Reads are then sorted, and the units (different sequencing runs of the same biological sample/library) are merged.
@@ -70,7 +70,9 @@ We offer many optional steps to process the mapped reads. Here, we explore their
  5. Now, optionally, duplicates can be removed, depending on `remove-duplicates` and `duplicates-tool`, using either `Picard MarkDuplicates` or `dedup`.
  6. Finally, optionally, if `recalibrate-base-qualities` is set, the nucleotide base quality scores of the reads are recalibrated, using `GATK BaseRecalibrator`.
 
-Whichever steps are activated, the respective next in the list uses the corresponding previous one. The resulting bam files are then used for all downstream processing. Some tools such as the bam QC tools (`samtools stats`, `samtools flagstat`, `Picard CollectMultipleMetrics`, `qualimap`) offer to instead run on the mapped, sorted, and merged reads only, that is, as they are produced by step 2 in the above list. This is offered in case users want to see the "raw" mapping QC, instead of the one after the other processing steps as listed above.
+Whichever steps are activated, the respective next in the list uses the output of the corresponding previous one as its input. The resulting bam files are then used for all downstream processing, such as variant calling. This is also the case when only the mapping is being run (see above, `all_bams`).
+
+Some tools such as the bam QC tools (`samtools stats`, `samtools flagstat`, `Picard CollectMultipleMetrics`, `qualimap`) offer to instead run on the mapped, sorted, and merged reads only, that is, as they are produced by step 2 in the above list. This is offered in case users want to see the "raw" mapping QC, instead of the one after the other processing steps as listed above.
 
 <details>
 <summary>[Expand] A note on the behavior up to grenepipe v0.11.1.</summary>
