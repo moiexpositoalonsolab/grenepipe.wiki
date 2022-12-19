@@ -136,10 +136,10 @@ from the directory where you downloaded grenepipe into, to execute the whole pip
 
 Of course, any additional snakemake options can be set as needed:
 
-  - Before running a large analysis, we recommend a "dry run" that lists all the steps snakemake wants to execute, without actually executing them, to check that everything is as expected. To do this, add the flags `-nq` to any snakemake call.
-  - For debugging or gaining understanding of why snakemake wants to execute certain steps, use `-n --reason`, which is a dry run that lists the reason for each step being executed.
   - See [Advanced Usage](../wiki/Advanced-Usage) for details on the working directory, and for an important conda setting to save time.
   - See our [Cluster and Profiles](../wiki/Cluster-and-Profiles) documentation for cluster environments.
+  - Before running a large analysis, we recommend a "dry run" that lists all the steps snakemake wants to execute, without actually executing them, to check that everything is as expected. To do this, add the flags `-nq` to any snakemake call.
+  - For debugging or gaining understanding of why snakemake wants to execute certain steps, use `-n --reason`, which is a dry run that lists the reason for each step being executed.
 
 The snakemake [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) offers a lot of useful options, see there for more details.
 
