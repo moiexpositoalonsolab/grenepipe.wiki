@@ -41,7 +41,7 @@ Simply call
 ./example/prepare.sh 
 ```
    
-which copies the `config.yaml` to the example directory, and adjusts the paths in the two files as needed. That's all.
+which copies the `config.yaml` to the example directory, and adjusts the paths in the two files as needed. All other settings are left at their defaults.
 
 NB: Note that we are using _Arabidopsis thaliana_ as a small exemplary genome here; the pipeline is however agnostic to the species under study.
 
