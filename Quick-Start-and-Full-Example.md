@@ -32,7 +32,7 @@ This contains the files minimally needed to run the pipeline:
   - `known-variants.vcf.gz`: to constrain the variant calling process. This file is based on the [1001 Genomes](https://www.1001genomes.org/) dataset, and imputed and subset to serve for exemplary and test purposes.
   - Lastly, a `config.yaml` file is needed to set up which input files, tools, and settings we are using. The main grenepipe directory contains the base config file, which we will use.
 
-We now need to prepare the `config.yaml` file for the example, and to adjust the file paths to the fastq files in the `samples.tsv`, which need to fit with where grenepipe is located.
+We now need to prepare the `config.yaml` file for the example, by adjusting the file paths to the fastq files in the `samples.tsv`, which need to fit with where grenepipe is located.
 
 Simply call 
 
@@ -41,7 +41,7 @@ Simply call
 ./example/prepare.sh 
 ```
    
-which copies the `config.yaml` to the example directory, and adjusts the paths in the two files as needed. 
+which copies the `config.yaml` to the example directory, and adjusts the paths in the two files as needed. That's all.
 
 NB: Note that we are using _Arabidopsis thaliana_ as a small exemplary genome here; the pipeline is however agnostic to the species under study.
 
