@@ -78,6 +78,8 @@ Some tools such as the bam QC tools (`samtools stats`, `samtools flagstat`, `Pic
 <summary>[Expand] A note on the behavior before grenepipe v0.12.0.</summary>
 
 The order of steps was different prior to grenepipe v0.12.0, where we worked on un-merged bam files, one per unit per sample, instead. That is, the "merging" of different units of the same sample did not happen on the bam files, but instead we forwarded all bam files of a sample to the selected variant caller. This usually works, as the bam files contain Read Group information that identifies them as the same sample. But still, this approach was not the most efficient way, and might have confused some downstream tools. So all releases since v0.12.0 merge the bam files per sample (all its units) first.
+
+One down side of this old approach was that samples where the same biological material was sequenced multiple times could contain duplicate reads in its units (i.e., its re-sequencing runs) that were marked and removed as duplicates _within_ each bam file (by step 5 of the above process), but were still duplicates _between_ the samples (i.e., two bam files containing the same read). Those would not be marked/removed, and hence might have influenced downstream steps. With the new approach, duplicates are marked and removed _after_ merging, so that those between-units duplicates are also found.
 </details>
 
 # Ancient DNA (aDNA)
