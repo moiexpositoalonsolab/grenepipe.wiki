@@ -114,7 +114,7 @@ the script would consider them as a second unit (second run of a sequencing mach
 
 Of course, the unit information does not have to be present. For example, file names such as `S1_R1.fq.gz` work fine, and would just use the `S1` part to determine the sample name, and always be single-unit, as there is nothing after the `R1` to distinguish between units.
 
-Lastly, files for which no match is found are considered to be unpaired single end read files. It is also possible to provide the `--single` options to the script, in which case no attempt is made at matching paired end files, and all files are treated as single-end instead.
+Lastly, files for which no match is found are considered to be unpaired single end read files. It is also possible to provide the option `--single` to the script, in which case no attempt is made at matching paired end files, and all files are treated as single-end instead.
 
 **Usage:** It only needs the directory to scan as input, and optionally takes the output file name for the table, which by default is `samples.tsv`:
 
