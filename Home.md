@@ -1,6 +1,6 @@
 ![grenepipe logo](https://github.com/lczech/grenepipe/blob/master/doc/logo/grenepipe.png?raw=true)
 
-# Grenepipe wiki
+# Grenepipe Wiki
 
 Get started with grenepipe with either
 
@@ -9,9 +9,18 @@ Get started with grenepipe with either
 
 and see the "Pages" bar on the right for the available documentation.
 
+# Layer Cake
+
 Before running grenepipe, we recommend to get basic familiarity with the involved tools. Unfortunately, bioinformatics is a big stack of layered abstractions, tools built on top of other tools. As we cannot re-invent the wheel here, grenepipe is no exception from this. The [Setup and Usage](../wiki/Setup-and-Usage) page will walk you through all steps to get started, but it will not explain what Snakemake or conda are, for example. Please use your favorite search engine to familiarize yourself with those as needed.
 
-We also recommend to read the [Snakemake Tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html), or the [Short tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/short.html) first, at least for the parts describing the general setup and workflow of Snakemake pipelines. A basic understanding of how Snakemake works will help you in the (likely) case that some analysis step has an issue that needs to be figured out (some tool complaining about the data, some task not finishing, your computer cluster having a hiccup, etc).
+In short, the stack looks as follows:
+
+  * grenepipe is a pipeline (or workflow) for variant calling from raw sample sequences. The bulk of the underlying grenepipe code describes which tools to run, in which order, with which settings, and which intermediate steps to make the tools work together.
+  * Snakemake is a workflow management system. Its job is to take the workflow description of grenepipe, execute all steps in the correct order, detect when steps failed, run them on the cluster, and install the actual tools to be run.
+  * conda (and its siblings miniconda, anaconda, mamba, etc) is a package management system. It manages software tools in separate environments, to avoid dependency conflicts between tools. It is used by Snakemake to install the tools that we want to run, and is also where we get Snakemake from itself.
+  * At the bottom are the actual tools we want in the pipeline (bwa, samtools, GATK, etc). These are installed automatically via conda by Snakemake in the versions required by grenepipe.
+
+We also recommend to read the [Snakemake documentation](https://snakemake.readthedocs.io/en/stable/), in particular the [Snakemake Tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html), or the [Short tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/short.html) first, at least for the parts describing the general setup and workflow of Snakemake pipelines. A basic understanding of how Snakemake works will help you in the (likely) case that some analysis step has an issue that needs to be figured out (some tool complaining about the data, some task not finishing, your computer cluster having a hiccup, etc).
 
 # Citation
 
