@@ -16,7 +16,7 @@ Before running grenepipe, we recommend to get basic familiarity with the involve
 In short, the stack looks as follows:
 
   * **grenepipe** is a pipeline (or workflow) for variant calling from raw sample sequences. The bulk of the underlying grenepipe code describes which tools to run, in which order, with which settings, and which intermediate steps to make the tools work together.
-  * **Snakemake** is a workflow management system. Its job is to take the workflow description of grenepipe, execute all steps in the correct order, run them on the cluster (or locally), detect when steps failed, and install the actual tools to be run.
+  * **Snakemake** is a workflow management system. Its job is to take the workflow description of grenepipe, install the actual tools to be run, execute all steps in the correct order, run them on the cluster (or locally), detect when steps failed, and more.
   * **conda** (and its siblings miniconda, anaconda, mamba, etc) is a package management system. It manages software tools in separate environments, to avoid dependency conflicts between tools. It is used by Snakemake to install the tools that we want to run, and is also where we get Snakemake from itself.
   * At the bottom are the actual tools we want in the pipeline (bwa, samtools, GATK, etc). These are installed automatically via conda by Snakemake in the versions required by grenepipe.
 
