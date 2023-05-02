@@ -2,14 +2,16 @@
 
 # Grenepipe wiki
 
-Before running grenepipe, we expect basic familiarity with Snakemake, and recommend to read the [Snakemake Tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html), or the [Short tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/short.html) first, at least for the parts describing the general setup and workflow of Snakemake pipelines.
-
-Then, get started with grenepipe with either
+Get started with grenepipe with either
 
   - [Quick Start and Full Example](../wiki/Quick-Start-and-Full-Example) - for the impatient, or
   - [Setup and Usage](../wiki/Setup-and-Usage) - the thorough walk-through with more detail
 
 and see the "Pages" bar on the right for the available documentation.
+
+Before running grenepipe, we recommend to get basic familiarity with the involved tools. Unfortunately, bioinformatics is a big stack of layered abstractions, tools built on top of other tools, and as we cannot re-invent the wheel here, grenepipe is no exception from this. The [Setup and Usage](../wiki/Setup-and-Usage) page will walk you through all steps to get started, but it will not explain what Snakemake or conda are, for example. Please use your favorite search engine to familiarize yourself with those as needed.
+
+We also recommend to read the [Snakemake Tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html), or the [Short tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/short.html) first, at least for the parts describing the general setup and workflow of Snakemake pipelines. A basic understanding of how Snakemake works will help you in the (likely) case that some analysis step has an issue that needs to be figured out (some tool complaining about the data, some task not finishing, your computer cluster having a hiccup, etc).
 
 # Citation
 
