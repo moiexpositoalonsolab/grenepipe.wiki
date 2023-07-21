@@ -47,7 +47,7 @@ We install and activate that environment, from within the directory that you dow
 
 We recommend to use `mamba`, which is way faster than `conda` for this step. From here on, we assume that this is the environment from which we run the pipeline. Individual rules create their own environments, but they match the versions of python, pandas, and numpy specified above, and hence hopefully avoid any trouble due to mismatches.
 
-Furthermore, we recommend to fully rely on conda/mamba for the package management, instead of for example local installations of the used tools, or `module load` commands for tools that are available in cluster environments. By using only conda/mamba, we make sure to use compatible versions of all tools, without conflicts.
+Furthermore, we recommend to fully rely on conda/mamba for the package management, instead of for example local installations of the used tools, or `module load` commands for tools that are available in cluster environments. By using only conda/mamba, we make sure to use compatible versions of all tools, without conflicts. Hence, do not `module load` any of the bioinformatics tools in the cluster session that you are running grenepipe in.
 
 # Configuration file
 
