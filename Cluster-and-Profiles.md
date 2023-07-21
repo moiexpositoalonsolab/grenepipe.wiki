@@ -9,6 +9,8 @@ We here assume basic familiarity with unix-like terminals, command line interfac
 
 Many computer clusters come with a module system, where you can `module load` certain tools. In our experience, that rarely works with snakemake, as versions of tools will often mismatch and clash. We hence want to use conda throughout the pipeline, both for installing snakemake and for all its dependencies (including python, pandas, numpy, etc). Hence, you only need to make sure that conda (or better: mamba) works on your cluster. This can either be via a module (if your cluster provides conda/mamba as a module), or simply a user-local installation of [Miniconda](https://docs.conda.io/en/latest/miniconda.html).
 
+That is, we recommend to fully rely on conda/mamba for the package management, instead of for example local installations of the used tools, or `module load` commands for tools that are available in cluster environments. By using only conda/mamba, we make sure to use compatible versions of all tools, without conflicts. Hence, do not `module load` any of the bioinformatics tools in the cluster session that you are running grenepipe in.
+
 Note that we again assume a consistent conda environment for running snakemake, as described in [Setup and Usage](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Setup-and-Usage#preparing-the-environment); see there how to install the necessary grenepipe conda environment. This also applies here, i.e., activate that environment before the below steps!
 
 When you run multiple analyses, make also sure to specify a `--conda-prefix` in order to not re-create conda environments every time, as described in [Advanced Usage](../wiki/Advanced-Usage#re-using-conda-environments).
