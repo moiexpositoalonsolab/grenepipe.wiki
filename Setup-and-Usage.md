@@ -120,7 +120,7 @@ Lastly, files for which no match is found are considered to be unpaired single e
 
     ./generate-table.py [--single] <directory-with-fastq-files> [<output-file-name=samples.tsv>]
 
-If your file naming fits the above scheme, you can use the script to generate the table for you. If not, please [let us know](https://github.com/lczech/grenepipe/issues), so that we can adapt the script to other file naming schemes as well!
+Arguments in square brackets are optional (so, type them without the brackets), and arguments in angle brackets are paths (so, type them without the angle brackets). If `--single` is provided, the script does not try to match paired end reads, and instead uses each `fastq` file as an individual sample (i.e., it will be on its own line in the output table). If your file naming fits the above scheme, you can use the script to generate the table for you. If not, please [let us know](https://github.com/lczech/grenepipe/issues), so that we can adapt the script to other file naming schemes as well!
 
 Also note that we recommend to ensure file names that only consist of alpha-numerical characters, dots, dashes, and underscores. Almost all other characters are special in some contexts, and might hence cause trouble when running the pipeline. See the [`tools/copy-samples.py`](https://github.com/lczech/grenepipe/blob/master/tools/copy-samples.py) script for a tool to create a copy (or symlink) of the fastq files that cleans the names.
 
