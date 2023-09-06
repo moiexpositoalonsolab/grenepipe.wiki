@@ -40,7 +40,7 @@ For SnpEff to work, we need to select a reference genome (by name) that SnpEff u
 
 3.  The first column of the output is what we are looking for:
     `Arabidopsis_thaliana` is the name of the reference genome for A. thaliana in the SnpEff database.
-    Put this name into your `config.yaml` file at the `data: reference: name` key.
+    Put this name into your grenepipe `config.yaml` file at the `params: snpeff: name` key.
 
 With a correct name in place, grenepipe will take care of downloading the respective SnpEff databases.
 
