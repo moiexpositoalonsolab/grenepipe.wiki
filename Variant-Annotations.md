@@ -8,9 +8,9 @@ key `settings: snpeff` is set to `true`.
 
 ### Reference genome
 
-Here, we want to figure out how your species is called in the SnpEff database (its online repositories). If you already know that, use that name. If not, follow the steps here. We want to install SnpEff and list all available online resources.
-
 For SnpEff to work, we need to select a reference genome (by name) that SnpEff understands, and set it in the `params: snpeff` section of the `config.yaml`.
+
+First, we need to figure out how your species is called in the SnpEff database (its online repositories). If you already know that, jump to step 4 in the list below, and use that name there. If not, follow steps 1-3 here first: We install SnpEff and list all available online resources to find the one corresponding to your species.
 
 1.  First, we install SnpEff in a conda environment, so that we can work cleanly.
 
@@ -40,9 +40,12 @@ For SnpEff to work, we need to select a reference genome (by name) that SnpEff u
 
 3.  The first column of the output is what we are looking for:
     `Arabidopsis_thaliana` is the name of the reference genome for A. thaliana in the SnpEff database.
-    Put this name into your grenepipe `config.yaml` file at the `params: snpeff: name` key.
 
-With a correct name in place, grenepipe will take care of downloading the respective SnpEff databases.
+4.  Put this name into your grenepipe `config.yaml` file at the `params: snpeff: name` key.
+
+With a correct name in place, and with `settings: snpeff` set to `true`, grenepipe will take care of downloading the respective SnpEff databases. 
+
+Alternatively, you can also find settings in our `config.yaml` to specify a custom database, for instance if SnpEff does not have anything available for your species, or if you need some extra customization. See the [SnpEff documentation](https://pcingola.github.io/SnpEff/se_buildingdb/) for how to build a custom database
 
 ### Output format
 
