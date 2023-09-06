@@ -4,11 +4,11 @@ The annotation tool [SnpEff](https://pcingola.github.io/SnpEff/) annotates varia
 and predicts their effects on genes by using an interval forest approach.
 
 In grenepipe, SnpEff is used when the [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config.yaml)
-key `settings: snpeff` is set to `true`. If you already know how your species is called in the SnpEff online repositories, use that.
-
-If not, we need to figure out the naming of your species in SnpEff. For that, we want to install it and list all available online resources. This is explained below.
+key `settings: snpeff` is set to `true`. 
 
 ### Reference genome
+
+Here, we want to figure out how your species is called in the SnpEff database (its online repositories). If you already know that, use that name. If not, follow the steps here. We want to install SnpEff and list all available online resources.
 
 For SnpEff to work, we need to select a reference genome (by name) that SnpEff understands, and set it in the `params: snpeff` section of the `config.yaml`.
 
