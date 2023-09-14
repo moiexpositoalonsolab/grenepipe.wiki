@@ -70,7 +70,7 @@ Now you should see the Snakemake output again.
 
 # Profiles
 
-Snakemake offers so-called [Profiles](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html#profiles) to adapt to specific cluster environments. In the academic world, the [slurm workload manager](https://slurm.schedmd.com/documentation.html) seems to be the most commonly used cluster system.
+Snakemake offers so-called [Profiles](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html#profiles) to adapt to specific cluster environments. In the academic world, the [slurm workload manager](https://slurm.schedmd.com/documentation.html) seems to be the most commonly used cluster workload management system.
 
 In grenepipe, we provide a starting point for Snakemake profiles, which might come in handy when running the pipeline locally or in a cluster environment. Our profiles are located in [`grenepipe/profiles`](https://github.com/lczech/grenepipe/tree/master/profiles). Currently, we provide profiles for the [slurm workload manager](https://slurm.schedmd.com/documentation.html). See [the Snakemake-Profiles repository](https://github.com/Snakemake-Profiles) for templates for other cluster environments.
 
@@ -168,7 +168,7 @@ This error message can be used to investigate the error and look at further log 
 
     So here, we ran out of allocated memory (`oom` = out of memory). When in doubt, just google the error message ;-)
 
-Using this information, we can then edit your slum config file (e.g., `profiles/slurm/cluster_config.yaml`, or the `cluster_config.yaml` file in the `--profile` directory that you used). In the above example, the task `trim_reads_pe` ran out of memory, so we want to edit
+Using this information, you can then edit your slum config file (e.g., `profiles/slurm/cluster_config.yaml`, or the `cluster_config.yaml` file in the `--profile` directory that you used). In the above example, the task `trim_reads_pe` ran out of memory, so we want to edit
 
     trim_reads_pe:
       mem: 1G
