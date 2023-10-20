@@ -72,7 +72,7 @@ Now you should see the Snakemake output again.
 
 Snakemake offers so-called [Profiles](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html#profiles) to adapt to specific cluster environments. In the academic world, the [slurm workload manager](https://slurm.schedmd.com/documentation.html) seems to be the most commonly used cluster workload management system.
 
-In grenepipe, we provide a starting point for Snakemake profiles, which might come in handy when running the pipeline locally or in a cluster environment. Our profiles are located in [`grenepipe/profiles`](https://github.com/lczech/grenepipe/tree/master/profiles). Currently, we provide profiles for the [slurm workload manager](https://slurm.schedmd.com/documentation.html). See [the Snakemake-Profiles repository](https://github.com/Snakemake-Profiles) for templates for other cluster environments.
+In grenepipe, we provide a starting point for Snakemake profiles, which might come in handy when running the pipeline locally or in a cluster environment. Our profiles are located in [`grenepipe/profiles`](https://github.com/lczech/grenepipe/tree/master/profiles). Currently, we provide profiles for the [slurm workload manager](https://slurm.schedmd.com/documentation.html). See [the Snakemake-Profiles repository](https://github.com/Snakemake-Profiles) for templates for other cluster environments. Also, you can find some generic information on using Snakemake on Slum clusters [here](https://github.com/tschuelia/snakemake-on-slurm-clusters), but we below describe the approach as well.
 
 ## Slurm
 
