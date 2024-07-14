@@ -70,7 +70,7 @@ Sometimes, you do not want to run all steps of the pipeline. To this end, we off
 
    This step also outputs a list of symlink files in `mapping/final` that link to the final bam files that the pipeline produces after all the above steps in the mapping. These are meant as a user convenience, to make it easier to decipher which bam files are the ones being used for the variant calling.
 
-   With these final mapped files, it is then also possible to _start_ the pipeline, for instance to combine multiple runs. See below for details.
+   With these final mapped files, it is then also possible to _start_ the pipeline from a set of bam files, for instance to combine multiple runs. See below for details.
 
  * Only run the **mapping and mpileup** creation.
    
