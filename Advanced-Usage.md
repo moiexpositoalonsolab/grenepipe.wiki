@@ -20,44 +20,6 @@ This puts all your results and outputs in that new directory, which also include
 
 Using a different `--directory` for each run will also easily allow you to repeat analyses with different tools and parameters, which is useful for data exploration. You will only need to create a new `config.yaml` file per run, each in a separate directory, specify your settings, and start the pipeline.
 
-# Re-using conda environments
-
-With the typical setup, snakemake unfortunately stores all conda environments inside the specified `--directory`. That means, all conda environments are downloaded again and again for each `--directory` (i.e., each run of the pipeline) that we use. This is of course not desirable (and it is mysterious why snakemake behaves that way), so let's avoid that by setting
-
-    snakemake [other options] --conda-prefix ~/path/to/my/software/conda-envs
-
-This stores all conda environments in the specified directory. This can be in your home directory (`~/conda-envs`) for example. Just make sure to use the same prefix for every run.
-
-# Running only parts of the pipeline
-
-Sometimes, you do not want to run all steps of the pipeline. To this end, we offer some shortcuts:
-
- * Only run the **reference genome preparation** step.
-
-       snakemake [other options] all_prep
-
-   This can be useful if you want to start several runs of grenepipe with the same reference genome, but different config files (e.g., for exploring the effects of different tools and parameters). In that case, if you started all runs at the same time, they would all be trying to process the reference genome simultaneously, which might lead to corrupt files. Running the preparation step once before makes sure that all later runs already have the necessary index files etc, and do not try to create them again, thus avoiding clashes.
-
- * Only run **quality control**, see also [this page](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Report-and-Quality-Control#multiqc).
-   
-       snakemake [other options] all_qc
-
-   This will produce all quality control statistics, including the MultiQC report.
-   Note that this might still need to run the whole variant calling if you activated SnpEff or VEP, or bcftools stats (activated by default), as those will be included in the MultiQC report, and they depend on the variants. Deactivate them in the config to avoid this.
-
- * Only run the **mapping**, to get a set of bam files.
-   
-       snakemake [other options] all_bams
-
-   This will yield all bam files that are requested in the config, i.e., just the sorted and merged bams, the samtools filtered bams (e.g., for ancient DNA), the clipped bams, the duplicate-marked bams, or the base quality recalibrated bams, in their respective output directories, depending on whether these options are activated in the config, as explained above. These bam files are all based on the mapped files, sorted by coordinate, and merged by sample, that is, combining all units (independent sequencing runs) per sample into one bam file. That means, the respective last bam files as listed represent the same data that would also be used for variant calling downstream (if that part of the pipeline is being run).
-
- * Only run the **mapping, and mpileup** creation.
-   
-       snakemake [other options] all_pileups
-
-   This is the same as the above `all_bams` step, but additionally creates the `mpileup` files as specified in the config "settings:pileups" list. Note that in order for this target to do anything at all, at least one of the pileup options has to be activated in the config file.
-
-Furthermore, snakemake offers to just run certain rules, and has some other tricks up its sleeve, see their [command line interface](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html) for details.
 
 # Processing of the mapped reads
 
@@ -82,6 +44,48 @@ The order of steps was different prior to grenepipe v0.12.0, where we worked on 
 One down side of this old approach was that samples where the same biological material was sequenced multiple times could contain duplicate reads in its units (i.e., its re-sequencing runs) that were marked and removed as duplicates _within_ each bam file (by step 5 of the above process), but were still duplicates _between_ the samples (i.e., two bam files containing the same read). Those would not be marked/removed, and hence might have influenced downstream steps. With the new approach, duplicates are marked and removed _after_ merging, so that those between-units duplicates are also found.
 </details>
 
+
+# Running only parts of the pipeline
+
+Sometimes, you do not want to run all steps of the pipeline. To this end, we offer some shortcuts to stop the run early:
+
+ * Only run the **reference genome preparation** step.
+
+       snakemake [other options] all_prep
+
+   This can be useful if you want to start several runs of grenepipe with the same reference genome, but different config files (e.g., for exploring the effects of different tools and parameters). In that case, if you started all runs at the same time, they would all be trying to process the reference genome simultaneously, which might lead to corrupt files. Running the preparation step once before makes sure that all later runs already have the necessary index files etc, and do not try to create them again, thus avoiding clashes.
+
+ * Only run **quality control**, see also [this page](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Report-and-Quality-Control#multiqc).
+   
+       snakemake [other options] all_qc
+
+   This will produce all quality control statistics, including the MultiQC report.
+   Note that this might still need to run the whole variant calling if you activated SnpEff or VEP, or bcftools stats, as those will be included in the MultiQC report, and they depend on the variants to be called. Deactivate them in the config to avoid this.
+
+ * Only run the **mapping**, to get a set of bam files.
+   
+       snakemake [other options] all_bams
+
+   This will yield all bam files that are requested in the config, i.e., just the sorted and merged bams, the samtools filtered bams (e.g., for ancient DNA), the clipped bams, the duplicate-marked bams, or the base quality recalibrated bams, in their respective output directories, depending on whether these options are activated in the config, as explained above. These bam files are all based on the mapped files, sorted by coordinate, and merged by sample, that is, combining all units (independent sequencing runs) per sample into one bam file. That means, the respective last bam files as listed represent the same data that would also be used for variant calling downstream (if that part of the pipeline is being run).
+
+   This step also outputs a list of symlink files in `mapping/final` that link to the final bam files that the pipeline produces after all the above steps in the mapping. These are meant as a user convenience, to make it easier to decipher which bam files are the ones being used for the variant calling.
+
+   With these final mapped files, it is then also possible to _start_ the pipeline, for instance to combine multiple runs. See below for details.
+
+ * Only run the **mapping and mpileup** creation.
+   
+       snakemake [other options] all_pileups
+
+   This is the same as the above `all_bams` step, but additionally creates the `mpileup` files as specified in the config "settings:pileups" list. Note that in order for this target to do anything at all, at least one of the pileup options has to be activated in the config file.
+
+Furthermore, snakemake offers to just run certain rules, and has some other tricks up its sleeve, see their [command line interface](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html) for details.
+
+
+# Running the variant calling from a set of bam files
+
+In certain circumstances it might be useful to skip the initial fastq-based steps (trimming, mapping, read filtering), and instead start the pipeline from a set of bam files. This can help exploring the right parameters, or to combine distinct runs (as long as they use the same reference genome). TODO: This feature is work in progress. More on this later.
+
+
 # Ancient DNA (aDNA)
 
 A more advanced use case is that of ancient DNA. In that case, similar to the above section, we usually do not want to run the whole pipeline - variant calling might not be of interest. Instead, typically, we want to run all steps _prior_ to the usual calling step, that is, trimming, mapping, duplicate removal, and furthermore the damage control tools.
@@ -89,6 +93,7 @@ A more advanced use case is that of ancient DNA. In that case, similar to the ab
 To achieve that, we can use the same above methods of running only parts of the pipeline. Two approaches are to run either `all_bams` or `all_qc`, as explained in the section above. The former will only run everything up until (and including) the mapping, with all its associated steps (clipping, duplicate removal, base recalibration) as far as those steps are activated in the `config.yaml`. The latter will additionally run the QC steps, which also include the two damage profiling tools (`mapdamage` and `damageprofiler`) if those are activated in the `config.yaml`. The bam files resulting from these steps can then be used for downstream analyses with external tools as needed.
 
 Note however that by default (as of now), the optional `bcftools-stats` step is activated in the `config.yaml`, which requires the filtered VCF as input. Hence, if you want to run the QC steps, but without any VCF-related steps, you need to deactivate `bcftools-stats`. Before submitting any large jobs to the cluster, we recommend to run `snakemake [other options] -nq`, which is a dry run summary that lists all steps that would be executed - and use this to check that only the intended steps are being listed. You can further use `snakemake [other options] -n --reason` to list the reason for every step being run, if you need to investigate why certain steps are listed.
+
 
 # Frequency calling from pool-seq data with HAF-pipe
 
@@ -112,6 +117,16 @@ See the `hafpipe` section in the `config.yaml` for more details and information.
 For some reference genomes, not all chromosomes/contigs have been fully assembled yet, and instead the reference genome consists of many small contigs/scaffolds. As some of the steps in the workflow however parallelize over contigs (for speed), this can lead to a large number of jobs being created, which in particular can cause issues when running in cluster environments. It will slow down the snakemake execution itself, but also might start hundreds of thousands of jobs, which is rarely a good idea.
 
 To solve this issue, use the setting `contig-group-size` in the `config.yaml`. See there for more details and an explanation of how this feature works. In short, it runs the computation for several contigs in a single job, without however affecting the produced output.
+
+
+# Re-using conda environments
+
+With the typical setup, snakemake unfortunately stores all conda environments inside the specified `--directory`. That means, all conda environments are downloaded again and again for each `--directory` (i.e., each run of the pipeline) that we use. This is of course not desirable (and it is mysterious why snakemake behaves that way), so let's avoid that by setting
+
+    snakemake [other options] --conda-prefix ~/path/to/my/software/conda-envs
+
+This stores all conda environments in the specified directory. This can be in your home directory (`~/conda-envs`) for example. Just make sure to use the same prefix for every run.
+
 
 # Cluster environments with different file system partitions
 
