@@ -49,7 +49,7 @@ Alternatively, you can also find settings in our `config.yaml` to specify a cust
 
 ### Output format
 
-SnpEff produces an annotated vcf file, as well as an html report, both located in the `annotated` directory of the pipeline run directory.
+SnpEff produces an annotated vcf file, as well as an html report, both located in the `annotation` directory of the pipeline run directory.
 
 Note that SnpEff changed its output format at some point, which can be changed for backwards
 compatibility via the `-formatEff` option, see https://pcingola.github.io/SnpEff/se_commandline/
@@ -103,4 +103,4 @@ If you find a simpler way of finding the necessary settings, please [let us know
 
 ### Output format
 
-VEP produces an annotated vcf file, as well as an html report, both located in the `annotated` directory of the pipeline run directory.
+VEP produces an annotated vcf file, as well as an html report, both located in the `annotation` directory of the pipeline run directory.
