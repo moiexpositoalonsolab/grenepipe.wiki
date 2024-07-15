@@ -4,22 +4,22 @@ This page is meant for the impatient.
 
 Simply download grenepipe to somewhere. We recommend to use a [release version](https://github.com/moiexpositoalonsolab/grenepipe/releases), so that you have a stable point of reference. No installation is needed - just extract the files to somewhere.
 
-You will furthermore need one of [conda](https://docs.conda.io/en/latest/) / [miniconda](https://docs.conda.io/en/latest/miniconda.html) / [anaconda](https://www.anaconda.com/) / [mamba](https://mamba.readthedocs.io/en/latest/). On [computer clusters](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Cluster-and-Profiles), this might already be available as a module, or you can install it locally for your user. We highly recommended to use mamba, for speed. We will then use that to install and run [Snakemake](https://snakemake.readthedocs.io/en/stable/), which is the backend that grenepipe runs in.
+You will furthermore need one of [conda](https://docs.conda.io/en/latest/) / [miniconda](https://docs.conda.io/en/latest/miniconda.html) / [anaconda](https://www.anaconda.com/) / [mamba](https://mamba.readthedocs.io/en/latest/) / [micromamba](https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html). At the moment, we recommend micromamba, as that seems to be the easiest to install. However, the whole conda ecosystem is rather fast moving, fragile, and unpredictable, so just use whatever is working at the moment. On [computer clusters](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Cluster-and-Profiles), this might already be available as a module, or you can install it locally for your user. We highly recommended to use mamba (or micromamba) instead of conda, for speed. We will then use that to install and run [Snakemake](https://snakemake.readthedocs.io/en/stable/), which is the backend that grenepipe runs in.
 
 # Preparing the environment
 
-Snakemake, conda, python, pandas, and numpy are notorious for causing trouble when mixing their versions. We make sure to always use the same versions of these tools by running the main pipeline in an environment of its own, instead of using your local versions of the tools. 
+Snakemake, conda/mamba, python, pandas, and numpy are notorious for causing trouble when mixing their versions. We make sure to always use the same versions of these tools by running the main pipeline in an environment of its own, instead of using your local versions of the tools. 
 
 First install and activate the environment, from within the main grenepipe directory:
 
 ```.sh
 # Create and activate a conda environment for running snakemake.
 cd /path/to/grenepipe
-mamba env create -f envs/grenepipe.yaml
+mamba env create -f workflow/envs/grenepipe.yaml
 conda activate grenepipe
 ```
 
-Instead of `mamba`, you can also use `conda`, but it's not as fast.
+Instead of `mamba`, you can also use `micromamba` or `conda`, depending on which one you decided to use.
 
 # Example dataset
 
@@ -41,7 +41,7 @@ Simply call
 ./example/prepare.sh 
 ```
    
-which copies the `config.yaml` to the example directory, and adjusts the paths in the two files as needed. All other settings are left at their defaults.
+which copies the `config/config.yaml` to the example directory, and adjusts the paths in the two files as needed. All other settings are left at their defaults.
 
 NB: Note that we are using _Arabidopsis thaliana_ as a small exemplary genome here; the pipeline is however agnostic to the species under study.
 
@@ -60,7 +60,7 @@ to run the actual pipeline. We recommend specifying `--conda-frontend mamba`, fo
 
 The most important outputs of this are:
 
-  - The `filtered/all.vcf.gz` final variant call file (excluding SnpEff and VEP annotations).
+  - The `calling/filtered-all.vcf.gz` final variant call file (excluding SnpEff and VEP annotations).
   - The `qc/multiqc.html` MultiQC quality control statistics report.
 
 See [Setup and Usage](../wiki/Setup-and-Usage) for more details.
