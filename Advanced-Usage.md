@@ -13,12 +13,12 @@ Our typical (recommended) setup looks as follows:
 
  - For a new project/analysis, create a new directory. **In that directory:**
  - Create a `samples.tsv` table, listing all fastq file paths (which can be located wherever, depending on your preferences), for example by using [the `generate-table.py` script](../wiki/Setup-and-Usage#generate-the-table-automatically). Note that your actual sequence data (fastq) files do _not_ need to be stored there as well - and we even recommend to not have them stored with your analysis. They can be in some safe storage on your cluster, and only need to be referenced from the samples table.
- - Copy the `config.yaml` into that directory as well, and edit as needed. In particular, edit the path to the `samples.tsv` table, and to the reference genome (which also can be located wherever).
+ - Copy the `config/config.yaml` into that directory as well, and edit as needed. In particular, edit the path to the `samples.tsv` table, and to the reference genome (which also can be located wherever).
  - Run the pipeline by calling snakemake from the directory where you downloaded grenepipe to, and specify the `--directory` to point to our newly created directory (the one with the `samples.tsv` and `config.yaml` in it).
 
 This puts all your results and outputs in that new directory, which also includes the configuration (good for reproducibility). 
 
-Using a different `--directory` for each run will also easily allow you to repeat analyses with different tools and parameters, which is useful for data exploration. You will only need to create a new `config.yaml` file per run, each in a separate directory, specify your settings, and start the pipeline.
+Using a different `--directory` for each run will also easily allow you to repeat analyses with different tools and parameters, which is useful for data exploration. You will only need to create a new copy of the `config.yaml` file per run, each in a separate directory, specify your settings, and start the pipeline.
 
 
 # Processing of the mapped reads
@@ -26,15 +26,15 @@ Using a different `--directory` for each run will also easily allow you to repea
 We offer many optional steps to process the mapped reads, before the variant calling. Here, we explore their order.
 
  1. First, reads are mapped, using the selected `mapping-tool` of the config file.
- 2. Reads are then sorted, and the units (different sequencing runs of the same biological sample/library) are merged.
- 3. Next, optionally, if `filter-mapped-reads` is set, `samtools view` is used for filtering.
- 4. Next, optionally, if `clip-read-overlaps` is set, `bam clipOverlap` is used to clip paired end reads.
- 5. Now, optionally, duplicates can be removed, depending on `remove-duplicates` and `duplicates-tool`, using either `Picard MarkDuplicates` or `dedup`.
- 6. Finally, optionally, if `recalibrate-base-qualities` is set, the nucleotide base quality scores of the reads are recalibrated, using `GATK BaseRecalibrator`.
+ 2. Reads are then sorted, and the units (different sequencing runs of the same biological sample/library) are merged. The output of these steps are `mapping/sorted` and `mapping/merged`.
+ 3. Next, optionally, if `filter-mapped-reads` is set, `samtools view` is used for filtering. Output in `mapping/filtered`.
+ 4. Next, optionally, if `clip-read-overlaps` is set, `bam clipOverlap` is used to clip paired end reads. Output in `mapping/clipped`.
+ 5. Now, optionally, duplicates can be removed, depending on `remove-duplicates` and `duplicates-tool`, using either `Picard MarkDuplicates` or `dedup`. Output in `mapping/dedup`.
+ 6. Finally, optionally, if `recalibrate-base-qualities` is set, the nucleotide base quality scores of the reads are recalibrated, using `GATK BaseRecalibrator`. Output in `mapping/recal`.
 
-Whichever steps are activated, the respective next in the list uses the output of the corresponding previous one as its input. The resulting bam files are then used for all downstream processing, such as variant calling. This is also the case when only the mapping is being run (see above, `all_bams`).
+Whichever steps are activated, the respective next in the list uses the output of the corresponding previous one as its input. The resulting bam files are then used for all downstream processing, such as variant calling. This is also the case when only the mapping is being run (see below, `all_bams`).
 
-TO avoid confusion, and for convenience, the final set of bam files (one per sample) that are going to be used for the subsequent steps of the pipeline (in particular, the variant calling) are provided in the directory `mapping/final` as symlinks to whichever is the last and final step of the above steps.
+To avoid confusion, and for convenience, the final set of bam files (one per sample) that are going to be used for the subsequent steps of the pipeline (in particular, the variant calling) are provided in the directory `mapping/final` as symlinks to whichever is the last and final step of the above steps.
 
 Note also that some tools such as the bam QC tools (`samtools stats`, `samtools flagstat`, `Picard CollectMultipleMetrics`, `qualimap`) offer to instead run on the mapped, sorted, and merged reads only, that is, as they are produced by step 2 in the above list. This is offered in case users want to see the "raw" mapping QC, instead of the one after the other processing steps as listed above. This can be changed in the `config.yaml` if needed.
 
@@ -96,7 +96,7 @@ The `mappings-table` then needs to point to point to a tab-separated file that l
     S2	/path/to/S2.bam
     S3	/path/to/S3.bam
 
-As the bam files are expected to be per sample, there are no units here - similar to the normal workflow, were the variant calling is run on the merged files per sample. That is all - with a table such as this one, the pipeline will start variant calling on these bam files.
+As the bam files are expected to be per sample, there are no units here - similar to the normal workflow, were the variant calling is run on the merged files per sample as explained above. That is all - with a table such as this one, the pipeline will start variant calling on these bam files. At the time being, we do not provide a script equivalent to the [`generate-table.py` script](../wiki/Setup-and-Usage#generate-the-table-automatically) here; the mapping table file is however less complex, and so hopefully easy to create.
 
 
 # Ancient DNA (aDNA)
@@ -105,7 +105,7 @@ A more advanced use case is that of ancient DNA. In that case, similar to the ab
 
 To achieve that, we can use the same above methods of running only parts of the pipeline. Two approaches are to run either `all_bams` or `all_qc`, as explained in the section above. The former will only run everything up until (and including) the mapping, with all its associated steps (clipping, duplicate removal, base recalibration) as far as those steps are activated in the `config.yaml`. The latter will additionally run the QC steps, which also include the two damage profiling tools (`mapdamage` and `damageprofiler`) if those are activated in the `config.yaml`. The bam files resulting from these steps can then be used for downstream analyses with external tools as needed.
 
-Note however that by default (as of now), the optional `bcftools-stats` step is activated in the `config.yaml`, which requires the filtered VCF as input. Hence, if you want to run the QC steps, but without any VCF-related steps, you need to deactivate `bcftools-stats`. Before submitting any large jobs to the cluster, we recommend to run `snakemake [other options] -nq`, which is a dry run summary that lists all steps that would be executed - and use this to check that only the intended steps are being listed. You can further use `snakemake [other options] -n --reason` to list the reason for every step being run, if you need to investigate why certain steps are listed.
+Note however that some of the optional step in the `config.yaml`, such as `snpeff`, `vep`, and `bcftools-stats`, require the filtered VCF as input. Hence, if you want to run the QC steps, but without any VCF-related steps, you may not activate these steps. Before submitting any large jobs to the cluster, we recommend to run `snakemake [other options] -nq`, which is a dry run summary that lists all steps that would be executed - and use this to check that only the intended steps are being listed. You can further use `snakemake [other options] -n --reason` to list the reason for every step being run, if you need to investigate why certain steps are listed.
 
 
 # Frequency calling from pool-seq data with HAF-pipe
