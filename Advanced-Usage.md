@@ -34,7 +34,9 @@ We offer many optional steps to process the mapped reads, before the variant cal
 
 Whichever steps are activated, the respective next in the list uses the output of the corresponding previous one as its input. The resulting bam files are then used for all downstream processing, such as variant calling. This is also the case when only the mapping is being run (see above, `all_bams`).
 
-Some tools such as the bam QC tools (`samtools stats`, `samtools flagstat`, `Picard CollectMultipleMetrics`, `qualimap`) offer to instead run on the mapped, sorted, and merged reads only, that is, as they are produced by step 2 in the above list. This is offered in case users want to see the "raw" mapping QC, instead of the one after the other processing steps as listed above.
+TO avoid confusion, and for convenience, the final set of bam files (one per sample) that are going to be used for the subsequent steps of the pipeline (in particular, the variant calling) are provided in the directory `mapping/final` as symlinks to whichever is the last and final step of the above steps.
+
+Note also that some tools such as the bam QC tools (`samtools stats`, `samtools flagstat`, `Picard CollectMultipleMetrics`, `qualimap`) offer to instead run on the mapped, sorted, and merged reads only, that is, as they are produced by step 2 in the above list. This is offered in case users want to see the "raw" mapping QC, instead of the one after the other processing steps as listed above. This can be changed in the `config.yaml` if needed.
 
 <details>
 <summary>[Expand] A note on the behavior before grenepipe v0.12.0.</summary>
@@ -70,7 +72,7 @@ Sometimes, you do not want to run all steps of the pipeline. To this end, we off
 
    This step also outputs a list of symlink files in `mapping/final` that link to the final bam files that the pipeline produces after all the above steps in the mapping. These are meant as a user convenience, to make it easier to decipher which bam files are the ones being used for the variant calling.
 
-   With these final mapped files, it is then also possible to _start_ the pipeline from a set of bam files, for instance to combine multiple runs. See below for details.
+   With these final mapped files (or any other given set of bam files), it is then also possible to _start_ the pipeline from that set of bam files, for instance to combine multiple runs. See below for details.
 
  * Only run the **mapping and mpileup** creation.
    
@@ -83,7 +85,18 @@ Furthermore, snakemake offers to just run certain rules, and has some other tric
 
 # Running the variant calling from a set of bam files
 
-In certain circumstances it might be useful to skip the initial fastq-based steps (trimming, mapping, read filtering), and instead start the pipeline from a set of bam files. This can help exploring the right parameters, or to combine distinct runs (as long as they use the same reference genome). TODO: This feature is work in progress. More on this later.
+In certain circumstances it might be useful to skip the initial fastq-based steps (trimming, mapping, read filtering), and instead start the pipeline from a set of bam files. This can help exploring the right parameters, or to use distinct runs for a combined variant calling (as long as they use the same reference genome). In this case, only the steps downstream of the mapping are executed: The variant calling, and the quality control (which, for convenience, is also run on the bam files themselves).
+
+In order to use this feature, we need to replace the [Samples table](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Setup-and-Usage#samples-table) that is usually used to list the `fastq` files of the samples with a "mappings" table, listing the `bam` files per sample instead. To this end, the configuration (`config.yaml`) has an entry `data: mappings-table`, which works essentially the same as the `samples-table` of the normal pipeline. If that entry is given, then the `samples-table` entry is ignored (it needs to be left in the config file though, so that the syntax check still succeeds), and instead the mappings table is used.
+
+The `mappings-table` then needs to point to point to a tab-separated file that lists all sample names and the absolute (!) paths to their `bam` files:
+
+    sample	bam
+    S1	/path/to/S1.bam
+    S2	/path/to/S2.bam
+    S3	/path/to/S3.bam
+
+As the bam files are expected to be per sample, there are no units here - similar to the normal workflow, were the variant calling is run on the merged files per sample. That is all - with a table such as this one, the pipeline will start variant calling on these bam files.
 
 
 # Ancient DNA (aDNA)
