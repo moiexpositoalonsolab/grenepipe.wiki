@@ -5,51 +5,46 @@ This is the thorough walk-through. See [Quick Start and Full Example](../wiki/Qu
 For the pipeline to run, we need
 
   - [snakemake](https://snakemake.readthedocs.io/en/stable/)
-  - [conda](https://docs.conda.io/en/latest/) / [miniconda](https://docs.conda.io/en/latest/miniconda.html) / [anaconda](https://www.anaconda.com/) / [mamba](https://mamba.readthedocs.io/en/latest/) (highly recommended to use mamba, see below)
+  - [conda](https://docs.conda.io/en/latest/) / [miniconda](https://docs.conda.io/en/latest/miniconda.html) / [anaconda](https://www.anaconda.com/) / [mamba](https://mamba.readthedocs.io/en/latest/) / [micromamba](https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html) (highly recommended to use mamba or micromamba, see below)
 
-to be available.
+to be available. We currently use Snakemake v8.15.2
 
-We currently require at least snakemake >= 5.7.0, but highly recommend using snakemake >= 5.18.0 and [mamba](https://mamba.readthedocs.io/en/latest/), to be able to use mamba for dependency management via the [`snakemake --conda-frontend mamba`](https://snakemake.readthedocs.io/en/v5.18.0/executing/cli.html#CONDA) option when running the pipeline, as this is way faster for installing the tools that grenepipe uses.
-
-In cluster environments, we often find that versions are outdated, or tools not even available. We hence recommend to simply install your own [miniconda](https://docs.conda.io/en/latest/miniconda.html) locally for your user. Use `wget` to obtain the binary (probably you want the generic linux one), and execute it to install locally, log out, log in again to activate it, and also get mamba:
-
-    cd ~/path/to/my/software
-    wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
-    sh Miniconda3-latest-Linux-x86_64.sh
-    conda install mamba -n base -c conda-forge
+In cluster environments, we often find that versions are outdated, or tools not even available. We hence recommend to simply install your own [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) locally for your user. See the link for instructions.
 
 Then, download grenepipe into the directory from where you want it to run - this can (and should) be a different directory as the one where your data is stored; see below for details. We recommend to download a [release version](https://github.com/moiexpositoalonsolab/grenepipe/releases) for reproducibility - simply click the "Source code" link below the release description.
 
 # Preparing the environment
 
-Snakemake, conda, python, pandas, and numpy are notorious for causing trouble when mixing their versions<!-- (see for example our issues [#5](https://github.com/moiexpositoalonsolab/grenepipe/issues/5) and [#21](https://github.com/moiexpositoalonsolab/grenepipe/issues/21)) -->. We hence want to make sure to always use the same versions of these tools across all steps of the pipeline. We achieve that by running the main pipeline in an environment of its own with fixed versions of these tools, instead of relying on the local versions of the tools installed on your system. 
+Snakemake, conda/mamba, python, pandas, and numpy are notorious for causing trouble when mixing their versions<!-- (see for example our issues [#5](https://github.com/moiexpositoalonsolab/grenepipe/issues/5) and [#21](https://github.com/moiexpositoalonsolab/grenepipe/issues/21)) -->. We hence want to make sure to always use the same versions of these tools across all steps of the pipeline. We achieve that by running the main pipeline in an environment of its own with fixed versions of these tools, instead of relying on the local versions of the tools installed on your system. 
 
 Currently, we recommend using grenepipe with:
 
-  - snakemake == 6.0.5
-  - python == 3.7.10
-  - pandas == 1.3.1
-  - numpy == 1.21.2
+  - snakemake == 8.15.2
+  - python == 3.12
+  - pandas == 2.2.2
+  - numpy == 2.0.0
 
-as listed in the [`grenepipe.yaml`](https://github.com/moiexpositoalonsolab/grenepipe/blob/master/envs/grenepipe.yaml) conda environment file. 
+as listed in the [`grenepipe.yaml`](https://github.com/moiexpositoalonsolab/grenepipe/blob/master/workflow/envs/grenepipe.yaml) conda environment file. 
 
+<!--
 <details>
 <summary>[Expand] A note on these versions.</summary>
 
 Note that somewhere between python 3.7.10 and 3.10.4, current versions of bcftools <= 1.13 are not compatible any more, and hence we currently do not use the latest python version. Furthermore, we have tested grenepipe with different versions of Snakemake between 5.32.1 (and probably even earlier, if needed) and 7.6.1, and it generally works. Currently, there is [a bug in Snakemake >= 6.1.0](https://github.com/snakemake/snakemake/issues/1654) that affects the way [we use cluster profiles](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Cluster-and-Profiles), and hence use Snakemake 6.0.5 at the moment.
 </details>
+-->
 
 We install and activate that environment, from within the directory that you dowloaded grenepipe into:
 
     cd /path/to/grenepipe
-    mamba env create -f envs/grenepipe.yaml -n grenepipe
+    mamba env create -f workflow/envs/grenepipe.yaml -n grenepipe
     conda activate grenepipe
 
-We recommend to use `mamba`, which is way faster than `conda` for this step. From here on, we assume that this is the environment from which we run the pipeline. Individual rules create their own environments, but they match the versions of python, pandas, and numpy specified above, and hence hopefully avoid any trouble due to mismatches.
+We recommend to use `mamba`/`micromamba`, which is way faster than `conda` for this step. From here on, we assume that this is the environment from which we run the pipeline. Individual rules create their own environments, but they match the versions of python, pandas, and numpy specified above, and hence hopefully avoid any trouble due to mismatches.
 
 # Configuration file
 
-The file [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config.yaml) in the main grenepipe directory contains all configurations for the data and the tools to use:
+The file [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config/config.yaml) in the main grenepipe directory contains all configurations for the data and the tools to use:
 
  *  Path to a table of all sample `fastq` files to process, see below for the expected format.
  *  Path to the reference genome `fasta` file.
@@ -57,9 +52,9 @@ The file [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config.
 
 **This is the main file that needs to be adapted in order to configure a run of the pipeline.**
 
-Change the settings in this file to your needs, and see the comments in the config file itself for details on each of the tools and settings. Note that absolute file paths (starting with `/`) are needed in the config file!
+Change the settings in this file to your needs, and see the comments in the config file itself for details on each of the tools and settings. Note that absolute file paths (starting with `/`) are needed to specify your files in the config file!
 
-The recommended way to use this is to copy the `config.yaml` file to an empty directory where you want your analysis to run. Then, you specify 
+The recommended way to use this is to copy the `config/config.yaml` file to an empty directory where you want your analysis to run. Then, you specify 
 
     snakemake [other options] --directory /path/to/my-analysis
 
@@ -128,7 +123,7 @@ Also note that we recommend to ensure file names that only consist of alpha-nume
 
 Simply run
 
-    snakemake --cores <n> --use-conda --directory /path/to/my-analysis [other options]
+    snakemake --use-conda --directory /path/to/my-analysis [other options]
 
 from the directory where you downloaded grenepipe into, to execute the whole pipeline on your computer, using the `config.yaml` that you stored in `/path/to/my-analysis`.
 
@@ -147,9 +142,9 @@ The snakemake [command line interface](https://snakemake.readthedocs.io/en/stabl
 
 Once the pipeline is finished, there are several files of interest:
 
-  - `genotyped/all.vcf.gz`: The raw variant call result.
-  - `filtered/all.vcf.gz`: The filtered variant call result.
-  - `annotated/[snpeff|vep].vcf.gz`: If SnpEff and/or VEP are activated in the `config.yaml` (neither are by default), these are the annotated versions of the above variant call result. See [Variant Annotations](../wiki/Variant-Annotations) for details on SnpEff and VEP in grenepipe.
+  - `calling/genotyped-all.vcf.gz`: The raw variant call result.
+  - `calling/filtered-all.vcf.gz`: The filtered variant call result.
+  - `annotattion/[snpeff|vep].vcf.gz`: If SnpEff and/or VEP are activated in the `config.yaml` (neither are by default), these are the annotated versions of the above variant call result. See [Variant Annotations](../wiki/Variant-Annotations) for details on SnpEff and VEP in grenepipe.
   - `qc/multiqc.html`: The [MultiQC](https://multiqc.info/) report. See also [Report and Quality Control](../wiki/Report-and-Quality-Control).
 
 The pipeline also keeps most intermediate files by default, in case they are needed for further analyses.
