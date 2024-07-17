@@ -46,6 +46,8 @@ We recommend to use `mamba`/`micromamba`, which is way faster than `conda` for t
     micromamba env create -f workflow/envs/grenepipe.yaml -n grenepipe
     micromamba activate grenepipe
 
+Adapt the above commands according to which variant of the conda ecosystem you are using.
+
 From here on, we assume that this is the environment from which we run the pipeline. Individual rules create their own environments, but they match the versions of python, pandas, and numpy specified above, and hence hopefully avoid any trouble due to mismatches.
 
 # Configuration file
