@@ -40,7 +40,13 @@ We install and activate that environment, from within the directory that you dow
     mamba env create -f workflow/envs/grenepipe.yaml -n grenepipe
     conda activate grenepipe
 
-We recommend to use `mamba`/`micromamba`, which is way faster than `conda` for this step. From here on, we assume that this is the environment from which we run the pipeline. Individual rules create their own environments, but they match the versions of python, pandas, and numpy specified above, and hence hopefully avoid any trouble due to mismatches.
+We recommend to use `mamba`/`micromamba`, which is way faster than `conda` for this step:
+
+    cd /path/to/grenepipe
+    micromamba env create -f workflow/envs/grenepipe.yaml -n grenepipe
+    micromamba activate grenepipe
+
+From here on, we assume that this is the environment from which we run the pipeline. Individual rules create their own environments, but they match the versions of python, pandas, and numpy specified above, and hence hopefully avoid any trouble due to mismatches.
 
 # Configuration file
 
