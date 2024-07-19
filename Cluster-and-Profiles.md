@@ -10,6 +10,7 @@ As different cluster systems work differently, Snakemake provides so-called [pro
 to wrap the configurations necessary for each cluster environment. See the [Profiles](#profiles) section below for details.
 </details>
 
+
 # Cluster environments
 
 We here assume basic familiarity with unix-like terminals, command line interfaces, and [SSH](https://hpc-wiki.info/hpc/SSH) to access remote computers.
@@ -26,6 +27,7 @@ When you run multiple analyses, make also sure to specify a `--conda-prefix` in 
 
 **Rule of thumb:** Clusters often have hiccups - some temporary network issues, some node having a problem, or jobs failing for no apparent reason, etc. No worries, just wait until snakemake/grenepipe stops running and until all currently running jobs in the queue are done (or kill them manually), and start the pipeline again, with the same command as before. It will continue where it left off. Only if the error is apparently caused by some bug or is persistent, it's worth looking into it in more detail (as described below).
 
+
 # Usage
 
 Typically, cluster environments provide a "login node" from which you submit jobs to the "compute nodes" of the cluster. Think of a "node" as one physical computer sitting somewhere on a rack in a data center, where each node offers some compute power (number of cores/CPUs, amount of memory, etc).
@@ -38,14 +40,14 @@ For this, you need to tell Snakemake to actually use the cluster profile, so tha
 
 Example: 
 
-    snakemake [other options] --executor slurm
-    snakemake [other options] --profile profiles/slurm
+    snakemake [other options] --executor slurm --profile profiles/slurm
 
 for our default `slurm` profile (see below for details). Add or edit the profile files as needed for your cluster environment.
 
 Alternatively, Snakemake looks for profiles in `~/.config/snakemake`. Hence, you can also copy the contents of the `slurm` subdirectory to that location on your system, and then do not need to specify `--profile` each time when calling Snakemake.
 
 With that, Snakemake will start submitting jobs, and keep submitting until everything is done - hopefully.
+
 
 # TL;DR (aka Summary)
 
@@ -54,23 +56,24 @@ This is a summary of the above, showing how we recommend to use the pipeline in 
 **Preparing the environment:** As before, install the proper conda enviroment that we want for grenepipe:
 
     cd /path/to/grenepipe
-    mamba env create -f envs/grenepipe.yaml
+    micromamba env create -f envs/grenepipe.yaml
 
-(or `micromamba`, if you are using that instead)
+(or `mamba`, if you are using that instead)
 
 **Running the pipeline:** For each analysis you want to conduct, start the pipeline within a tmux session, so that it keeps submitting jobs to the cluster, and make sure that conda environments are re-used across runs:
 
     tmux new-session -s my-grenepipe-run
-    conda activate grenepipe
+    micromamba activate grenepipe
     snakemake \
-        --conda-frontend mamba \
+        --use-conda \
         --conda-prefix ~/conda-envs \
+        --executor slurm \
         --profile profiles/slurm/ \
         --directory /path/to/data
 
 This should work for most slurm-based cluster systems out of the box, at last for smaller datasets. For larger datasets, more memory or [wall time](https://en.wikipedia.org/wiki/Elapsed_real_time) might be needed for some of the jobs, as described below. You will notice this by seeing jobs fail; see also below for hints on [Troubleshooting](../wiki/Cluster-and-Profiles#troubleshooting).
 
-After starting Snakemake in tmux as show above, press `control + b`, and then `d` to detach from the tmux session (when using screen instead, the commands differ). Now you can close your terminal.
+After starting Snakemake in `tmux` as show above, press `control + b`, and then `d` to detach from the tmux session (when using screen instead, the commands differ). Now you can close your terminal.
 
 Next time you want to check in on your analysis, log onto the cluster, and re-attach to the tmux session
 
@@ -80,11 +83,13 @@ Now you should see the Snakemake output again.
 
 **Note:** Large clusters tend to have multiple login nodes, to distribute load between them. Your tmux session lives only on the node where it was started. Hence, take note of this; you might need to `ssh login-xyz` to that node if your initial login put you on a different login node.
 
+
 # Profiles
 
 Snakemake offers so-called [Profiles](https://snakemake.readthedocs.io/en/v8.15.2/executing/cli.html#profiles) to adapt to specific cluster environments. In the academic world, the [slurm workload manager](https://slurm.schedmd.com/documentation.html) seems to be the most commonly used cluster workload management system.
 
-In grenepipe, we provide a starting point for Snakemake profiles, which might come in handy when running the pipeline locally or in a cluster environment. Our profiles are located in [`grenepipe/workflow/profiles`](https://github.com/lczech/grenepipe/tree/master/workflow/profiles). Currently, we provide profiles for the [slurm workload manager](https://slurm.schedmd.com/documentation.html). See the [Snakemake slurm plugin](https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html) for details, and the [Snakemake plugin catalog](https://snakemake.github.io/snakemake-plugin-catalog/) for other environemtns.  Also, you can find some generic information on using Snakemake on Slum clusters [here](https://github.com/tschuelia/snakemake-on-slurm-clusters), but we below describe the approach as well.
+In grenepipe, we provide a starting point for Snakemake profiles, which might come in handy when running the pipeline locally or in a cluster environment. Our profiles are located in [`grenepipe/workflow/profiles`](https://github.com/lczech/grenepipe/tree/master/workflow/profiles). Currently, we provide profiles for the [slurm workload manager](https://slurm.schedmd.com/documentation.html). See the [Snakemake slurm plugin](https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html) for details, and the [Snakemake plugin catalog](https://snakemake.github.io/snakemake-plugin-catalog/) for other environments. Also, you can find some generic information on using Snakemake on Slum clusters [here](https://github.com/tschuelia/snakemake-on-slurm-clusters), but we below describe the approach as well.
+
 
 ## Slurm
 
@@ -128,6 +133,7 @@ the profiles even more.
 Note that we re-used the submission scripts via symlinks, and only copied the two config files to the memex profile directory.
 -->
 
+
 # Troubleshooting
 
 Finding errors and debugging in a cluster environment can be a bit tricky. Potential sources of error are snakemake, python, conda, slurm (or your cluster submission / workload manager system), all the tools being run, the grenepipe code itself, and the computer cluster (broken nodes, internet down, etc), and each of them manifests in a different way. That is an unfortunate part of any sufficiently complicated bioinformatics setup though. Often, some digging is needed, and we have to follow traces of log files.
@@ -153,31 +159,42 @@ In these cases, slurm (and other workload managers) will abort the job, and Snak
     For error details see the cluster log and the log files of the involved rule(s).
     Trying to restart job 1244.
 
-If you cannot access this on-screen output, for example because you already closed your tmux session, you can also find the full Snakemake log output of each time that Snakemake was started in a hidden directory
+If you cannot access this on-screen output, for example because you already closed your tmux session, you can also find the full Snakemake log output of each time that Snakemake was started in the directory
 
-    .snakemake/log/
+    logs/snakemake/
 
-in the analysis directory (where the `config.yaml` is), named and sorted by the time when you started the run.
+in the analysis directory (where the `config.yaml` is), named and sorted by the time when you started the run. Note: Snakemake itself also logs these files in a hidden directory `.snakemake/log/`, but our alternative also logs some grenepipe internals, which might be helpful for debugging. Hence, we recommend to inspect our improved log in `logs/snakemake/`.
 
 This error message can be used to investigate the error and look at further log files with more detail:
 
- 1. First, the log file of the tool being run should be checked, which in the above case is `logs/fastp/S1-1.log`. If there was an issue with the input data, the cluster itself, or conda and the tool being run, this usually shows up here. In that case, you will have to fix the issue with the data or the tool, and run the pipeline again.
- 2. If the problem is however related to cluster settings such as too little memory or time, this log file might be empty. In that case, check the slurm log files for this job, which are located in your analysis directory under 
+ 1. In addition to the general log file above, when using slurm on a cluster, Snakemake will also start instances of itself for each slurm job that it submits, that is, for each rule that is executed on a compute node on the cluster. We log those files as well, in 
+ 
+        logs/snakemake-jobs/
+        
+    If there was an error, it might show up there. Try `grep -rni "error" logs/snakemake-jobs/` from your analysis directory to find any log files there that contain the word "error". This might help, but might also not show up anything interesting.
+    
+ 2. As the most common clue, the log file of the tool being run should be checked, which in the above case is `logs/fastp/S1-1.log`. If there was an issue with the input data or the tool being run, this usually shows up here. In that case, you will have to fix the issue with the data or the tool, and run the pipeline again.
+ 
+ 3. If the problem is however related to cluster settings such as too little memory or time given to a job, this log file might be empty. In that case, check the slurm log files for this job, which are located in a hidden directory in your analysis directory under 
+ 
+        .snakemake/slurm_logs/
 
-        slurm-logs
+    (if you are using `--executor slurm`, see above).
 
-    (if you are using our slurm profile, see below). 
+    Note: Since grenepipe v0.13.0, we are using a more recent version of Snakemake (v8.15.2), for which the above applies. Before that, Snakemake interacted with slurm in a different way, for which we previously provided custom scripts to make our lives easier. If you are using grenepipe < v0.13.0 with our custom slurm profile, you will instead find the slurm logs in `slurm-logs` in the analysis directory.
 
-    Update: Since grenepipe v0.13.0, we are using a more recent version of Snakemake (v8.15.2), which does not support our custom slurm support any more. Hence, the slurm log files will not be located in that directory any more. Instead, this will depend on your configuration of the [Snakemake slurm plugin](https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html).
+    The above Snakemake error message contains the external slurm job ID (`cluster_jobid: 8814415`, or `external: 8814415`); use for example `find .snakemake/slurm_logs/ -name "*8814415*"` to find the corresponding slurm log files.
+    
+ 4. For example, you will find
 
-    The above Snakemake error message contains the external slurm job ID (`cluster_jobid: 8814415`, or `external: 8814415`); use for example `find slurm-logs/ -name "*8814415*"` to find the corresponding slurm log files. Of course, for other workload managers, and depending on where you obtained the `--profile` from, this might differ.
- 3. For example, you will find
-
+    <!--
         slurm-logs/trim_reads_pe/snakejob.trim_reads_pe.sample=S1.unit=1.8814415.out
         slurm-logs/trim_reads_pe/snakejob.trim_reads_pe.sample=S1.unit=1.8814415.err
+    -->
+    
+        .snakemake/slurm_logs/rule_trim_reads_pe/S1_1/8814415.log
 
-    Typically, the `.err` file will contain a description of why slurm stopped the job.
- 4. That file, usually at its end, might contain the hint that we are looking for:
+    That file, usually at its end, might contain the hint that we are looking for:
 
         slurmstepd: error: Detected 1 oom-kill event(s) in step 8814415.batch cgroup. 
         Some of your processes may have been killed by the cgroup out-of-memory handler.
