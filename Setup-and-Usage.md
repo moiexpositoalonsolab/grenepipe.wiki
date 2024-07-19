@@ -37,12 +37,6 @@ Note that somewhere between python 3.7.10 and 3.10.4, current versions of bcftoo
 We install and activate that environment, from within the directory that you dowloaded grenepipe into:
 
     cd /path/to/grenepipe
-    mamba env create -f workflow/envs/grenepipe.yaml -n grenepipe
-    conda activate grenepipe
-
-We recommend to use `mamba`/`micromamba`, which is way faster than `conda` for this step:
-
-    cd /path/to/grenepipe
     micromamba env create -f workflow/envs/grenepipe.yaml -n grenepipe
     micromamba activate grenepipe
 
@@ -52,7 +46,7 @@ From here on, we assume that this is the environment from which we run the pipel
 
 # Configuration file
 
-The file [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config/config.yaml) in the main grenepipe directory contains all configurations for the data and the tools to use:
+The file [`config.yaml`](https://github.com/lczech/grenepipe/blob/master/config/config.yaml) in the `config` directory contains all configurations for the data and the tools to use:
 
  *  Path to a table of all sample `fastq` files to process, see below for the expected format.
  *  Path to the reference genome `fasta` file.
@@ -142,7 +136,7 @@ Of course, any additional snakemake options can be set as needed:
   - See [Advanced Usage](../wiki/Advanced-Usage) for details on the working directory, and for an important conda setting to save time. This also contains a section about how to run only _parts_ of the pipeline, e.g., to just run the mapping, but not the calling.
   - See our [Cluster and Profiles](../wiki/Cluster-and-Profiles) documentation for cluster environments.
   - Before running a large analysis, we recommend a "dry run" that lists all the steps snakemake wants to execute, without actually executing them, to check that everything is as expected. To do this, add the flags `-nq` to any snakemake call.
-  - For debugging or gaining understanding of why snakemake wants to execute certain steps, use `-n --reason`, which is a dry run that lists the reason for each step being executed.
+  - For debugging or gaining understanding of why snakemake wants to execute certain steps, use `-n --reason`, which is a dry run that lists the reason for each step being executed. Note: Since grenepipe v0.13.0, we are using Snakemake v8, which automatically prints the reason for each rule to be executed, and does not need that option any more.
 
 The snakemake [command line interface](https://snakemake.readthedocs.io/en/stable/executing/cli.html) offers a lot of useful options, see there for more details.
 
@@ -152,7 +146,7 @@ Once the pipeline is finished, there are several files of interest:
 
   - `calling/genotyped-all.vcf.gz`: The raw variant call result.
   - `calling/filtered-all.vcf.gz`: The filtered variant call result.
-  - `annotattion/[snpeff|vep].vcf.gz`: If SnpEff and/or VEP are activated in the `config.yaml` (neither are by default), these are the annotated versions of the above variant call result. See [Variant Annotations](../wiki/Variant-Annotations) for details on SnpEff and VEP in grenepipe.
+  - `annotation/[snpeff|vep].vcf.gz`: If SnpEff and/or VEP are activated in the `config.yaml` (neither are by default), these are the annotated versions of the above variant call result. See [Variant Annotations](../wiki/Variant-Annotations) for details on SnpEff and VEP in grenepipe.
   - `qc/multiqc.html`: The [MultiQC](https://multiqc.info/) report. See also [Report and Quality Control](../wiki/Report-and-Quality-Control).
 
 The pipeline also keeps most intermediate files by default, in case they are needed for further analyses.
