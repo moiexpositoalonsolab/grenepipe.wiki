@@ -10,16 +10,17 @@ You will furthermore need one of [conda](https://docs.conda.io/en/latest/) / [mi
 
 Snakemake, conda/mamba, python, pandas, and numpy are notorious for causing trouble when mixing their versions. We make sure to always use the same versions of these tools by running the main pipeline in an environment of its own, instead of using your local versions of the tools. 
 
-First install and activate the environment, from within the main grenepipe directory:
+First, [install micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) locally or on your cluster.
+Then, use that to install and activate the grenepipe environment, from within the main grenepipe directory:
 
 ```.sh
 # Create and activate a conda environment for running snakemake.
 cd /path/to/grenepipe
-mamba env create -f workflow/envs/grenepipe.yaml
-conda activate grenepipe
+micromamba env create -f workflow/envs/grenepipe.yaml
+micromamba activate grenepipe
 ```
 
-Instead of `mamba`, you can also use `micromamba` or `conda`, depending on which one you decided to use.
+Instead of `micromamba`, you can also use `mamba` or `conda`, depending on which one you decided to use.
 
 # Example dataset
 
