@@ -52,10 +52,16 @@ The data can then be fully analyzed by running the following command from the ma
 
 ```.sh
 # Run the pipeline!
-snakemake --use-conda --cores 4 --directory example/
+snakemake --use-conda --directory example/
 ```
    
-to run the actual pipeline. We recommend specifying `--conda-frontend mamba`, for speed. 
+to run the actual pipeline. We recommend specifying , for speed. 
+
+<details>
+<summary>[Expand] A note on grenepipe < v0.13.0</summary>
+
+In grenepipe v0.13.0, we upgraded from Snakemake v6 to Snakemake v8, which now by default uses `--conda-frontend mamba` and also sets the number of compute cores to use by default, instead of having to specify, e.g., `--cores 4`. If you are still using an older grenepipe before v0.13.0, you will have to add both options to the above command.
+</details>
 
 **Note:** Snakemake always needs to be run from within the directory where you downloaded grenepipe to; you then always specify where your config file is (and hence, where the output files are produced) via the `--directory` option.
 
