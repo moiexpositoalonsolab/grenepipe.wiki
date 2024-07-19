@@ -55,7 +55,7 @@ The data can then be fully analyzed by running the following command from the ma
 snakemake --use-conda --directory example/
 ```
    
-to run the actual pipeline. We recommend specifying , for speed. 
+to run the actual pipeline. That's it.
 
 <details>
 <summary>[Expand] A note on grenepipe < v0.13.0</summary>
