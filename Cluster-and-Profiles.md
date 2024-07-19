@@ -2,12 +2,14 @@ To fully leverage cluster environments, independent steps of the pipeline can be
 
 <details>
 <summary>[Expand] A note on the behavior before grenepipe v0.13.0, using Snakemake v6.0.5.</summary>
-With grenepipe v0.13.0, we switched from using Snakemake v6.0.5 to the more recent version v8.15.2. In between these versions, the whole approach to cluster environments has changed in Snakemake, and so our previous approach is not working any more. Here it is for reference, if you are still working with an older grenepipe/snakemake version (not recommended though!):
 
-To fully leverage cluster environments, independent steps of the pipeline can be executed as individual jobs, running in parallel. See the [Snakemake Cluster Execution](https://snakemake.readthedocs.io/en/v6.0.5/executing/cluster.html) page for details. Also, see [Setup and Usage](../wiki/Setup-and-Usage#preparing-the-environment) for details on the general setup, and see below for details on running grenepipe on a cluster.
-
-As different cluster systems work differently, Snakemake provides so-called [profiles](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html#profiles)
+> With grenepipe v0.13.0, we switched from using Snakemake v6.0.5 to the more recent version v8.15.2. In between these versions, the whole approach to cluster environments has changed in Snakemake, and so our previous approach is not working any more. Here it is for reference, if you are still working with an older grenepipe/snakemake version (not recommended though!):
+>
+> To fully leverage cluster environments, independent steps of the pipeline can be executed as individual jobs, running in parallel. See the [Snakemake Cluster Execution](https://snakemake.readthedocs.io/en/v6.0.5/executing/cluster.html) page for details. Also, see [Setup and Usage](../wiki/Setup-and-Usage#preparing-the-environment) for details on the general setup, and see below for details on running grenepipe on a cluster.
+>
+> As different cluster systems work differently, Snakemake provides so-called [profiles](https://snakemake.readthedocs.io/en/v6.0.5/executing/cli.html#profiles)
 to wrap the configurations necessary for each cluster environment. See the [Profiles](#profiles) section below for details.
+
 </details>
 
 
