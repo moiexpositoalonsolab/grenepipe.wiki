@@ -30,7 +30,7 @@ When you run multiple analyses, make also sure to specify a `--conda-prefix` in 
 **Rule of thumb:** Clusters often have hiccups - some temporary network issues, some node having a problem, or jobs failing for no apparent reason, etc. No worries, just wait until snakemake/grenepipe stops running and until all currently running jobs in the queue are done (or kill them manually), and start the pipeline again, with the same command as before. It will continue where it left off. Only if the error is apparently caused by some bug or is persistent, it's worth looking into it in more detail (as described below).
 
 
-# Usage
+# Snakemake in cluster enviroments
 
 Typically, cluster environments provide a "login node" from which you submit jobs to the "compute nodes" of the cluster. Think of a "node" as one physical computer sitting somewhere on a rack in a data center, where each node offers some compute power (number of cores/CPUs, amount of memory, etc).
 
@@ -51,7 +51,7 @@ Alternatively, Snakemake looks for profiles in `~/.config/snakemake`, see [here]
 With that, Snakemake will start submitting jobs, and keep submitting until everything is done - hopefully.
 
 
-# TL;DR (aka Summary)
+# Running grenepipe on a cluster
 
 This is a summary of the above, showing how we recommend to use the pipeline in a cluster environment. 
 
