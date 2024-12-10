@@ -62,7 +62,12 @@ This is a summary of the above, showing how we recommend to use the pipeline in 
 
 (or `mamba`, if you are using that instead)
 
-**Edit the config file:** The cluster config file `grenepipe/workflow/profiles/slurm/config.yaml` needs to be edited to your needs, and in particular, the `slurm_account` and `slurm_partition` entries have to be set as needed. This is also the file that contains the runtime and memory requirements for the jobs. Should any job fail due to lack of resources, this file needs to be edited accordingly.
+**Edit the config file:** The cluster config file `grenepipe/workflow/profiles/slurm/config.yaml` needs to be edited to your needs, and in particular, the following entries have to be set as needed:
+
+    slurm_account: "your_account"
+    slurm_partition: "your_partition"
+
+This is also the file that contains the runtime and memory requirements for the jobs. Should any job fail due to lack of resources, this file needs to be edited accordingly.
 
 **Running the pipeline:** For each analysis you want to conduct, start the pipeline within a tmux session, so that it keeps submitting jobs to the cluster, and make sure that conda environments are re-used across runs:
 
