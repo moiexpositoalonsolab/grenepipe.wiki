@@ -17,7 +17,7 @@ to wrap the configurations necessary for each cluster environment. See the [Prof
 
 We here assume basic familiarity with unix-like terminals, command line interfaces, and [SSH](https://hpc-wiki.info/hpc/SSH) to access remote computers.
 
-Many computer clusters come with a module system, where you can `module load` certain tools. In our experience, that rarely works with snakemake, as versions of tools will often mismatch and clash. We hence want to use conda throughout the pipeline, both for installing snakemake and for all its dependencies (including python, pandas, numpy, etc). Hence, you only need to make sure that conda (or better: mamba) works on your cluster. This can either be via a module (if your cluster provides conda/mamba as a module), or simply a user-local installation of [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or [Micromamba](https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html). 
+Many computer clusters come with a module system, where you can `module load` certain tools. In our experience, that rarely works with snakemake, as versions of tools will often mismatch and clash. We hence want to use conda throughout the pipeline, both for installing snakemake and for all its dependencies (including python, pandas, numpy, etc). Hence, you only need to make sure that conda (or better: mamba/micromamba) works on your cluster. This can either be via a module (if your cluster provides conda/mamba as a module), or simply a user-local installation of [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or [Micromamba](https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html).
 
 At the moment, we recommend the latter: Simply install Micromamba locally in your user directory on the cluster, and use this to install and activate the grenepipe environment as explained in our [Setup and Usage](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Setup-and-Usage#prerequisites) page. Then, within the pipeline, this will use mamba to install all rule-specific conda environments. <!--However, the whole conda/mamba ecosystem is unfortunately so fast moving, inconsistent, and unstructured that this might change in the future.-->
 
@@ -42,11 +42,11 @@ For this, you need to tell Snakemake to actually use the cluster profile, so tha
 
 Example: 
 
-    snakemake [other options] --executor slurm --profile profiles/slurm
+    snakemake [other options] --profile /path/to/grenepipe/workflow/profiles/slurm
 
-for our default `slurm` profile (see below for details). Add or edit the profile files as needed for your cluster environment.
+for our default `slurm` profile (see below for details). Add or edit the profile files as needed for your cluster environment. In particular, you need to edit the `slurm_account` and `slurm_partition` entries in that config file for your cluster.
 
-Alternatively, Snakemake looks for profiles in `~/.config/snakemake`. Hence, you can also copy the contents of the `slurm` subdirectory to that location on your system, and then do not need to specify `--profile` each time when calling Snakemake.
+Alternatively, Snakemake looks for profiles in `~/.config/snakemake`, see [here](https://snakemake.readthedocs.io/en/v8.15.2/executing/cli.html#profiles). Hence, you can also copy the contents of the `slurm` subdirectory to that location on your system, and then do not need to specify `--profile` each time when calling Snakemake.
 
 With that, Snakemake will start submitting jobs, and keep submitting until everything is done - hopefully.
 
@@ -62,15 +62,15 @@ This is a summary of the above, showing how we recommend to use the pipeline in 
 
 (or `mamba`, if you are using that instead)
 
+**Edit the config file:** The cluster config file `grenepipe/workflow/profiles/slurm/config.yaml` needs to be edited to your needs, and in particular, the `slurm_account` and `slurm_partition` entries have to be set as needed. This is also the file that contains the runtime and memory requirements for the jobs. Should any job fail due to lack of resources, this file needs to be edited accordingly.
+
 **Running the pipeline:** For each analysis you want to conduct, start the pipeline within a tmux session, so that it keeps submitting jobs to the cluster, and make sure that conda environments are re-used across runs:
 
     tmux new-session -s my-grenepipe-run
     micromamba activate grenepipe
     snakemake \
-        --use-conda \
         --conda-prefix ~/conda-envs \
-        --executor slurm \
-        --profile profiles/slurm/ \
+        --profile /path/to/grenepipe/workflow/profiles/slurm \
         --directory /path/to/data
 
 This should work for most slurm-based cluster systems out of the box, at last for smaller datasets. For larger datasets, more memory or [wall time](https://en.wikipedia.org/wiki/Elapsed_real_time) might be needed for some of the jobs, as described below. You will notice this by seeing jobs fail; see also below for hints on [Troubleshooting](../wiki/Cluster-and-Profiles#troubleshooting).
@@ -86,16 +86,16 @@ Now you should see the Snakemake output again.
 **Note:** Large clusters tend to have multiple login nodes, to distribute load between them. Your tmux session lives only on the node where it was started. Hence, take note of this; you might need to `ssh login-xyz` to that node if your initial login put you on a different login node.
 
 
-# Profiles
+<!-- # Profiles
 
 Snakemake offers so-called [Profiles](https://snakemake.readthedocs.io/en/v8.15.2/executing/cli.html#profiles) to adapt to specific cluster environments. In the academic world, the [slurm workload manager](https://slurm.schedmd.com/documentation.html) seems to be the most commonly used cluster workload management system.
 
-In grenepipe, we provide a starting point for Snakemake profiles, which might come in handy when running the pipeline locally or in a cluster environment. Our profiles are located in [`grenepipe/workflow/profiles`](https://github.com/lczech/grenepipe/tree/master/workflow/profiles). Currently, we provide profiles for the [slurm workload manager](https://slurm.schedmd.com/documentation.html). See the [Snakemake slurm plugin](https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html) for details, and the [Snakemake plugin catalog](https://snakemake.github.io/snakemake-plugin-catalog/) for other environments. Also, you can find some generic information on using Snakemake on Slum clusters [here](https://github.com/tschuelia/snakemake-on-slurm-clusters), but we below describe the approach as well.
+In grenepipe, we provide a starting point for Snakemake profiles, which might come in handy when running the pipeline locally or in a cluster environment. Our profiles are located in [`grenepipe/workflow/profiles`](https://github.com/lczech/grenepipe/tree/master/workflow/profiles). Currently, we provide profiles for the [slurm workload manager](https://slurm.schedmd.com/documentation.html). See the [Snakemake slurm plugin](https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html) for details, and the [Snakemake plugin catalog](https://snakemake.github.io/snakemake-plugin-catalog/) for other environments. Also, you can find some generic information on using Snakemake on Slum clusters [here](https://github.com/tschuelia/snakemake-on-slurm-clusters), but we below describe the approach as well. -->
 
 
-## Slurm
+<!-- ## Slurm
 
-The [`slurm`](https://github.com/lczech/grenepipe/tree/master/workflow/profiles/slurm) profile is a general starting point for running grenepipe on slurm-based clusters that should work out of the box on most systems.
+The [`slurm`](https://github.com/lczech/grenepipe/tree/master/workflow/profiles/slurm) profile is a general starting point for running grenepipe on slurm-based clusters that should work out of the box on most systems. -->
 
 <!--
 We also extended the original template as follows:
@@ -105,7 +105,7 @@ We also extended the original template as follows:
  - Some more quality of life additions and fixes, nicer output, etc.
 -->
 
-There are two files of interest for customization:
+<!-- There are two files of interest for customization:
 
  - `config.yaml`: General Snakemake configuration.
  - `cluster_config.yaml`: This file contains per-rule customization, for example, execution times,
@@ -116,7 +116,7 @@ into the submission script (via `#SBATCH` lines for example). Simply add those l
 similar to the ones already present in our `cluster_config.yaml` - that is, either to the `__default__`
 category for all jobs, or in sub-categories for individual rules only.
 
-In that file, you can also add your user name and the cluster partition to run slurm on.
+In that file, you can also add your user name and the cluster partition to run slurm on. -->
 
 <!--
 ## Local
@@ -206,12 +206,12 @@ This error message can be used to investigate the error and look at further log 
 Using this information, you can then edit your slum config file (e.g., `workflow/profiles/slurm/cluster_config.yaml`, or the `cluster_config.yaml` file in the `--profile` directory that you used). In the above example, the task `trim_reads_pe` ran out of memory, so we want to edit
 
     trim_reads_pe:
-      mem: 1G
+      mem_mb: 5000
 
 to
 
     trim_reads_pe:
-      mem: 5G
+      mem_mb: 10000
 
-to give it more memory. If time was the issue, change the line `time: x` (or add that line if not present) to the respective entry. If there is no entry for the particular job step, you can add one in the same manner as the other job step entries in that file, and simply add a line for `mem` or `time` as needed. All other properties are inherited from the `__default__` entry at the top of the file. See the [Snakemake Profiles](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) documentation, and if you are using slurm, see the [Snakemake slurm plugin](https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html) documentation for details.
+to give it more memory. If time was the issue, change the line `runtime: x` (or add that line if not present) to the respective entry. If there is no entry for the particular job step, you can add one in the same manner as the other job step entries in that file, and simply add a line for `mem_mb` or `runtime` as needed. All other properties are inherited from the `default-resources` entry in the file. See the [Snakemake Profiles](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) documentation, and if you are using slurm, see the [Snakemake slurm plugin](https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html) documentation for details.
 
