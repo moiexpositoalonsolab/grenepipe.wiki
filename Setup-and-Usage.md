@@ -92,7 +92,7 @@ The "platforms" column is optional. When the `settings: recalibrate-base-qualiti
 
 # Generate the table automatically
 
-We also provide a script located at [`tools/generate-table.py`](https://github.com/lczech/grenepipe/blob/master/tools/generate-table.py) that automatically generates the samples table by (recursively) scanning a directory of fastq files. It scans for all files ending in `.fastq`, `.fa`, `.fq`, `.fastq.gz`, `.fa.gz`, and `.fq.gz`, and matches pair-end read files by looking for file names that only differ in a `1` and `2` (with a preference for `R1` and `R2`, in case of multiple matches) for forward and backward files, e.g.:
+We also provide a script located at [`tools/generate-table.py`](https://github.com/lczech/grenepipe/blob/master/tools/generate-table.py) that automatically generates the samples table by (recursively) scanning a directory of fastq files. It scans for all files ending in `.fastq`, `.fa`, `.fq`, `.fastq.gz`, `.fa.gz`, and `.fq.gz`, and matches pair-end read files by looking for file names that only differ in a `1` and `2` (with a preference for `R1`/`F1` and `R2` (case insensitive), in case of multiple matches) for forward and backward files, e.g.:
 
     S1_R1_001.fq.gz
     S1_R2_001.fq.gz
