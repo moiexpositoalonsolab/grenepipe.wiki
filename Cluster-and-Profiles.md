@@ -51,9 +51,9 @@ Alternatively, Snakemake looks for profiles in `~/.config/snakemake`, see [here]
 With that, Snakemake will start submitting jobs, and keep submitting until everything is done - hopefully.
 
 
-# Running grenepipe on a cluster
+# Running grenepipe on a slurm cluster
 
-This is a summary of the above, showing how we recommend to use the pipeline in a cluster environment. 
+This is a summary of the above, showing how we recommend to use the pipeline in a slurm cluster environment. 
 
 **Preparing the environment:** As before, install the proper conda enviroment that we want for grenepipe:
 
@@ -90,6 +90,7 @@ Now you should see the Snakemake output again.
 
 **Note:** Large clusters tend to have multiple login nodes, to distribute load between them. Your tmux session lives only on the node where it was started. Hence, take note of this; you might need to `ssh login-xyz` to that node if your initial login put you on a different login node.
 
+**Note on a current Snakemake bug:** Currently (Dec 2024), there is a bug in the snakemake slurm submission, where the number of cores on the login node (i.e., the tmux session where snakemake is being run, and from which the slurm jobs are hence submitted) is used as a limitation check for the number of cores a job can request, in order to avoid over-allocation. On many clusters however, the login node might have way fewer cores than the compute nodes, and so this bug prevents us of submitting jobs that need more cores than the login node has. See the [bug report](https://github.com/snakemake/snakemake/issues/2997) for details. The workaround for this is to run snakemake with `--cores 1024` or some other large number - those cores might then be used for some local rules, which however should usually not lead to exhausting on the login node, as the local rules are rather small.
 
 <!-- # Profiles
 
