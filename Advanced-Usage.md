@@ -110,13 +110,20 @@ To achieve that, we can use the same above methods of running only parts of the 
 Note however that some of the optional step in the `config.yaml`, such as `snpeff`, `vep`, and `bcftools-stats`, require the filtered VCF as input. Hence, if you want to run the QC steps, but without any VCF-related steps, you may not activate these steps. Before submitting any large jobs to the cluster, we recommend to run `snakemake [other options] -nq`, which is a dry run summary that lists all steps that would be executed - and use this to check that only the intended steps are being listed. You can further use `snakemake [other options] -n --reason` to list the reason for every step being run, if you need to investigate why certain steps are listed.
 
 
-# Frequency calling from pool-seq data with HAF-pipe
+# Pool sequencing (Pool-seq)
 
 Although grenepipe is to a large extend about calling variants from sequenced individuals, we also offer tools that are useful for pool-sequencing data, where each sample is obtained from genetic material of a whole pool of individuals (of the same species). This can be a cost effective way to assess diversity and changes in allele frequencies, for example in Evolve and Resequence experiments. See for example [here](https://www.biorxiv.org/content/10.1101/2022.02.02.477408v2.abstract) for some details and experiments with that approach.
 
-For obtaining allele frequencies from pool-seq data, we typically do not need to execute the variant calling step. Instead, we use the mapped reads, and work from there. For each sample - representing a pool of individuals - we could just count the bases at each position, and compute the frequency of any alternative base compared to the reference base (based on the reference genome). See again [here](https://www.biorxiv.org/content/10.1101/2022.02.02.477408v2.abstract) for comparisons of different approaches and their upsides and downsides.
+For Pool-seq, we do generally not recommend to run any variant calling. This is because the typical callers operate under the assumption that each sample represents reads from one individual, and their statistical models hence do not hold up for pooled data - resulting in invalid and noisy calls. See again [here](https://www.biorxiv.org/content/10.1101/2022.02.02.477408v2.abstract) for comparisons of different approaches, and an evaluation of the effects of invalid usage of variant callers on Pool-seq data.
 
-However, in many types of experiments where populations are sequenced over multiple generations, we often have a founder generation of individuals that we can use to improve the statistical quality of the frequencies. In grenepipe, we offer to run [HAF-pipe](https://github.com/petrov-lab/HAFpipe-line), which is a tool to calculate haplotype-inferred allele frequencies from pool-seq data and founder SNP profiles.
+Instead, it is better to work with the allele frequencies obtained from the mapped reads directly. For each sample - representing a pool of individuals - we just count the bases at each position, and compute the frequency of any alternative base compared to the reference base (based on the reference genome). For grenepipe, this means that we only want to run the workflow up until the mapping step (and QC as needed), but do not run variant calling. See above for how to do this.
+
+Furthermore, we recommend checking out our tool [grenedalf](https://github.com/lczech/grenedalf), which is specifically written for analyzing Pool-seq data. It computes some typical statistics, and can also generally help with file processing, such as generating a allele frequency table from the mapping bam files produced here.
+
+
+# Frequency calling from Pool-seq data with HAF-pipe
+
+Furthermore, in many types of Pool-seq experiments where populations are sequenced over multiple generations, we often have a founder generation of individuals that we can use to improve the statistical quality of the frequencies. In grenepipe, we offer to run [HAF-pipe](https://github.com/petrov-lab/HAFpipe-line), which is a tool to calculate haplotype-inferred allele frequencies from pool-seq data and founder SNP profiles.
 
 After setting the necessary files and parameters in the `hafpipe` section of the `config.yaml`, run
 
