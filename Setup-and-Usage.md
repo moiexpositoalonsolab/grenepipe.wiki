@@ -1,5 +1,7 @@
 This is the thorough walk-through. See [Quick Start and Full Example](../wiki/Quick-Start-and-Full-Example) for the short version. We here expect basic familiarity with Snakemake - please read the [Snakemake Tutorial](https://snakemake.readthedocs.io/en/stable/tutorial/tutorial.html) to get up to speed.
 
+This page describes the basics of grenepipe, which are meant for individual sequencing. If you are conducting pool sequencing, after reading this page, please also have a look at the [Advanced Usage](../wiki/Advanced-Usage#pool-sequencing-pool-seq).
+
 # Prerequisites
 
 For the pipeline to run, we need
