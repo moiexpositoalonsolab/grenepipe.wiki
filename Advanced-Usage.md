@@ -96,9 +96,11 @@ The `mappings-table` then needs to point to a tab-separated file that lists all 
     S2	/path/to/S2.bam
     S3	/path/to/S3.bam
 
-At the time being, we do not provide a script equivalent to the [`generate-table.py` script](../wiki/Setup-and-Usage#generate-the-table-automatically) here; the mapping table file is however less complex, and so hopefully easy to create. As the bam files are expected to be per sample (all reads in a single bam file), there are no units here (e.g., from re-sequencing a library). This is similar to the normal workflow, were the variant calling is run on the merged files per sample as explained above. 
+A typical use case is the `all_bams` rule as explained above, which runs grenepipe for only the mapping, and stops there. After the mapping, the final bam files (which would then used for variant calling) can be found in `mapping/final`. Use these files (or a subset as needed) to create the above table. When running grenepipe, this table is also produced in `mapping/final.tsv`. That means, for instance, when you want to combine the variant calling process of grenepipe by re-using mapped bam files from other runs, you can use these tables, and merge them into one larger table (mind that the header line only should appear once in the beginning), and then run variant calling from there.
 
-That is all - with a table such as this one, the pipeline will start variant calling on these bam files. All settings in the `config.yaml` related to fastq and bam processing are ignored, and only the settings for variant calling are used. 
+Alternatively, if you already have bam files from some other context outside of grenepipe, you can instead create this table yourself. At the time being, we do not provide a script equivalent to the [`generate-table.py` script](../wiki/Setup-and-Usage#generate-the-table-automatically) for this use case though. The mapping table file is however less complex, and so hopefully easy to create. As the bam files are expected to be per sample (all reads in a single bam file), there are no units here (e.g., from re-sequencing a library). This is similar to the normal workflow, were the variant calling is run on the merged files per sample as explained above. 
+
+That is all - with a table such as the one in the example above, the pipeline will start variant calling on these bam files. All settings in the `config.yaml` related to fastq and bam processing are ignored, and only the settings for variant calling are used. 
 
 
 # Ancient DNA (aDNA)
