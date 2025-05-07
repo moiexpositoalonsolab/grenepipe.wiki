@@ -11,7 +11,7 @@ For the pipeline to run, we need
 
 to be available. We currently use Snakemake v8.15.2
 
-In cluster environments, we often find that versions are outdated, or tools not even available. We hence recommend to simply install your own [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) locally for your user. See the link for instructions.
+In cluster environments, we often find that versions are outdated, or tools not even available. We hence recommend to simply install your own [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) locally for your user. See the link for instructions. (In our experience, micromamba is the easiest to use, offers auto-completion, etc, while conda can be painful to work with.)
 
 Then, download grenepipe into the directory from where you want it to run - this can (and should) be a different directory as the one where your data is stored; see below for details. We recommend to download a [release version](https://github.com/moiexpositoalonsolab/grenepipe/releases) for reproducibility - simply click the "Source code" link below the release description.
 
